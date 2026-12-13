@@ -1,0 +1,28 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*apikey*
+*api_key*
+secrets.*
+credentials*.json
+
+# Development transcript and exported traces (submitted separately)
+log.txt
+agent-trace/
+agent-trace*/
+
+# Submission archives and generated output
+*.zip
+/output.csv
+submission-stage/
+
+# Python / local tooling
+__pycache__/
+*.pyc
+.venv/
+venv/
+.cache/
+node_modules/
