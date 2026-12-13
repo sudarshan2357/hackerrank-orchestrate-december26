@@ -18,6 +18,7 @@ agent-trace*/
 *.zip
 /output.csv
 submission-stage/
+submission-artifacts/
 
 # Python / local tooling
 __pycache__/

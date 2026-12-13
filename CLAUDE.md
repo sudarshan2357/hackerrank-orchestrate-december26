@@ -4,7 +4,7 @@
 
 ## Current state (2026-12-13, 15:00 IST; last commit 7848c96)
 - **Final run:** `final-20261213b`. It produced root `output.csv` (git-ignored; copy in
-  `submission-stage/output_final.csv`). Templated fallback: `submission-stage/output_fallback.csv`
+  `submission-artifacts/output_final.csv`). Templated fallback: `submission-artifacts/output_fallback.csv`
   from run `fallback-20261213T0852`. Allocations are identical in both.
 - **Results:** contract validator 0 problems; evaluator 344 PASS / 156 REVIEW (flagged) / 0 FAIL;
   judge 140 consistent / 16 concern (advisory: case_402 and case_404 checked by hand, judge wrong);
@@ -19,7 +19,9 @@
   (base rule + R1 limit selection, R2 blocks/single option, R3 minimum outcomes, R4 value per outcome,
   R5 shared caps; `test_cost.py`) → `agent/writer` (facts, template, validated LLM writer, media) →
   `evaluation` (deterministic E1-E8 independent of the agent, LLM judge on flagged cases, usage
-  report). The planner is frozen.
+  report) → `tracing/case_traces.py` (one trace per case in `code/traces/cases/`, no model calls,
+  asserts the traced allocation equals output.csv). The planner is frozen; it only appends
+  trace records (`Context.decisions`, `ad_scope_metrics(skipped=...)`).
 - **Quota:** `gemini-3.5-flash-lite` reached the 480 guard on 2026-12-13, so make no more calls
   with it today. The judge fell back to `gemini-3.1-flash-lite`.
 - **Known limitations:** scope restrictions from question text not applied (column eligibility
@@ -30,9 +32,14 @@
   182, 446, 490, 592 may be missing); case_36/case_44 rationales do not explain ranking on projected
   contribution. The usage report counts artifact calls as an upper bound, because they were made
   before run IDs existed.
-- **Left:** package `code.zip` (code/, evaluation.md, usage_report.md, scored traces from
-  `code/traces/`); export agent traces per `agent_trace_instructions.md`; final log.txt check;
-  submission per `SUBMISSION.md`.
+- **Packaged (2026-12-13, 15:17 IST):** `code.zip` (1.6 MB, 1003 entries incl. 500 case traces) at the repo root, built with `python -m zipfile` from
+  `submission-stage/` (the contents of `code/` at the zip root, without pycache, trial traces or
+  last_sample_score.json). Clean-room check: extracted plus dataset, then the README command
+  (`ORCHESTRATE_GEMINI_KEY=unused-cache-only LLM_CACHE_ONLY=1 WRITER_CACHE_ONLY=1 LLM_RUN_ID=repro bash code/run_final.sh`)
+  made 0 API calls and wrote a byte-identical output.csv. Secret scan: 0 hits. The usage report
+  has a list-price estimate, with prices checked 2026-12-13.
+- **Left:** export agent traces per `agent_trace_instructions.md`; chat_transcript.zip; final
+  log.txt check; submission per `SUBMISSION.md`.
 
 ## Goal
 For each of the 500 requests in `dataset/marketing_requests.csv`, produce one campaign plan

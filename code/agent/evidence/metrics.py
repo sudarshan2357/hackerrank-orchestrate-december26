@@ -35,7 +35,9 @@ def _combine(statuses: list[str]) -> str:
     return "confirmed" if statuses else "unavailable"
 
 
-def ad_scope_metrics(data: Data, req: dict, labels: dict[str, str]) -> list[AdScope]:
+def ad_scope_metrics(data: Data, req: dict, labels: dict[str, str],
+                     skipped: list | None = None) -> list[AdScope]:
+    """skipped (trace only): receives (delivery_id, reason) for every delivery left out."""
     as_of = req["as_of"]
     out: list[AdScope] = []
     for scope in data.scopes_by_case.get(req["case_id"], []):
@@ -43,6 +45,10 @@ def ad_scope_metrics(data: Data, req: dict, labels: dict[str, str]) -> list[AdSc
         for dl in data.deliveries_by_scope.get(scope["scope_id"], []):
             ad = data.ads.get(dl["ad_id"])
             if ad is None or ad["ad_source"] != "campaign" or dl["delivery_date"] > as_of:
+                if skipped is not None:
+                    skipped.append((dl["delivery_id"], "unknown ad" if ad is None else
+                                    f"ad_source {ad['ad_source']}" if ad["ad_source"] != "campaign" else
+                                    f"delivery_date {dl['delivery_date']} after as_of {as_of}"))
                 continue
             by_ad.setdefault(dl["ad_id"], []).append(dl)
         for ad_id, dls in sorted(by_ad.items()):

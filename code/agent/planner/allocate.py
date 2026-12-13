@@ -49,6 +49,7 @@ class Context:
     conditions: dict | None = None                     # parsed question constraints
     flags: list = field(default_factory=list)
     rules: set = field(default_factory=set)   # which rules changed something, for traces
+    decisions: list = field(default_factory=list)  # trace only: what allocate() did per candidate
 
 
 @dataclass
@@ -243,25 +244,35 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
     n_min = min_confirmed(ctx)
     n_book = max_bookings(ctx)
     fundable = []
+    def skip(c, reason):  # trace only
+        ctx.decisions.append({"ad_id": c.m.ad_id, "scope_id": c.m.scope_id, "funded": False, "reason": reason})
+
     for c in cands:
         if scopes[c.m.scope_id]["eligible"] != 1:
+            skip(c, "ineligible scope (case_scopes.eligible != 1)")
             continue
         if not (c.p_status == "confirmed" and c.primary is not None
                 and c.s_status == "confirmed" and c.meets is True):
+            skip(c, f"not fundable: primary {c.p_status} (value {c.primary}), secondary {c.s_status}, "
+                    f"meets limit {c.meets}")
             continue
         if n_min is not None and (c.m.outcomes or 0) < n_min:
             c.excluded_by = f"fewer than {n_min} confirmed outcomes"
             ctx.rules.add("R3")
+            skip(c, c.excluded_by)
             continue
         if c.gov.block_price is not None:
             if c.projected is None:
+                skip(c, "block without a projection")
                 continue
             if req["objective"] == "net_value":
                 c.value_per_outcome = c.value_per_outcome
                 if c.value_per_outcome is None or _block_net(c, inc) <= 0:
                     c.excluded_by = "block has no positive projected net value"
+                    skip(c, c.excluded_by)
                     continue
         elif req["objective"] == "net_value" and c.primary <= 0:
+            skip(c, f"net value {c.primary} <= 0")
             continue
         fundable.append(c)
     if req["objective"] == "net_value":
@@ -277,25 +288,34 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
     left = budget
     allocs = []
     blocks_booked = 0
-    for c in fundable:
+    for rank, c in enumerate(fundable, 1):
         sid = c.m.scope_id
         if sid not in scope_left:
             cap = scopes[sid]["max_spend_usd"]
             scope_left[sid] = math.inf if cap is None else cap
         if c.gov.block_price is not None:
             if n_book is not None and blocks_booked >= n_book:
+                skip(c, f"rank {rank}: booking limit of {n_book} reached")
                 continue
             price = c.gov.block_price
             if price > left + 1e-9 or price > scope_left[sid] + 1e-9:
+                skip(c, f"rank {rank}: block price {price} exceeds budget left {left} or scope cap left {scope_left[sid]}")
                 continue
             amt = price
             blocks_booked += 1
+            cap_trace = {"block_price": price, "budget_left": left, "scope_cap_left": scope_left[sid]}
         else:
             caps = [left, scope_left[sid]] + ([c.gov.cap] if c.gov.cap is not None else [])
             caps += [sh[1] for sh in shared if c.m.ad_id in sh[0]]
             amt = math.floor(min(caps) + 1e-9)
+            cap_trace = {"budget_left": left, "scope_cap_left": scope_left[sid], "ad_limit": c.gov.cap,
+                         "shared_caps_left": [sh[1] for sh in shared if c.m.ad_id in sh[0]]}
+        cap_trace = {k: (None if v == math.inf else v) for k, v in cap_trace.items()}
         if amt <= 0:
+            skip(c, f"rank {rank}: nothing left under caps {cap_trace}")
             continue
+        ctx.decisions.append({"ad_id": c.m.ad_id, "scope_id": sid, "funded": True, "rank": rank,
+                              "amount_usd": amt, "caps": cap_trace})
         allocs.append({"ad_variant_id": c.m.ad_id, "scope": {"scope_id": sid},
                        "allocation_usd": int(amt) if float(amt).is_integer() else amt})
         scope_left[sid] -= amt

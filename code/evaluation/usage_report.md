@@ -41,6 +41,18 @@ All artifact calls used `gemini-3.5-flash-lite`. The 7 measurement-definition ca
 - Input tokens: 1,144,933; output tokens: 560,505; total: 1,705,438.
 - Average per request (500): 3,411 tokens (2,290 input, 1,121 output).
 - Estimated cost: $0.00 billed (Gemini free tier); $0.00 per request.
-- List-price estimate: not given, because no verified list price for the model was available when this report was built.
 - Requests refused locally by the daily-call guard or cache-only mode (never sent): 48.
 - Development calls outside the submission (section C): 261 attempts, 695,110 input and 156,566 output tokens.
+
+## Estimated cost at paid list price (prices checked 2026-12-13)
+
+Prices from https://ai.google.dev/gemini-api/docs/pricing (now served at https://aistudio.google.com/docs/pricing), paid tier, Standard (not Batch), USD per 1M tokens. Output price includes thinking tokens. The estimate prices every token the submission relied on (A live + A cached originals + B) once, as if a fresh run had paid for it. Media inputs were sent only to gemini-3.5-flash-lite, which has one input rate for text, image, video and audio. Failed attempts logged with 0 tokens add nothing.
+
+| model | input $/1M | output $/1M | input tokens | output tokens | input cost | output cost | total cost | per request |
+|---|---|---|---|---|---|---|---|---|
+| gemini-3.1-flash-lite | $0.25 | $1.50 | 140,996 | 12,116 | $0.0352 | $0.0182 | $0.0534 | $0.000107 |
+| gemini-3.5-flash-lite | $0.30 | $2.50 | 1,003,937 | 548,389 | $0.3012 | $1.3710 | $1.6722 | $0.003344 |
+| **total** | | | 1,144,933 | 560,505 | $0.3364 | $1.3891 | $1.7256 | $0.003451 |
+
+- Estimated total at list price: $1.73 for 500 requests, $0.00345 per request ($3.45 per 1,000 requests). Actual billed cost: $0.00 (free tier).
+- Development calls in section C are not included; at the same prices they would add $0.5998.
