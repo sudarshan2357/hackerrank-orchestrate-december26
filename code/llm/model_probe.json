@@ -1,0 +1,52 @@
+{
+ "checked_ts": 1797147695.9608305,
+ "listed_flash_lite": [
+  "gemini-2.5-flash-lite",
+  "gemini-3.1-flash-lite",
+  "gemini-3.1-flash-lite-image",
+  "gemini-3.1-flash-lite-preview",
+  "gemini-3.5-flash-lite",
+  "gemini-3.8-flash-lite-tts",
+  "gemini-flash-lite-latest"
+ ],
+ "results": {
+  "gemini-2.5-flash-lite": {
+   "callable": false,
+   "error": "Gemini HTTP 404: {\n  \"error\": {\n    \"code\": 404,\n    \"message\": \"This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lit"
+  },
+  "gemini-3.1-flash-lite": {
+   "callable": true,
+   "reply": {
+    "ok": true,
+    "probe": "1797147662"
+   }
+  },
+  "gemini-3.1-flash-lite-image": {
+   "callable": false,
+   "error": "Gemini HTTP 429: {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistu"
+  },
+  "gemini-3.1-flash-lite-preview": {
+   "callable": true,
+   "reply": {
+    "ok": true,
+    "probe": "1797147677"
+   }
+  },
+  "gemini-3.5-flash-lite": {
+   "callable": true,
+   "reply": {
+    "ok": true
+   }
+  },
+  "gemini-3.8-flash-lite-tts": {
+   "callable": false,
+   "error": "Gemini HTTP 400: {\n  \"error\": {\n    \"code\": 400,\n    \"message\": \"JSON mode is not enabled for this model\",\n    \"status\": \"INVALID_ARGUMENT\"\n  }\n}\n"
+  },
+  "gemini-flash-lite-latest": {
+   "callable": true,
+   "reply": {
+    "ok": true
+   }
+  }
+ }
+}

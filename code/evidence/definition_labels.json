@@ -1,0 +1,832 @@
+{
+ "A campaign-linked footwear purchase at a participating store.": {
+  "id": "def_d9c76a34f78f",
+  "label": "authoritative",
+  "reason": "Describes what is being counted without any indication of provisional status."
+ },
+ "A company submitted an eligible E-Transit quote enquiry.": {
+  "id": "def_b5774a336b96",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no sign that the number is preliminary."
+ },
+ "A first assigned workflow completed after an attributed new install and verified against the exercise output.": {
+  "id": "def_c6ca866785a1",
+  "label": "authoritative",
+  "reason": "Describes a verified completed workflow after install."
+ },
+ "A first fulfilled order within 48 hours of the attributed new app install.": {
+  "id": "def_6d332d429735",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled order without preliminary markers."
+ },
+ "A merchant received its first verified payment.": {
+  "id": "def_f9de1266c025",
+  "label": "authoritative",
+  "reason": "Describes a verified merchant payment event definitively."
+ },
+ "A merchant's first invoice payment was verified.": {
+  "id": "def_71063f6d5254",
+  "label": "authoritative",
+  "reason": "Describes a verified invoice payment definitively."
+ },
+ "A paid chocolate gift order fulfilled within the advertised deadline.": {
+  "id": "def_d1ff9ff930d1",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled paid order without provisional indicators."
+ },
+ "A paid delivered app order from an existing shopper.": {
+  "id": "def_5af4d3ebfb45",
+  "label": "authoritative",
+  "reason": "Describes a paid delivered order without preliminary markers."
+ },
+ "A paid eligible AeroClip order remained after the return window.": {
+  "id": "def_9f577b9c7407",
+  "label": "authoritative",
+  "reason": "Describes an order that remained after the return window, indicating a final status."
+ },
+ "A verified completion of the messaging feature demo.": {
+  "id": "def_9445d470a781",
+  "label": "authoritative",
+  "reason": "Describes a verified feature demo completion."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-03-04 through 2026-03-17.": {
+  "id": "def_88b3b4d1fc89",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-05-13 through 2026-05-26.": {
+  "id": "def_be475bf6cda6",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-06-24 through 2026-07-07.": {
+  "id": "def_3ff0249cf8c8",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-09-03 through 2026-09-16.": {
+  "id": "def_5bf0536c805b",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-10-01 through 2026-10-14.": {
+  "id": "def_526201de9afe",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-10-28 through 2026-11-10.": {
+  "id": "def_911caf2583a6",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-11-19 through 2026-12-02.": {
+  "id": "def_1435269f4b30",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "All counted interactions, including clicks and reactions. Reporting window 2026-11-26 through 2026-12-09.": {
+  "id": "def_a0380affc9e3",
+  "label": "authoritative",
+  "reason": "Describes counted interactions over a specified completed reporting window."
+ },
+ "An eligible buyer attended a booked Ranger test drive.": {
+  "id": "def_40fbacd42e30",
+  "label": "authoritative",
+  "reason": "Describes an attended test drive without provisional text."
+ },
+ "Anker soundcore campaign outcome. A paid eligible AeroClip order remained after the return window.": {
+  "id": "def_2477fd4cae77",
+  "label": "authoritative",
+  "reason": "Describes an order that remained after the return window."
+ },
+ "Attributed new Copilot app installations.": {
+  "id": "def_20b7a9a66cf4",
+  "label": "authoritative",
+  "reason": "Describes attributed app installations without preliminary markers."
+ },
+ "Best Buy campaign outcome. One paid Garmin unit fulfilled before the promised date.": {
+  "id": "def_14a17a373a9a",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled unit clearly."
+ },
+ "Counts paid orders with a fulfilled pickup record. Cancelled pickups were never credited here. The cancellation review covers the full paid pickup cohort.": {
+  "id": "def_248470fa391b",
+  "label": "authoritative",
+  "reason": "Explicitly states the cancellation review covers the full cohort, confirming final status."
+ },
+ "Dashboard placeholder. The signed qualifying outcome report controls the decision.": {
+  "id": "def_54b21bd180a1",
+  "label": "provisional",
+  "reason": "Explicitly stated as a dashboard placeholder where another report controls."
+ },
+ "Denominator for the old dashboard engagement rate. The export covers one complete day and only the first six hours of the following day.": {
+  "id": "def_083eb74cd0ad",
+  "label": "provisional",
+  "reason": "Export snapshot that is incomplete or partial."
+ },
+ "Dunkin’ campaign outcome. A first fulfilled order within 48 hours of the attributed new app install.": {
+  "id": "def_568811a999fd",
+  "label": "authoritative",
+  "reason": "Describes the event clearly with no sign of preliminary status."
+ },
+ "Eligible first delivery attempts for the PDF linked in this ad.": {
+  "id": "def_62c78fa4edb3",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2025-12-10 through 2025-12-16.": {
+  "id": "def_88baac105387",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2025-12-24 through 2025-12-30.": {
+  "id": "def_720c59720e94",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-01-01 through 2026-01-07.": {
+  "id": "def_ce1073084e75",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-02-05 through 2026-02-11.": {
+  "id": "def_59880e10a106",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-03-04 through 2026-03-10.": {
+  "id": "def_09cb28b1e645",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-01 through 2026-04-07.": {
+  "id": "def_2d62e250de5c",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-09 through 2026-04-15.": {
+  "id": "def_4b6a22dbcf4f",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-04-15 through 2026-04-21.": {
+  "id": "def_1e576d23ae9f",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-05-14 through 2026-05-20.": {
+  "id": "def_7523e58bbb85",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-05-28 through 2026-06-03.": {
+  "id": "def_7940f473c6e5",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-07-16 through 2026-07-22.": {
+  "id": "def_182be7c936d1",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-07-22 through 2026-07-28.": {
+  "id": "def_b8577e46c433",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-08-12 through 2026-08-18.": {
+  "id": "def_7bb18c5e5c6a",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-09-02 through 2026-09-08.": {
+  "id": "def_cef6677fef92",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-09-10 through 2026-09-16.": {
+  "id": "def_e118557feedc",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-10-01 through 2026-10-07.": {
+  "id": "def_d8336562816d",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-10-08 through 2026-10-14.": {
+  "id": "def_016612678a01",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Engaged sessions. The final day is a partial export. Reporting window 2026-11-12 through 2026-11-18.": {
+  "id": "def_2458c1986133",
+  "label": "provisional",
+  "reason": "The text explicitly states that the final day is a partial export."
+ },
+ "Final attributed outcome for the randomized placement pilot. Deduplicated within the assignment roster and counted under the campaign’s qualifying outcome rule.": {
+  "id": "def_f24feb19e212",
+  "label": "authoritative",
+  "reason": "Explicitly defined as a final attributed outcome."
+ },
+ "Final unique qualifying outcomes after reconciliation.": {
+  "id": "def_571daaffec22",
+  "label": "authoritative",
+  "reason": "Explicitly defined as final unique qualifying outcomes after reconciliation."
+ },
+ "First successfully delivered intended PDF per eligible person within 48 hours of the assigned ad click.": {
+  "id": "def_0e42499a841b",
+  "label": "authoritative",
+  "reason": "Standard definition with no indication of being preliminary."
+ },
+ "First verified campaign publication per eligible marketer. Migration reconciliation pending.": {
+  "id": "def_62335ae1e6e3",
+  "label": "provisional",
+  "reason": "The text explicitly notes that migration reconciliation is pending."
+ },
+ "Ford Pro UK campaign outcome. A company submitted an eligible E-Transit quote enquiry.": {
+  "id": "def_6a64d5fa418e",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Google Pixel campaign outcome. A verified completion of the messaging feature demo.": {
+  "id": "def_d501a4a5be33",
+  "label": "authoritative",
+  "reason": "Describes a verified campaign outcome count with no indication of being preliminary."
+ },
+ "Lindt campaign outcome. A paid chocolate gift order fulfilled within the advertised deadline.": {
+  "id": "def_b72cf1839530",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled order outcome with no indication of being preliminary."
+ },
+ "Meesho campaign outcome. The first paid app order was delivered to an eligible new shopper.": {
+  "id": "def_d80ff8ff632e",
+  "label": "authoritative",
+  "reason": "Describes a delivered order outcome with no indication of being preliminary."
+ },
+ "New Balance campaign outcome. A campaign-linked footwear purchase at a participating store.": {
+  "id": "def_79621f6ac807",
+  "label": "authoritative",
+  "reason": "Describes a verified footwear purchase outcome with no indication of being preliminary."
+ },
+ "Numerator for the old dashboard engagement rate. A session counted after 10 seconds on the page.": {
+  "id": "def_bfd8e9d3ace9",
+  "label": "provisional",
+  "reason": "Explicitly refers to an old dashboard snapshot count."
+ },
+ "One eligible Kangoo E-Tech electric test drive booking per business with a participating dealer.": {
+  "id": "def_151ac1fe2dda",
+  "label": "authoritative",
+  "reason": "Describes a booked test drive count with no indication of being preliminary."
+ },
+ "One eligible business attended its booked test drive in the featured trim.": {
+  "id": "def_1b6b939fbb15",
+  "label": "authoritative",
+  "reason": "Describes an attended test drive count with no indication of being preliminary."
+ },
+ "One fulfilled paid pickup order including a featured mint drink.": {
+  "id": "def_6470b16a7640",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled pickup order count with no indication of being preliminary."
+ },
+ "One paid Garmin unit fulfilled before the promised date.": {
+  "id": "def_96b37984e2f0",
+  "label": "authoritative",
+  "reason": "Describes a fulfilled Garmin unit count with no indication of being preliminary."
+ },
+ "Operational dashboard export. Rolling 14-day request submissions at refresh time. Includes repeated household submissions and pending model checks.": {
+  "id": "def_9036059e7f36",
+  "label": "provisional",
+  "reason": "Text explicitly states it is an operational dashboard export with a rolling window and pending checks."
+ },
+ "Paid outbound clicks pooled across the outreach and retail placements. Reporting window 2026-06-18 through 2026-06-24.": {
+  "id": "def_761b7545bb12",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-10 through 2025-12-16.": {
+  "id": "def_62d27b57782c",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-24 through 2025-12-30.": {
+  "id": "def_4bbc5cf48f1d",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2025-12-31 through 2026-01-06.": {
+  "id": "def_07cf9f571c06",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-01 through 2026-01-07.": {
+  "id": "def_000a233cd2e8",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-14 through 2026-01-20.": {
+  "id": "def_5c2ce79318c0",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-15 through 2026-01-21.": {
+  "id": "def_0bc489c25271",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-01-22 through 2026-01-28.": {
+  "id": "def_67fe039ea5ef",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-02-05 through 2026-02-11.": {
+  "id": "def_cff338bc21ae",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-02-26 through 2026-03-04.": {
+  "id": "def_0800ccbef057",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-04 through 2026-03-10.": {
+  "id": "def_21b69fc16abf",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-11 through 2026-03-17.": {
+  "id": "def_3d45d0a011d7",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-03-25 through 2026-03-31.": {
+  "id": "def_1df9eacff21b",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-01 through 2026-04-07.": {
+  "id": "def_5ed1fda17cac",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-09 through 2026-04-15.": {
+  "id": "def_366015e8618e",
+  "label": "authoritative",
+  "reason": "Describes outbound clicks for a specific reporting window with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-15 through 2026-04-21.": {
+  "id": "def_a0a2f9f302b0",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-22 through 2026-04-28.": {
+  "id": "def_5c74c5c9bfdc",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-04-30 through 2026-05-06.": {
+  "id": "def_b8c6367c7202",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-06 through 2026-05-12.": {
+  "id": "def_2182d4d1cf1c",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-14 through 2026-05-20.": {
+  "id": "def_f79a9e4dbbe9",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-20 through 2026-05-26.": {
+  "id": "def_068a748ea805",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-05-28 through 2026-06-03.": {
+  "id": "def_79289461aa34",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-06-04 through 2026-06-10.": {
+  "id": "def_035398e2408d",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-06-18 through 2026-06-24.": {
+  "id": "def_3d724515faed",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-01 through 2026-07-07.": {
+  "id": "def_cd78e821f9be",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-09 through 2026-07-15.": {
+  "id": "def_bc4c8a9ca57a",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-16 through 2026-07-22.": {
+  "id": "def_fb44be9cd7d1",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-07-22 through 2026-07-28.": {
+  "id": "def_8130c7795821",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-08-06 through 2026-08-12.": {
+  "id": "def_1cb73ce65f51",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-08-12 through 2026-08-18.": {
+  "id": "def_9d4d9956f7cb",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-02 through 2026-09-08.": {
+  "id": "def_661647ba6631",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-10 through 2026-09-16.": {
+  "id": "def_1c52d2db9266",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-09-23 through 2026-09-29.": {
+  "id": "def_c03202d05852",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-01 through 2026-10-07.": {
+  "id": "def_b0d25fe8735d",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-08 through 2026-10-14.": {
+  "id": "def_f8658257606c",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-22 through 2026-10-28.": {
+  "id": "def_528c27a3a532",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-10-29 through 2026-11-04.": {
+  "id": "def_b8ab96ff445c",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-04 through 2026-11-10.": {
+  "id": "def_165cc461cd1d",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-12 through 2026-11-18.": {
+  "id": "def_f81bb363e96f",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-11-26 through 2026-12-02.": {
+  "id": "def_3ced34af1182",
+  "label": "authoritative",
+  "reason": "Describes what is being counted with no indication of being preliminary."
+ },
+ "Paid outbound clicks. Reporting window 2026-12-03 through 2026-12-09.": {
+  "id": "def_e8f219ad0a4f",
+  "label": "authoritative",
+  "reason": "The definition describes paid outbound clicks within a reporting window without any signs of it being provisional or planning."
+ },
+ "Planning deck labels this result as ad_01 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_8ba9aaae3578",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_05 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_27bb8c2aa0ad",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_09 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_5d4f24d57405",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_107 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_cf96b8bb411a",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_108 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_7d74b5483da0",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_11 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_7e226585281a",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_117 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_296b8acbbb21",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_118 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_5822022a9cde",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_123 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_7d674b77c474",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_124 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_d1db8d19d62c",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_21 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_218477d49035",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_23 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_d6006670ed47",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_28 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_c95059fe4c2d",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_29 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_7bbeeee06d88",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_33 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_2081473e15b0",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_34 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_f0fa7f99919d",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_41 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_2f46ad021bfc",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_42 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_9fb03f875b02",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_46 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_55f84706fa9c",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_47 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_6423372baf83",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_50 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_94b6870b4d2b",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_51 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_76e9eaa6d49c",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_54 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_660632340a20",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_55 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_d541ef0df6d0",
+  "label": "planning",
+  "reason": "Explicitly stated as a planning deck attribution."
+ },
+ "Planning deck labels this result as ad_63 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_bcd8e3e98c68",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_64 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_3323b0d819aa",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_67 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_4742c6b029b6",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_68 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_7276c46f6831",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_85 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_74fb3fcc9aa1",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_86 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_0a4a966b185f",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_92 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_46df72c04ecc",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_93 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_ccf44241ed96",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_97 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_6f044a70aa03",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Planning deck labels this result as ad_98 across two delivery records. This is a planning attribution. Confirm the served creative and qualifying count in the delivery and outcome reports.": {
+  "id": "def_3f113b584704",
+  "label": "planning",
+  "reason": "Explicitly described as a planning attribution from a planning deck."
+ },
+ "Provisional browser-session completions. Previews and migrated drafts may appear more than once.": {
+  "id": "def_8929fe257811",
+  "label": "provisional",
+  "reason": "Described as provisional browser-session completions with previews and drafts that may appear multiple times."
+ },
+ "Qualification review still open for this cohort.": {
+  "id": "def_4cb47a6f9cfd",
+  "label": "provisional",
+  "reason": "Qualification review is still open for this cohort."
+ },
+ "Reconciled unique qualifying sandbox publications after draft migration and deduplication.": {
+  "id": "def_c56169651ea3",
+  "label": "authoritative",
+  "reason": "Reconciled unique qualifying sandbox publications."
+ },
+ "Session denominator for this dashboard. The final day is incomplete.": {
+  "id": "def_a43560dfceca",
+  "label": "provisional",
+  "reason": "The final day of the dashboard session is incomplete."
+ },
+ "Signed return reconciliation. Seven of the 90 originally credited orders were returned and removed from the retained-order total.": {
+  "id": "def_a78795f844de",
+  "label": "authoritative",
+  "reason": "Signed return reconciliation."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include draft with no URL, duplicate project, or failed required workflow.": {
+  "id": "def_d00d9a40689a",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate claim ID or a claim submitted after the local cutoff.": {
+  "id": "def_d356dc95575d",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate company, unsupported provider, or demo no-show.": {
+  "id": "def_9ef3c3f73014",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate line event, incomplete port, or fewer than four distinct active lines.": {
+  "id": "def_f61bd2206496",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include duplicate order, canceled pickup, or featured drink swapped out.": {
+  "id": "def_79e191c7d148",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing Samsung household, wrong featured device, or later return.": {
+  "id": "def_7ac3954a6e53",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing advertiser, repeat org, or no verified sandbox publish.": {
+  "id": "def_19db933615ba",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include existing install, repeat customer, or refunded first order.": {
+  "id": "def_65607133491f",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include incompatible device, canceled order, or returned case.": {
+  "id": "def_e77d85a118c2",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include item returned, unfulfilled, or order tied to a different SKU.": {
+  "id": "def_6617b783c15a",
+  "label": "authoritative",
+  "reason": "Signed review replacing the cumulative snapshot."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include line returned, SKU excluded, or pickup missed its promise.": {
+  "id": "def_b68968c34365",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include live-mode event, wrong assigned link, or retry counted twice.": {
+  "id": "def_be5e25c9f341",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include one channel never confirms, or repeated runs by the same workspace.": {
+  "id": "def_36c918ad54c6",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include playset returned or wrong SKU fulfilled.": {
+  "id": "def_622b12c2d051",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include repeat campaign code, wrong parlour, or missing eligible receipt.": {
+  "id": "def_5de614bdad66",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include repeat grocery customer, unserviceable ZIP, or unfulfilled first order.": {
+  "id": "def_19dfb2513a5f",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include substitution removes the last featured bar, or eligible item is returned.": {
+  "id": "def_81cfb2a6eff7",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong PDF edition, failed delivery, or repeat download.": {
+  "id": "def_f0a965c3ca29",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong SKU, returned pair, or unavailable size.": {
+  "id": "def_5222e7794996",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong assigned workflow, failed verification, or duplicate maintainer.": {
+  "id": "def_6d0db54c26b7",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed review replacing the cumulative snapshot. Exclusions include wrong trim, duplicate business, or no attendance at a rescheduled slot.": {
+  "id": "def_e4fb4f03f1ed",
+  "label": "authoritative",
+  "reason": "The definition describes a signed review replacing a cumulative snapshot, indicating a final and reconciled count."
+ },
+ "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort.": {
+  "id": "def_c4828e670527",
+  "label": "authoritative",
+  "reason": "The definition indicates a signed seven-day reconciliation, which represents a final and settled count."
+ },
+ "Signed seven-day reconciliation. One eligible kit request per household. Complete New York City cohort. Signed review replacing the cumulative snapshot. Exclusions include request rejected for unsupported dresser model or duplicate household.": {
+  "id": "def_40b307a0c731",
+  "label": "authoritative",
+  "reason": "The definition indicates a signed reconciliation and signed review, representing a final and settled count."
+ },
+ "Square campaign outcome. A merchant received its first verified payment.": {
+  "id": "def_5a95cc146b4d",
+  "label": "authoritative",
+  "reason": "The text describes what is being counted with no sign that the number is preliminary."
+ },
+ "The first paid app order was delivered to an eligible new shopper.": {
+  "id": "def_4ae5ba78c983",
+  "label": "authoritative",
+  "reason": "The text describes what is being counted with no sign that the number is preliminary."
+ },
+ "Tracked starts of the next step in the peer exercise.": {
+  "id": "def_da0d8ae095ed",
+  "label": "authoritative",
+  "reason": "The text describes what is being counted with no sign that the number is preliminary."
+ }
+}

@@ -1,0 +1,1 @@
+{"model": "gemini-flash-lite-latest", "response_model": "gemini-3.5-flash-lite", "purpose": "probe_model_callable", "created_ts": 1797147695.9588182, "parsed": {"ok": true}, "usage": {"promptTokenCount": 19, "candidatesTokenCount": 5, "totalTokenCount": 24, "promptTokensDetails": [{"modality": "TEXT", "tokenCount": 19}], "serviceTier": "standard"}}
