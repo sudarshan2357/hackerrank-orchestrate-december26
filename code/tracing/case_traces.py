@@ -48,7 +48,7 @@ def _eval_rows() -> dict[str, dict]:
 def _reason_kind(reason: str) -> str:
     if "after as_of" in reason or "not visible" in reason:
         return "after_cutoff"
-    if "planning" in reason:
+    if "planning" in reason or reason.startswith("provisional;"):
         return "non_authoritative"
     if reason.startswith("superseded"):
         return "superseded"

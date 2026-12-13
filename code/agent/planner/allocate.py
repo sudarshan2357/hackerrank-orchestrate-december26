@@ -98,9 +98,13 @@ def governing_limits(data: Data, scope_id: str, ad_id: str, as_of: str, labels: 
             return g
         pools.setdefault(st, []).append((r, lab))
     chosen = pools["current"][-1:] or pools["provisional"][-1:]
-    for r, lab in pools["current"] + pools["provisional"]:
-        if chosen and r is not chosen[0][0]:
-            g.ignored.append((r["limit_id"], f"superseded by {chosen[0][0]['limit_id']}"))
+    chosen_pool = "current" if pools["current"] else "provisional"
+    for pool in ("current", "provisional"):
+        for r, lab in pools[pool]:
+            if chosen and r is not chosen[0][0]:
+                g.ignored.append((r["limit_id"],
+                                  f"superseded by later {pool} {chosen[0][0]['limit_id']}" if pool == chosen_pool
+                                  else f"provisional; current {chosen[0][0]['limit_id']} visible"))
     caps = []
     for r, lab in chosen + pools["other"]:
         g.used.append(r["limit_id"])

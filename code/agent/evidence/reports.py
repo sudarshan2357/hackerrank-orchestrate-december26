@@ -49,9 +49,14 @@ def select(rows: list[dict], as_of: str, labels: dict[str, str], *, value_keys: 
     for lab in ("authoritative", "provisional"):
         if pools[lab]:
             chosen = pools[lab][-1]
-            for r in pools["authoritative"] + pools["provisional"]:
-                if r is not chosen:
-                    ignored.append((r["report_id"], f"superseded by {chosen['report_id']}"))
+            for other in ("authoritative", "provisional"):
+                for r in pools[other]:
+                    if r is chosen:
+                        continue
+                    if other == lab:   # same label, older: replaced by the latest one
+                        ignored.append((r["report_id"], f"superseded by later {lab} {chosen['report_id']}"))
+                    else:              # provisional row while an authoritative row is visible
+                        ignored.append((r["report_id"], f"provisional; authoritative {chosen['report_id']} visible"))
             value = {k: chosen[k] for k in value_keys}
             if chosen[value_keys[0]] is None:
                 status = "pending"
