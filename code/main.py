@@ -20,6 +20,8 @@ from agent.evidence.definitions import load_labels  # noqa: E402
 from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
 from agent.evidence.limit_labels import load_limit_labels  # noqa: E402
 from agent.planner.allocate import Context, allocate, evaluate  # noqa: E402
+from agent.writer import template as T  # noqa: E402
+from agent.writer.facts import completed_comparisons  # noqa: E402
 
 PARSED = CODE / "agent" / "parse" / "question_constraints.json"
 
@@ -62,19 +64,17 @@ def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
                           "status": c.s_status, "operator": req["secondary_operator"],
                           "limit": _num_out(limit), "meets_limit": c.meets},
         })
-    refs = sorted({r for c in cands for r in c.m.report_ids})
+    comps = completed_comparisons(data, req, labels)
     return {
         "case_id": req["case_id"],
         "allocations_json": _j(allocs),
         "unallocated_budget_usd": _num_out(unalloc),
         "decision_metrics_json": _j(dm),
-        "creative_recommendations_json": "[]",
-        "comparisons_json": "[]",
-        "evidence_refs_json": _j([{"source_id": r, "detail": "report used for metrics"} for r in refs]),
+        "creative_recommendations_json": _j(T.creative(allocs)),
+        "comparisons_json": _j(T.comparisons(req, comps, unalloc, ctx.conditions)),
+        "evidence_refs_json": _j(T.evidence(req, cands, allocs, comps)),
         "_rules": sorted(ctx.rules),
-        "rationale": "Baseline: funded confirmed (ad, scope) results that meet the secondary limit, "
-                     "best first, within scope and ad caps."
-                     + (" Flags: " + "; ".join(ctx.flags) if ctx.flags else ""),
+        "rationale": T.rationale(req, cands, allocs, unalloc, ctx),
     }
 
 

@@ -57,6 +57,9 @@ def _cache_key(model: str, system: str, prompt: str, schema: dict | None, parts_
 
 
 def _log_usage(entry: dict) -> None:
+    run_id = os.environ.get("LLM_RUN_ID")
+    if run_id:
+        entry = {**entry, "run_id": run_id}
     USAGE_LOG.parent.mkdir(parents=True, exist_ok=True)
     with USAGE_LOG.open("a", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
@@ -117,6 +120,10 @@ def generate_json(
                     + orig.get("thoughtsTokenCount", 0)})
         return cached["parsed"]
 
+    if os.environ.get("LLM_CACHE_ONLY") == "1":
+        _log_usage({"ts": time.time(), "model": model, "purpose": purpose, "cached": False,
+                    "status": "cache_miss_blocked", "input_tokens": 0, "output_tokens": 0})
+        raise LLMError("cache miss in cache-only mode")
     if not api_key:
         raise LLMError("api_key must be passed explicitly (use get_api_key())")
 

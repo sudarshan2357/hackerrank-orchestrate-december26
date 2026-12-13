@@ -1,0 +1,481 @@
+{
+ "case_36": [
+  "question defines booking options"
+ ],
+ "case_37": [
+  "question restricts markets"
+ ],
+ "case_44": [
+  "question defines booking options"
+ ],
+ "case_50": [
+  "question restricts markets"
+ ],
+ "case_52": [
+  "question restricts markets"
+ ],
+ "case_54": [
+  "question defines booking options"
+ ],
+ "case_59": [
+  "question defines booking options"
+ ],
+ "case_63": [
+  "question defines booking options"
+ ],
+ "case_71": [
+  "question restricts markets"
+ ],
+ "case_72": [
+  "question restricts markets"
+ ],
+ "case_75": [
+  "question restricts markets"
+ ],
+ "case_78": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_85": [
+  "question restricts markets"
+ ],
+ "case_86": [
+  "question restricts markets"
+ ],
+ "case_88": [
+  "question restricts markets"
+ ],
+ "case_89": [
+  "question restricts markets"
+ ],
+ "case_91": [
+  "question restricts markets"
+ ],
+ "case_93": [
+  "question restricts markets"
+ ],
+ "case_100": [
+  "question restricts markets"
+ ],
+ "case_103": [
+  "question restricts markets"
+ ],
+ "case_113": [
+  "question defines booking options"
+ ],
+ "case_121": [
+  "question defines booking options"
+ ],
+ "case_122": [
+  "question restricts markets"
+ ],
+ "case_126": [
+  "question restricts markets"
+ ],
+ "case_127": [
+  "question restricts markets"
+ ],
+ "case_128": [
+  "question restricts markets"
+ ],
+ "case_138": [
+  "question restricts markets"
+ ],
+ "case_145": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_150": [
+  "question restricts markets"
+ ],
+ "case_153": [
+  "question restricts markets"
+ ],
+ "case_156": [
+  "question restricts markets"
+ ],
+ "case_158": [
+  "question defines booking options"
+ ],
+ "case_162": [
+  "question restricts markets"
+ ],
+ "case_176": [
+  "question restricts markets"
+ ],
+ "case_182": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_195": [
+  "question restricts markets"
+ ],
+ "case_196": [
+  "question restricts markets"
+ ],
+ "case_197": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_200": [
+  "question restricts markets"
+ ],
+ "case_201": [
+  "question restricts markets"
+ ],
+ "case_205": [
+  "question restricts markets"
+ ],
+ "case_209": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_212": [
+  "question restricts markets"
+ ],
+ "case_219": [
+  "question defines booking options"
+ ],
+ "case_222": [
+  "question restricts markets"
+ ],
+ "case_224": [
+  "question restricts markets"
+ ],
+ "case_233": [
+  "question restricts markets"
+ ],
+ "case_236": [
+  "question restricts markets"
+ ],
+ "case_237": [
+  "question restricts markets"
+ ],
+ "case_241": [
+  "question restricts markets"
+ ],
+ "case_245": [
+  "question defines booking options"
+ ],
+ "case_247": [
+  "question defines booking options"
+ ],
+ "case_251": [
+  "question restricts markets"
+ ],
+ "case_256": [
+  "question restricts markets"
+ ],
+ "case_258": [
+  "question restricts markets"
+ ],
+ "case_261": [
+  "question restricts markets"
+ ],
+ "case_265": [
+  "question restricts markets"
+ ],
+ "case_266": [
+  "question restricts markets"
+ ],
+ "case_282": [
+  "question defines booking options"
+ ],
+ "case_291": [
+  "question defines booking options"
+ ],
+ "case_293": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_296": [
+  "question defines booking options"
+ ],
+ "case_302": [
+  "question restricts markets"
+ ],
+ "case_303": [
+  "question restricts markets"
+ ],
+ "case_305": [
+  "question defines booking options"
+ ],
+ "case_307": [
+  "question defines booking options"
+ ],
+ "case_308": [
+  "question defines booking options"
+ ],
+ "case_313": [
+  "question restricts markets"
+ ],
+ "case_319": [
+  "question restricts markets"
+ ],
+ "case_320": [
+  "question restricts markets"
+ ],
+ "case_323": [
+  "question restricts markets"
+ ],
+ "case_328": [
+  "question restricts markets"
+ ],
+ "case_330": [
+  "question restricts markets"
+ ],
+ "case_334": [
+  "question restricts markets"
+ ],
+ "case_343": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_346": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_349": [
+  "question restricts markets"
+ ],
+ "case_352": [
+  "question restricts markets"
+ ],
+ "case_353": [
+  "question restricts markets"
+ ],
+ "case_376": [
+  "question restricts markets"
+ ],
+ "case_379": [
+  "question restricts markets"
+ ],
+ "case_382": [
+  "question restricts markets"
+ ],
+ "case_389": [
+  "question restricts markets"
+ ],
+ "case_392": [
+  "question restricts markets"
+ ],
+ "case_394": [
+  "question restricts markets"
+ ],
+ "case_396": [
+  "question restricts markets"
+ ],
+ "case_399": [
+  "question restricts markets"
+ ],
+ "case_402": [
+  "question restricts markets"
+ ],
+ "case_404": [
+  "question restricts markets"
+ ],
+ "case_412": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_414": [
+  "question restricts markets"
+ ],
+ "case_415": [
+  "question restricts markets"
+ ],
+ "case_416": [
+  "question restricts markets"
+ ],
+ "case_419": [
+  "question restricts markets"
+ ],
+ "case_426": [
+  "question restricts markets"
+ ],
+ "case_429": [
+  "question restricts markets"
+ ],
+ "case_430": [
+  "question restricts markets"
+ ],
+ "case_431": [
+  "question restricts markets"
+ ],
+ "case_433": [
+  "question defines booking options"
+ ],
+ "case_435": [
+  "question restricts markets"
+ ],
+ "case_440": [
+  "question defines booking options"
+ ],
+ "case_441": [
+  "question restricts markets"
+ ],
+ "case_442": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_444": [
+  "question restricts markets"
+ ],
+ "case_446": [
+  "question restricts markets"
+ ],
+ "case_457": [
+  "question restricts markets"
+ ],
+ "case_459": [
+  "question restricts markets"
+ ],
+ "case_463": [
+  "question restricts markets"
+ ],
+ "case_465": [
+  "question restricts markets"
+ ],
+ "case_470": [
+  "question defines booking options"
+ ],
+ "case_471": [
+  "question restricts markets"
+ ],
+ "case_472": [
+  "question restricts markets"
+ ],
+ "case_474": [
+  "question restricts markets"
+ ],
+ "case_477": [
+  "question restricts markets",
+  "question defines booking options"
+ ],
+ "case_479": [
+  "question restricts markets"
+ ],
+ "case_490": [
+  "question restricts markets"
+ ],
+ "case_495": [
+  "question restricts markets"
+ ],
+ "case_505": [
+  "question restricts markets"
+ ],
+ "case_512": [
+  "question restricts markets"
+ ],
+ "case_515": [
+  "question restricts markets"
+ ],
+ "case_518": [
+  "question defines booking options"
+ ],
+ "case_520": [
+  "question defines booking options"
+ ],
+ "case_526": [
+  "question restricts markets"
+ ],
+ "case_529": [
+  "question restricts markets"
+ ],
+ "case_532": [
+  "question defines booking options"
+ ],
+ "case_533": [
+  "question restricts markets"
+ ],
+ "case_536": [
+  "question restricts markets"
+ ],
+ "case_537": [
+  "question restricts markets"
+ ],
+ "case_541": [
+  "question restricts markets"
+ ],
+ "case_546": [
+  "question restricts markets"
+ ],
+ "case_552": [
+  "question restricts markets"
+ ],
+ "case_556": [
+  "question restricts markets"
+ ],
+ "case_561": [
+  "question restricts markets"
+ ],
+ "case_565": [
+  "question restricts markets"
+ ],
+ "case_569": [
+  "question defines booking options"
+ ],
+ "case_570": [
+  "question restricts markets"
+ ],
+ "case_575": [
+  "question restricts markets"
+ ],
+ "case_579": [
+  "question restricts markets"
+ ],
+ "case_584": [
+  "question restricts markets"
+ ],
+ "case_585": [
+  "question restricts markets"
+ ],
+ "case_586": [
+  "question defines booking options"
+ ],
+ "case_588": [
+  "question defines booking options"
+ ],
+ "case_591": [
+  "question restricts markets"
+ ],
+ "case_592": [
+  "question restricts markets"
+ ],
+ "case_596": [
+  "question restricts markets"
+ ],
+ "case_598": [
+  "question restricts markets"
+ ],
+ "case_600": [
+  "question restricts markets"
+ ],
+ "case_605": [
+  "question restricts markets"
+ ],
+ "case_618": [
+  "question restricts markets"
+ ],
+ "case_620": [
+  "question restricts markets"
+ ],
+ "case_626": [
+  "question defines booking options"
+ ],
+ "case_628": [
+  "question restricts markets"
+ ],
+ "case_631": [
+  "question restricts markets"
+ ],
+ "case_638": [
+  "question restricts markets"
+ ],
+ "case_642": [
+  "question restricts markets"
+ ],
+ "case_643": [
+  "question restricts markets"
+ ]
+}
