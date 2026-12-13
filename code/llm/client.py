@@ -91,6 +91,8 @@ def generate_json(
     extra_parts: list[dict] | None = None,
     purpose: str = "",
     temperature: float = 0.0,
+    max_output_tokens: int | None = None,
+    validate=None,
 ) -> dict | list:
     """Return parsed JSON from Gemini. Cached by (model, system, prompt, schema, parts)."""
     global _last_call
@@ -119,6 +121,8 @@ def generate_json(
         raise LLMError("api_key must be passed explicitly (use get_api_key())")
 
     gen_cfg: dict = {"temperature": temperature, "responseMimeType": "application/json"}
+    if max_output_tokens:
+        gen_cfg["maxOutputTokens"] = max_output_tokens
     if schema is not None:
         gen_cfg["responseSchema"] = schema
     body: dict = {
@@ -162,12 +166,7 @@ def generate_json(
                 continue
             raise LLMError(f"Gemini network error: {e}") from None
 
-    try:
-        text = "".join(p.get("text", "") for p in payload["candidates"][0]["content"]["parts"])
-        parsed = json.loads(text)
-    except (KeyError, IndexError, json.JSONDecodeError) as e:
-        raise LLMError(f"Unparseable Gemini response: {str(payload)[:500]}") from e
-
+    # Tokens are spent whether or not the response is usable: log them in every case.
     usage = payload.get("usageMetadata", {})
     entry = {
         "ts": time.time(),
@@ -178,9 +177,19 @@ def generate_json(
         "attempt": attempt,
         "cache_key": key,
         "response_model": payload.get("modelVersion", model),
+        "finish_reason": (payload.get("candidates") or [{}])[0].get("finishReason"),
         "input_tokens": usage.get("promptTokenCount", 0),
         "output_tokens": usage.get("candidatesTokenCount", 0) + usage.get("thoughtsTokenCount", 0),
     }
+    try:
+        text = "".join(p.get("text", "") for p in payload["candidates"][0]["content"]["parts"])
+        parsed = json.loads(text)
+    except (KeyError, IndexError, json.JSONDecodeError) as e:
+        _log_usage({**entry, "status": "unparseable"})
+        raise LLMError(f"Unparseable Gemini response (finish={entry['finish_reason']})") from e
+    if validate is not None and not validate(parsed):
+        _log_usage({**entry, "status": "invalid_response"})
+        raise LLMError(f"Gemini response failed validation (finish={entry['finish_reason']})")
     _log_usage(entry)
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     cache_file.write_text(

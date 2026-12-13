@@ -89,8 +89,8 @@ def main() -> None:
     if args.run:
         got = {r["case_id"]: r for r in csv.DictReader(open(args.run, encoding="utf-8"))}
     else:
-        from evidence.data import load, read_requests
-        from evidence.definitions import load_labels
+        from agent.evidence.data import load, read_requests
+        from agent.evidence.definitions import load_labels
         from main import plan
         data, labels = load(), load_labels()
         got = {r["case_id"]: plan(data, r, labels)

@@ -1,0 +1,2325 @@
+{
+ "case_36": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [
+   "These amounts already reflect returns and offer credits. The signed contribution terms published and effective on 2026-12-15 are $22 per qualifying unit for ad_09",
+   "These amounts already reflect returns and offer credits. The signed contribution terms published and effective on 2026-12-15 are [...] and $25 for ad_11."
+  ],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_43": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_44": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_54": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_57": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_58": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [
+   "cost_per_outcome"
+  ],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_59": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    8.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "single_option",
+    "count",
+    1
+   ],
+   [
+    "incentive_cost",
+    "amount_usd",
+    0.55
+   ]
+  ]
+ },
+ "case_60": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_61": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [
+   "install_eligibility_rejection_rate"
+  ],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    5.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_62": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_63": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_65": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_75": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_78": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_82": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_83": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "evidence_requirement",
+    "count",
+    0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_87": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_91": {
+  "uncovered_sentences": [
+   "Assess a separate test slot in US Eastern using the balance after those rollout allocations."
+  ],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": []
+ },
+ "case_93": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "creative_requirement",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_94": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_99": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_101": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_102": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_103": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_106": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_107": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_109": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_114": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_116": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_118": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_119": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "creative_requirement",
+    "count",
+    0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_121": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_124": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_126": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1.0
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_127": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7.0
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_129": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_133": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_139": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_140": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_149": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_153": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_164": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ],
+   [
+    "evidence_requirement",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_166": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_168": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "min_confirmed_outcomes",
+    "count",
+    0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_171": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_172": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_176": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_205": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_207": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_208": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_209": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_232": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "min_confirmed_outcomes",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_233": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "result_deadline",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_234": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_235": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_236": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_237": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_238": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_240": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_241": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_242": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_244": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_260": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_263": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_264": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_266": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_268": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_276": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_277": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_281": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_282": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "single_option",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_283": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "deliverable",
+    "count",
+    1.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_287": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_288": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_289": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_291": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "budget",
+    "amount_usd",
+    160
+   ],
+   [
+    "incentive_cost",
+    "amount_usd",
+    0.65
+   ],
+   [
+    "secondary_limit",
+    "percent",
+    10.000000000000002
+   ]
+  ]
+ },
+ "case_293": {
+  "uncovered_sentences": [
+   "The signed media plan offers three fixed booking options."
+  ],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    10.000000000000002
+   ],
+   [
+    "evidence_requirement",
+    "percent",
+    10.000000000000002
+   ]
+  ]
+ },
+ "case_294": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "result_deadline",
+    "days",
+    7.0
+   ]
+  ]
+ },
+ "case_307": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_316": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_317": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_350": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_351": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_352": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_354": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_358": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    82.00000000000001
+   ]
+  ]
+ },
+ "case_366": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_370": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_371": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_376": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1
+   ],
+   [
+    "incentive_cost",
+    "count",
+    1
+   ],
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_377": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "deliverable",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_378": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_379": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_380": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "context",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_382": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_387": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_388": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_389": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_391": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_392": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_393": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_394": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_398": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [
+   "Which additional spend can us actually use for first submitted reviews of passing agent changes before the next operating cutoff?"
+  ],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_399": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_value",
+    "amount_usd",
+    42.0
+   ]
+  ]
+ },
+ "case_409": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_412": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1
+   ],
+   [
+    "evidence_requirement",
+    "count",
+    2
+   ]
+  ]
+ },
+ "case_418": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_421": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_422": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_423": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_424": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_425": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_432": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "creative_requirement",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_435": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "creative_requirement",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_440": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_443": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_444": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "context",
+    "count",
+    1.0
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_446": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_447": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_448": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_449": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "deliverable",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_452": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_454": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_455": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_456": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "deliverable",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_457": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_466": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    0.06000000000000001
+   ]
+  ]
+ },
+ "case_470": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "amount_usd",
+    0.6
+   ],
+   [
+    "single_option",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_472": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_value",
+    "amount_usd",
+    26.0
+   ]
+  ]
+ },
+ "case_477": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    2
+   ],
+   [
+    "single_option",
+    "count",
+    1
+   ],
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_481": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    2.0000000000000004
+   ]
+  ]
+ },
+ "case_482": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_487": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_488": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_490": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_491": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_497": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_507": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_510": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_513": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_514": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_518": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "amount_usd",
+    0.7
+   ]
+  ]
+ },
+ "case_520": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "budget",
+    "amount_usd",
+    130
+   ]
+  ]
+ },
+ "case_533": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_534": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_535": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_537": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_546": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_548": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_551": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    12.000000000000002
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_552": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_553": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "secondary_limit",
+    "percent",
+    12.000000000000002
+   ]
+  ]
+ },
+ "case_554": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_555": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_556": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_562": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_565": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_567": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_569": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "block_booking",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_570": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_571": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "creative_requirement",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_572": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_573": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_578": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "min_confirmed_outcomes",
+    "count",
+    0
+   ]
+  ]
+ },
+ "case_580": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_582": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_584": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_586": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "single_option",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_588": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ],
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_608": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_612": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "count",
+    1
+   ],
+   [
+    "result_deadline",
+    "days",
+    7
+   ]
+  ]
+ },
+ "case_613": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_617": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_618": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_619": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_620": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_626": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "incentive_cost",
+    "amount_usd",
+    1.25
+   ]
+  ]
+ },
+ "case_627": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "test_design_requirement",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_03": {
+  "uncovered_sentences": [
+   "The Chicago creative with the most eligible fulfilled units also logged late orders."
+  ],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": []
+ },
+ "case_06": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_07": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ],
+   [
+    "outcome_definition",
+    "days",
+    7.0
+   ]
+  ]
+ },
+ "case_09": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_10": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1.0
+   ]
+  ]
+ },
+ "case_26": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "scope_restriction",
+    "count",
+    1
+   ]
+  ]
+ },
+ "case_637": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_question": [
+   [
+    "outcome_definition",
+    "count",
+    1
+   ]
+  ]
+ }
+}

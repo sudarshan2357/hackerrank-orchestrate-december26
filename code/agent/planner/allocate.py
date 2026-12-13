@@ -14,8 +14,8 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
-from evidence.data import Data
-from evidence.metrics import AdScope, primary_value, secondary_value
+from agent.evidence.data import Data
+from agent.evidence.metrics import AdScope, primary_value, secondary_value
 
 
 def _num(x: str) -> float | None:

@@ -16,8 +16,8 @@ from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(CODE))
-from evidence.definitions import load_labels  # noqa: E402
-from evidence.reports import select  # noqa: E402
+from agent.evidence.definitions import load_labels  # noqa: E402
+from agent.evidence.reports import select  # noqa: E402
 
 DATA = CODE.parent / "dataset"
 labels = load_labels()

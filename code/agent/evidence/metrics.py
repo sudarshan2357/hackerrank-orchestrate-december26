@@ -7,8 +7,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
-from evidence.data import Data
-from evidence.reports import select
+from agent.evidence.data import Data
+from agent.evidence.reports import select
 
 
 @dataclass

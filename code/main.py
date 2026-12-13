@@ -15,10 +15,10 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parent
 sys.path.insert(0, str(CODE))
 
-from evidence.data import REPO, load, read_requests  # noqa: E402
-from evidence.definitions import load_labels  # noqa: E402
-from evidence.metrics import ad_scope_metrics  # noqa: E402
-from planner.allocate import allocate, evaluate  # noqa: E402
+from agent.evidence.data import REPO, load, read_requests  # noqa: E402
+from agent.evidence.definitions import load_labels  # noqa: E402
+from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
+from agent.planner.allocate import allocate, evaluate  # noqa: E402
 
 HEADER = ["case_id", "allocations_json", "unallocated_budget_usd", "decision_metrics_json",
           "creative_recommendations_json", "comparisons_json", "evidence_refs_json", "rationale"]
