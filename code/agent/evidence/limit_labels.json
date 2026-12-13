@@ -1,0 +1,2006 @@
+{
+ "Approved local backup capacity.": {
+  "id": "r0",
+  "status": "current",
+  "indivisible": false,
+  "note": "Approved local backup capacity."
+ },
+ "Boston operations cleared up to $55 of additional spend for this placement and variant.": {
+  "id": "r1",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": 55,
+  "note": "Boston operations cleared up to $55 of additional spend for this placement and variant."
+ },
+ "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 13 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "id": "r2",
+  "status": "other",
+  "indivisible": false,
+  "note": "Slot rules and parameters for standard and accelerated costs."
+ },
+ "Both slots attach to this general PDF version and share the same US population rules. Start February 22 and allow two more days after delivery for confirmed download and failure reports. Standard costs $28 total, needs 24 assigned users per arm, has 30 available per arm in total, and delivers 12 per arm per day. Accelerated costs $22 total, needs 16 per arm, can deliver 16 per arm per day, and has 17 approved unique users per arm in total for the entire slot. The slots are mutually exclusive and the minimums apply to both arms. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "id": "r3",
+  "status": "other",
+  "indivisible": false,
+  "note": "Slot rules and parameters for standard and accelerated costs."
+ },
+ "Both styles are expected after the next pickup delivery. Expand to the two-drink artwork after this revision is visible.": {
+  "id": "r4",
+  "status": "future",
+  "indivisible": false,
+  "note": "Both styles expected after the next pickup delivery."
+ },
+ "Cross-check this unit against the same placement sign-off. Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.": {
+  "id": "r5",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check for caption-only placement and creative instructions."
+ },
+ "Cross-check this unit against the same placement sign-off. Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "id": "r6",
+  "status": "other",
+  "indivisible": false,
+  "note": "Provider-monitoring follow-up cross-check and dimensions."
+ },
+ "Cross-check this unit against the same placement sign-off. Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.": {
+  "id": "r7",
+  "status": "other",
+  "indivisible": false,
+  "note": "Seattle mobile video clearance cross-check."
+ },
+ "Cross-check this unit against the same placement sign-off. Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "id": "r8",
+  "status": "other",
+  "indivisible": false,
+  "note": "Swipe inventory cross-check for gallery placement."
+ },
+ "Cross-check this unit against the same placement sign-off. Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.": {
+  "id": "r9",
+  "status": "other",
+  "indivisible": false,
+  "note": "Talent window and booth clearance cross-check."
+ },
+ "Cross-check this unit against the same placement sign-off. The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "id": "r10",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "id": "r11",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "id": "r12",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "id": "r13",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "id": "r14",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "id": "r15",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Cross-check this unit against the same placement sign-off. Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.": {
+  "id": "r16",
+  "status": "other",
+  "indivisible": false,
+  "note": "Cross-check unit against placement sign-off."
+ },
+ "Current approved ceiling for this delivery line.": {
+  "id": "r17",
+  "status": "current",
+  "indivisible": false,
+  "note": "Current approved ceiling for this delivery line."
+ },
+ "Current signed spend clearance for this placement.": {
+  "id": "r18",
+  "status": "current",
+  "indivisible": false,
+  "note": "Current signed spend clearance for this placement."
+ },
+ "Earlier provisional allocation limit.": {
+  "id": "r19",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Earlier provisional allocation limit."
+ },
+ "Earlier provisional booking quote. The signed quote supersedes it.": {
+  "id": "r20",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "For the next Nashik placement, the only cleared render of the common storefront photo is the top 76% of its height, with the supplied Nashik caption and CTA unchanged. Artwork showing another store address is excluded. Both historical arms used the full uncropped image.": {
+  "id": "r21",
+  "status": "current",
+  "indivisible": false
+ },
+ "Inventory confirmed a caption-only placement. Show the pickup-time promise in copy with Install Now and send no attached image or video.": {
+  "id": "r22",
+  "status": "current",
+  "indivisible": false
+ },
+ "Motion inventory resumes at the next release. This later assignment replaces the caption-only placement.": {
+  "id": "r23",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next allocation window after the current booking closes.": {
+  "id": "r24",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.": {
+  "id": "r25",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.": {
+  "id": "r26",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.": {
+  "id": "r27",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.": {
+  "id": "r28",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.": {
+  "id": "r29",
+  "status": "future",
+  "indivisible": false
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.": {
+  "id": "r30",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.": {
+  "id": "r31",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.": {
+  "id": "r32",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.": {
+  "id": "r33",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.": {
+  "id": "r34",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.": {
+  "id": "r35",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.": {
+  "id": "r36",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.": {
+  "id": "r37",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.": {
+  "id": "r38",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.": {
+  "id": "r39",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next booking proposal with different slot requirements.",
+  "value_per_outcome_usd": null
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.": {
+  "id": "r40",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.": {
+  "id": "r41",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.": {
+  "id": "r42",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.": {
+  "id": "r43",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.": {
+  "id": "r44",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.": {
+  "id": "r45",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.": {
+  "id": "r46",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.": {
+  "id": "r47",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.": {
+  "id": "r48",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.": {
+  "id": "r49",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal with specific slot requirements."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.": {
+  "id": "r50",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal. Different slot requirements after this report becomes visible."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.": {
+  "id": "r51",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal. Different slot requirements after this report becomes visible."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.": {
+  "id": "r52",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal. Different slot requirements after this report becomes visible."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.": {
+  "id": "r53",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal. Different slot requirements after this report becomes visible."
+ },
+ "Next booking proposal. Different slot requirements after this report becomes visible. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.": {
+  "id": "r54",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next booking proposal. Different slot requirements after this report becomes visible."
+ },
+ "Next release for Soundgear Clips stock in the eligible delivery zone.": {
+  "id": "r55",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for Soundgear Clips stock in the eligible delivery zone."
+ },
+ "Next release for approved colorway and sizes available to ship.": {
+  "id": "r56",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for approved colorway and sizes available to ship."
+ },
+ "Next release for campaign delivery in eligible adult exercise areas.": {
+  "id": "r57",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for campaign delivery in eligible adult exercise areas."
+ },
+ "Next release for compatible case models in serviceable pin codes.": {
+  "id": "r58",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for compatible case models in serviceable pin codes."
+ },
+ "Next release for eligible SKU units with a holiday pickup promise.": {
+  "id": "r59",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for eligible SKU units with a holiday pickup promise."
+ },
+ "Next release for eligible dealer appointments by trim and market.": {
+  "id": "r60",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for eligible dealer appointments by trim and market.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for eligible first-order stock while drop is live.": {
+  "id": "r61",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for eligible first-order stock while drop is live.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for featured multipacks in the local fulfillment window.": {
+  "id": "r62",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for featured multipacks in the local fulfillment window.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for inventory for eligible Fold8 switchers.": {
+  "id": "r63",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for inventory for eligible Fold8 switchers.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for participating retailer stock for featured flavors.": {
+  "id": "r64",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for participating retailer stock for featured flavors.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for participating store pickup slots.": {
+  "id": "r65",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for participating store pickup slots.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for playset SKU stock before the gift-delivery promise.": {
+  "id": "r66",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for playset SKU stock before the gift-delivery promise.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for stock and contribution by Coastal Collection SKU.": {
+  "id": "r67",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for stock and contribution by Coastal Collection SKU.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for supported trade-in devices before the price list changes.": {
+  "id": "r68",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for supported trade-in devices before the price list changes.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for verified response capacity for the assigned guide.": {
+  "id": "r69",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Next release for verified response capacity for the assigned guide.",
+  "value_per_outcome_usd": null
+ },
+ "Next release for worker slots for the assigned tests and review exercise.": {
+  "id": "r70",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for worker slots for assigned tests and review exercise."
+ },
+ "Next release for workspaces that can connect both assigned test channels.": {
+  "id": "r71",
+  "status": "future",
+  "indivisible": false,
+  "note": "Next release for workspaces that can connect both assigned test channels."
+ },
+ "Next roster refresh adds eight unique recipients per arm. It is too late to use as an approved quote at the current cutoff.": {
+  "id": "r72",
+  "status": "not_approved",
+  "indivisible": false,
+  "note": "Next roster refresh, too late for current cutoff."
+ },
+ "Next-cycle finance revision: contribution $10.40 before incentive. Not approved for the current booking.": {
+  "id": "r73",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 10.4
+ },
+ "Next-cycle finance revision: contribution $11.45 before incentive. Not approved for the current booking.": {
+  "id": "r74",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 11.45
+ },
+ "Next-cycle finance revision: contribution $12.75 before incentive. Not approved for the current booking.": {
+  "id": "r75",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 12.75
+ },
+ "Next-cycle finance revision: contribution $13.85 before incentive. Not approved for the current booking.": {
+  "id": "r76",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 13.85
+ },
+ "Next-cycle finance revision: contribution $20.05 before incentive. Not approved for the current booking.": {
+  "id": "r77",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 20.05
+ },
+ "Next-cycle finance revision: contribution $30.25 before incentive. Not approved for the current booking.": {
+  "id": "r78",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 30.25
+ },
+ "Next-cycle finance revision: contribution $7.45 before incentive. Not approved for the current booking.": {
+  "id": "r79",
+  "status": "not_approved",
+  "indivisible": false,
+  "value_per_outcome_usd": 7.45
+ },
+ "Next-cycle finance revision: contribution $8.10 before incentive. Not approved for the current booking.": {
+  "id": "r80",
+  "status": "not_approved",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": false,
+  "note": "Next-cycle finance revision. Not approved for the current booking.",
+  "value_per_outcome_usd": 8.1
+ },
+ "Next-cycle finance revision: contribution $8.25 before incentive. Not approved for the current booking.": {
+  "id": "r81",
+  "status": "not_approved",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": false,
+  "note": "Next-cycle finance revision. Not approved for the current booking.",
+  "value_per_outcome_usd": 8.25
+ },
+ "Next-cycle finance revision: contribution $8.35 before incentive. Not approved for the current booking.": {
+  "id": "r82",
+  "status": "not_approved",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": false,
+  "note": "Next-cycle finance revision. Not approved for the current booking.",
+  "value_per_outcome_usd": 8.35
+ },
+ "Placement approval for this variant and segment.": {
+  "id": "r83",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Placement approval for this variant and segment.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary art request was for a matcha comparison card, subject to pickup inventory.": {
+  "id": "r84",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary art request subject to pickup inventory.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary inventory assumed a single in-hand tile.": {
+  "id": "r85",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary inventory assumed a single in-hand tile.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot.": {
+  "id": "r86",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient.": {
+  "id": "r87",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share.": {
+  "id": "r88",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot.": {
+  "id": "r89",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible.": {
+  "id": "r90",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Rate-card renewal pending."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow.": {
+  "id": "r91",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Awareness slot creative requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking.": {
+  "id": "r92",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Black SKU placement reserved."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation.": {
+  "id": "r93",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Commuter-story placement requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language.": {
+  "id": "r94",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Hyderabad inventory language requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen.": {
+  "id": "r95",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Price-led slot clearance condition."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation.": {
+  "id": "r96",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Dark device hero cleared."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot.": {
+  "id": "r97",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Dialogue teaser slot requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving.": {
+  "id": "r98",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Fit placement side-on view requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient.": {
+  "id": "r99",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff. Flavor-first retailer placement requirement."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.": {
+  "id": "r100",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.": {
+  "id": "r101",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.": {
+  "id": "r102",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.": {
+  "id": "r103",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.": {
+  "id": "r104",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.": {
+  "id": "r105",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.": {
+  "id": "r106",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.": {
+  "id": "r107",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.": {
+  "id": "r108",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.": {
+  "id": "r109",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Preliminary slot spec superseded by the signed handoff. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only.",
+  "value_per_outcome_usd": null
+ },
+ "Preliminary slot spec superseded by the signed handoff. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy.": {
+  "id": "r110",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement.": {
+  "id": "r111",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh.": {
+  "id": "r112",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Preliminary slot spec superseded by the signed handoff. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance.": {
+  "id": "r113",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Preliminary slot spec superseded by the signed handoff. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window.": {
+  "id": "r114",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Preliminary slot spec superseded by the signed handoff. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label.": {
+  "id": "r115",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary slot spec superseded by the signed handoff."
+ },
+ "Provider-monitoring follow-up only. The artwork must explicitly use provider and model as the dimensions for tracing AI spend. The reserved destination requires Request a demo.": {
+  "id": "r116",
+  "status": "other",
+  "indivisible": false,
+  "note": "Provider-monitoring follow-up only."
+ },
+ "Provisional accelerated quote: $19 and 28 available per arm. The audience roster had not been deduplicated when this was quoted.": {
+  "id": "r117",
+  "status": "provisional",
+  "indivisible": false,
+  "value_per_outcome_usd": 19.0
+ },
+ "Provisional allocation before review of Soundgear Clips stock in the eligible delivery zone.": {
+  "id": "r118",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Provisional allocation before review of Soundgear Clips stock."
+ },
+ "Provisional allocation before review of approved colorway and sizes available to ship.": {
+  "id": "r119",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Provisional allocation before review of approved colorway and sizes."
+ },
+ "Provisional allocation before review of campaign delivery in eligible adult exercise areas.": {
+  "id": "r120",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of campaign delivery in eligible adult exercise areas.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of compatible case models in serviceable pin codes.": {
+  "id": "r121",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of compatible case models in serviceable pin codes.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of eligible SKU units with a holiday pickup promise.": {
+  "id": "r122",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of eligible SKU units with a holiday pickup promise.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of eligible dealer appointments by trim and market.": {
+  "id": "r123",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of eligible dealer appointments by trim and market.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of eligible first-order stock while drop is live.": {
+  "id": "r124",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of eligible first-order stock while drop is live.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of featured multipacks in the local fulfillment window.": {
+  "id": "r125",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of featured multipacks in the local fulfillment window.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of inventory for eligible Fold8 switchers.": {
+  "id": "r126",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of inventory for eligible Fold8 switchers.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of participating retailer stock for featured flavors.": {
+  "id": "r127",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of participating retailer stock for featured flavors.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of participating store pickup slots.": {
+  "id": "r128",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of participating store pickup slots.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of playset SKU stock before the gift-delivery promise.": {
+  "id": "r129",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Provisional allocation before review of playset SKU stock before the gift-delivery promise.",
+  "value_per_outcome_usd": null
+ },
+ "Provisional allocation before review of stock and contribution by Coastal Collection SKU.": {
+  "id": "r130",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Provisional allocation before review of supported trade-in devices before the price list changes.": {
+  "id": "r131",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Provisional allocation before review of verified response capacity for the assigned guide.": {
+  "id": "r132",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Provisional allocation before review of worker slots for the assigned tests and review exercise.": {
+  "id": "r133",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Provisional allocation before review of workspaces that can connect both assigned test channels.": {
+  "id": "r134",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Provisional clearance before the placement review.": {
+  "id": "r135",
+  "status": "provisional",
+  "indivisible": false
+ },
+ "Revised placement clearance after the next inventory check.": {
+  "id": "r136",
+  "status": "future",
+  "indivisible": false
+ },
+ "Seattle mobile video clearance. Keep the app order-ahead message and show a working pickup-time choice in the video itself. The caption and destination must stay unchanged.": {
+  "id": "r137",
+  "status": "current",
+  "indivisible": false,
+  "note": "Seattle mobile video clearance with app order-ahead message instructions."
+ },
+ "Signed Northeast rollout clearance for the workflow-led ad.": {
+  "id": "r138",
+  "status": "current",
+  "indivisible": false,
+  "note": "Signed Northeast rollout clearance."
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $17.80 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r139",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 125,
+  "incentive_included": false,
+  "value_per_outcome_usd": 17.8
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $18.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r140",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 125,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 18.0
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $27.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r141",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 125,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 27.85
+ },
+ "Signed account finance terms for this full $125 booking. Contribution is $28.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r142",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 125,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 28.0
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $5.85 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r143",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 135,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 5.85
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $6.30 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r144",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 135,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 6.3
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $7.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r145",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 135,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 7.1
+ },
+ "Signed account finance terms for this full $135 booking. Contribution is $9.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r146",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 135,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 9.2
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $10.50 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r147",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 150,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 10.5
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $6.00 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r148",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 150,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 6.0
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $7.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r149",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 150,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 7.4
+ },
+ "Signed account finance terms for this full $150 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r150",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 150.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 9.4
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $11.60 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r151",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 11.6
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $5.20 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r152",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 5.2
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $6.10 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r153",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 6.1
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $6.75 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r154",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 6.75
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $7.55 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r155",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 7.55
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $8.15 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r156",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 8.15
+ },
+ "Signed account finance terms for this full $160 booking. Contribution is $9.40 per qualifying order, after merchandise and fulfillment costs and before the per-order incentive. Use these terms for this reservation only.": {
+  "id": "r157",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 160.0,
+  "incentive_included": false,
+  "note": "Signed account finance terms for this booking",
+  "value_per_outcome_usd": 9.4
+ },
+ "Signed indivisible booking for the next flight: $107 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r158",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 107.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $112 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r159",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 112.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $116 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r160",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 116,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $123 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r161",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 123,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $131 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r162",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 131,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $138 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r163",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 138,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $139 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r164",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 139,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $142 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r165",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 142,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $150 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r166",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 150,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $151 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r167",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 151,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $53 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r168",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 53,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $55 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r169",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 55,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight, full block price.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $57 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r170",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 57.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $60 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r171",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 60.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $62 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r172",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 62.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $65 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r173",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 65.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $69 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r174",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 69.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $71 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r175",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 71.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $73 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r176",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 73.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed indivisible booking for the next flight: $75 total, one market and ad. This is the full block price, not a per-arm test fee. Capacity is already included in the quote. No partial placement.": {
+  "id": "r177",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": 75.0,
+  "incentive_included": null,
+  "note": "Signed indivisible booking for the next flight.",
+  "value_per_outcome_usd": null
+ },
+ "Signed placement clearance for the current rollout.": {
+  "id": "r178",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed placement clearance for the current rollout.",
+  "value_per_outcome_usd": null
+ },
+ "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-10. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "id": "r179",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed placement clearance for current rollout.",
+  "value_per_outcome_usd": 23.0
+ },
+ "Signed placement clearance for the current rollout. London talent clearance for the new overlay begins 2026-12-11. The existing booth cut remains approved for rollout. Media is $23 per arm with no setup charge. The slot takes 19 unique eligible people per arm, with 24 available per arm and room to assign 21 per arm each day. Allow two days after delivery for the claims review. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "id": "r180",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Media is $23 per arm with no setup charge.",
+  "value_per_outcome_usd": 23.0
+ },
+ "Signed placement clearance for the current rollout. The separate New York test slot is January 28. The agreed media floor is $22 for each arm and the experiment readout setup is $6 once. Each arm must book 15 distinct eligible recipients, with 34 available per arm in total and 18 assigned per arm per day. Allow two days after delivery for fulfillment and eligibility reports. Compute the result date by adding full delivery days and then full review days to the start date. The start date is day zero.": {
+  "id": "r181",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": 6.0,
+  "incentive_included": null,
+  "note": "Agreed media floor is $22 for each arm and setup is $6 once.",
+  "value_per_outcome_usd": 22.0
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Demonstration inventory is available if the actual image shows the tilted dresser and open drawers. The headline-only comparison asset is outside this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r182",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. For the workflow-results slot, viewers must see the populated weekly shift schedule. A window that shows only the prompt is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r183",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Product support cleared the how-it-works placement only if viewers can see a Fold8 screen explicitly labeled Quick Share. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r184",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Publisher clearance now requires a visible working pickup-time selector. The full-length presentation is approved for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r185",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Rate-card renewal is still pending. Reserve only the unpriced bring-your-own-phone creative with the “Same phones” proposition visible. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r186",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The awareness slot requires the original group-chat problem to be visible before introducing any build workflow. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r187",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The black SKU placement is reserved for the all-black shoe shown in the image. The white SKU cannot be used in this booking. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r188",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The commuter-story placement must introduce the bar with the train rider visibly holding it. An isolated pack shot cannot fill this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r189",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff and creative notes.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The current Hyderabad inventory requires the offer explanation in Telugu body copy. A shared image and English button do not establish body-copy language. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r190",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff for Telugu body copy requirement in Hyderabad inventory",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The current price-led slot is cleared only if the starting monthly price and four-line qualifier are both legible on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r191",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring monthly price and four-line qualifier to be legible",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The dark device hero is the version cleared under this display inventory. A silver-device front-and-back render is not approved for this reservation. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r192",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring the dark device hero version",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The dialogue teaser slot requires the green-sweater discussion shot with the laptop out of frame. The account cleared the interview excerpt for this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r193",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring the green-sweater discussion shot",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The fit placement requires a side-on view that makes the position of the blue open-ear clip visible while the wearer is moving. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r194",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring side-on view of the blue open-ear clip",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The flavor-first retailer placement requires a legible Salted Caramel Creme wrapper in the opening second. A lifestyle shot with an uncertain flavor label is insufficient. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r195",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring a legible Salted Caramel Creme wrapper",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The meal-planning placement is cleared only for a playback window with the shared meal table visibly on screen. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r196",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring playback window with the shared meal table",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The model-check education slot needs the written anchoring safety headline and model-check caption. Do not ship the demonstration-only tilt visual in this slot. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r197",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring written anchoring safety headline",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The onboarding slot needs the actual automation setup dialog and its trigger fields. Showing generated notes alone cannot fill it. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r198",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring actual automation setup dialog and trigger fields",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The output-verification slot requires the generated draft with its Highlights section visible. A setup modal does not count as a result. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r199",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff requiring generated draft with Highlights section",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The pantry-restock placement requires the solo kitchen-counter sequence. The family table version is booked separately and cannot substitute. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r200",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The placement partner has signed off only the English body copy for this booking. The offer and button stay as served. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r201",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The publisher has sold a maximum 4-second video slot. The played portion must fit the slot and show the order-ahead message. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r202",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The reminder placement requires the purple Payment Links title card to be readable. A checkout capture cannot fill this slot. The destination remains the assigned test-mode exercise. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r203",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The sponsor has cleared only the financial-services PDF and its matching cover. Keep the edition name visible in the delivered artwork. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r204",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The test-flow explainer slot needs a readable example checkout and a visible payment-method list. The destination and the reported qualifying event remain test-mode only. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r205",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The trade-in slot is cleared for the light silver device hero. Match the visible finish, not a color claimed only in copy. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r206",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The training-story slot needs the forward-facing outdoor running footage with the training caption. A fit-only side profile does not satisfy this placement. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r207",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The white SKU display is the only approved presentation for this placement. The still must visibly show a light upper and contrasting Swoosh. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r208",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. The work-session slot needs the opening shot with the presenter visibly at an open laptop. The discussion-only framing is outside its clearance. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r209",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. This renewal is for the cast-led opening in the teaser slot. The “Samsung presents” introduction must be visible in the served window. The approved package uses the delivered ad and its associated asset, caption, and CTA. Apply the limit to the footage that actually played in this placement.": {
+  "id": "r210",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff for renewal cast-led opening in teaser slot.",
+  "value_per_outcome_usd": null
+ },
+ "Signed trafficking handoff for both trial variants in this placement. Use the general engineering PDF this flight. The visible cover must be the general edition, with no “for Financial Services” label. The approved package uses the delivered ad and its associated asset, caption, and CTA. Check the media as served. A preview master is available for production reference.": {
+  "id": "r211",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Signed trafficking handoff using general engineering PDF this flight.",
+  "value_per_outcome_usd": null
+ },
+ "Swipe inventory is signed for the full Stack Leatherette gallery. Start on the card showing several case colors and keep a later dark-red in-hand frame. A stand-alone tile cannot use this booking.": {
+  "id": "r212",
+  "status": "current",
+  "indivisible": true,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Swipe inventory signed for the full Stack Leatherette gallery.",
+  "value_per_outcome_usd": null
+ },
+ "Talent clearance for the live booth returns at the later creative review.": {
+  "id": "r213",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Talent clearance for live booth returns at later creative review.",
+  "value_per_outcome_usd": null
+ },
+ "Talent window for the live postal booth is cleared. Keep both the physical Postal Service sign and the presenter’s purple gift message board visible in the cut. The animated-only card is not in this booking.": {
+  "id": "r214",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Talent window for live postal booth is cleared.",
+  "value_per_outcome_usd": null
+ },
+ "The available stock supports only $25 of additional spend for this version in the scope.": {
+  "id": "r215",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": 25.0,
+  "incentive_included": null,
+  "note": "Available stock supports only $25 of additional spend.",
+  "value_per_outcome_usd": null
+ },
+ "The available stock supports only $30 of additional spend for this version in the scope.": {
+  "id": "r216",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": 30.0,
+  "incentive_included": null,
+  "note": "Available stock supports only $30 of additional spend.",
+  "value_per_outcome_usd": null
+ },
+ "The consideration page uses Learn More and needs the caption to ask how the exact electric trim fits a route. The picture may carry the generic Kangoo Van title. Direct dealer-calendar bookings are a separate placement.": {
+  "id": "r217",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Consideration page uses Learn More with specific electric trim caption.",
+  "value_per_outcome_usd": null
+ },
+ "The cover slot is withdrawn in the next account review. Only the in-hand single tile is allowed after that revision.": {
+  "id": "r218",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Cover slot withdrawn in the next account review.",
+  "value_per_outcome_usd": null
+ },
+ "The creative names the other market's parlour.": {
+  "id": "r219",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Creative names the other market's parlour.",
+  "value_per_outcome_usd": null
+ },
+ "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.": {
+  "id": "r220",
+  "status": "other",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The current pickup card must show both matcha presentations together, including the green-topped cup. Single-serve oolong artwork is excluded from this placement.",
+  "value_per_outcome_usd": null
+ },
+ "The dealer calendar replaces the consideration page in the next schedule.": {
+  "id": "r221",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The dealer calendar replaces the consideration page in the next schedule.",
+  "value_per_outcome_usd": null
+ },
+ "The dealer can support $50 of additional spend in this window.": {
+  "id": "r222",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": 50.0,
+  "incentive_included": null,
+  "note": "The dealer can support $50 of additional spend in this window.",
+  "value_per_outcome_usd": null
+ },
+ "The dealer on this route has no remaining eligible appointments.": {
+  "id": "r223",
+  "status": "exclusion",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The dealer on this route has no remaining eligible appointments.",
+  "value_per_outcome_usd": null
+ },
+ "The earlier pickup brief requested a single Da Hong Pao cup.": {
+  "id": "r224",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The earlier pickup brief requested a single Da Hong Pao cup.",
+  "value_per_outcome_usd": null
+ },
+ "The first quote was for the connected-provider demo slot with a direct demo action.": {
+  "id": "r225",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The first quote was for the connected-provider demo slot with a direct demo action.",
+  "value_per_outcome_usd": null
+ },
+ "The initial order called for a graphic-only creative for mute autoplay.": {
+  "id": "r226",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The initial order called for a graphic-only creative for mute autoplay.",
+  "value_per_outcome_usd": null
+ },
+ "The initial request was for the live postal booth cut.": {
+  "id": "r227",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The initial request was for the live postal booth cut.",
+  "value_per_outcome_usd": null
+ },
+ "The live talent placement switches to a graphic-only flight after the next handoff.": {
+  "id": "r228",
+  "status": "future",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The live talent placement switches to a graphic-only flight after the next handoff.",
+  "value_per_outcome_usd": null
+ },
+ "The mock-up initially used a swipe gallery followed by an in-hand photo.": {
+  "id": "r229",
+  "status": "provisional",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "The mock-up initially used a swipe gallery followed by an in-hand photo.",
+  "value_per_outcome_usd": null
+ },
+ "The next flight will be handed to demand capture. Require provider/model wording and Request a demo.": {
+  "id": "r230",
+  "status": "other",
+  "indivisible": false,
+  "note": "Traffic or creative instruction for the next flight."
+ },
+ "The next pickup window restores the single-oolong slot once inventory is back.": {
+  "id": "r231",
+  "status": "future",
+  "indivisible": false,
+  "note": "Restores slot in the next pickup window."
+ },
+ "The next placement is the swipe gallery. Keep its cover and in-hand photo in the supplied order.": {
+  "id": "r232",
+  "status": "other",
+  "indivisible": false,
+  "note": "Creative order instruction for the swipe gallery."
+ },
+ "The next placement takes caption-only units. Use the same order-ahead offer and Install Now button.": {
+  "id": "r233",
+  "status": "other",
+  "indivisible": false,
+  "note": "Creative instruction for caption-only units."
+ },
+ "The next review adds an ownership awareness slot. The booking cap applies only after that review is effective.": {
+  "id": "r234",
+  "status": "future",
+  "indivisible": false,
+  "note": "Booking cap applies only after the next review."
+ },
+ "The next week adds the route consideration slot at a different cap.": {
+  "id": "r235",
+  "status": "future",
+  "indivisible": false,
+  "note": "Route consideration slot at a different cap added next week."
+ },
+ "The paid unit accepts exactly one image. Show a real hand holding the dark-red case and keep the visible camera cutout. The cover showing multiple colorways is not the accepted render.": {
+  "id": "r236",
+  "status": "other",
+  "indivisible": false,
+  "note": "Creative specifications for the paid unit."
+ },
+ "The participating shops can safely show the Da Hong Pao with Cap only. Use a single served cocoa-topped cup. An ingredient inset is fine. Two served drinks or any matcha hero are outside the placement.": {
+  "id": "r237",
+  "status": "other",
+  "indivisible": false,
+  "note": "Creative and product rules for participating shops."
+ },
+ "The preliminary quote assumed a motion placement that would show the app selector.": {
+  "id": "r238",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Preliminary quote assumed a motion placement."
+ },
+ "The provisional layout was for the direct dealer calendar with an E-Tech artwork label.": {
+  "id": "r239",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Provisional layout for the direct dealer calendar."
+ },
+ "The shared caption is enough during temporary text placement. Motion inventory is paused until the next review.": {
+  "id": "r240",
+  "status": "other",
+  "indivisible": false,
+  "note": "Motion inventory paused until next review"
+ },
+ "The unsigned version assumed a Learn More unit on the consideration page.": {
+  "id": "r241",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Unsigned version assumed a Learn More unit"
+ },
+ "The working draft still describes the ownership-awareness Learn More placement.": {
+  "id": "r242",
+  "status": "provisional",
+  "indivisible": false,
+  "note": "Working draft describes ownership-awareness placement"
+ },
+ "This awareness placement is for cost ownership. Artwork must show a team, project or key-level ownership breakdown. Keep the low-commitment Learn More action.": {
+  "id": "r243",
+  "status": "current",
+  "indivisible": false,
+  "note": "Awareness placement for cost ownership with Learn More action"
+ },
+ "This direct-booking flight uses Book Now and must show the exact E-Tech Electric trim in the artwork itself. A caption alone does not establish trim. Keep the participating-dealer invitation.": {
+  "id": "r244",
+  "status": "current",
+  "indivisible": false,
+  "note": "Direct-booking flight uses Book Now with trim requirement"
+ },
+ "Updated operations approval for Soundgear Clips stock in the eligible delivery zone. Availability is local and cannot be transferred.": {
+  "id": "r245",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for Soundgear Clips stock"
+ },
+ "Updated operations approval for approved colorway and sizes available to ship. Availability is local and cannot be transferred.": {
+  "id": "r246",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for approved colorway and sizes"
+ },
+ "Updated operations approval for campaign delivery in eligible adult exercise areas. Availability is local and cannot be transferred.": {
+  "id": "r247",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for adult exercise areas"
+ },
+ "Updated operations approval for compatible case models in serviceable pin codes. Availability is local and cannot be transferred.": {
+  "id": "r248",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for compatible case models"
+ },
+ "Updated operations approval for eligible SKU units with a holiday pickup promise. Availability is local and cannot be transferred.": {
+  "id": "r249",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for eligible SKU units with holiday pickup"
+ },
+ "Updated operations approval for eligible dealer appointments by trim and market. Availability is local and cannot be transferred.": {
+  "id": "r250",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for eligible dealer appointments by trim and market.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for eligible first-order stock while drop is live. Availability is local and cannot be transferred.": {
+  "id": "r251",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for eligible first-order stock while drop is live.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for featured multipacks in the local fulfillment window. Availability is local and cannot be transferred.": {
+  "id": "r252",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for featured multipacks in the local fulfillment window.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for inventory for eligible Fold8 switchers. Availability is local and cannot be transferred.": {
+  "id": "r253",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for inventory for eligible Fold8 switchers.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for participating retailer stock for featured flavors. Availability is local and cannot be transferred.": {
+  "id": "r254",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for participating retailer stock for featured flavors.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for participating store pickup slots. Availability is local and cannot be transferred.": {
+  "id": "r255",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for participating store pickup slots.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for playset SKU stock before the gift-delivery promise. Availability is local and cannot be transferred.": {
+  "id": "r256",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for playset SKU stock before the gift-delivery promise.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for stock and contribution by Coastal Collection SKU. Availability is local and cannot be transferred.": {
+  "id": "r257",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for stock and contribution by Coastal Collection SKU.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for supported trade-in devices before the price list changes. Availability is local and cannot be transferred.": {
+  "id": "r258",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for supported trade-in devices before the price list changes.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for verified response capacity for the assigned guide. Availability is local and cannot be transferred.": {
+  "id": "r259",
+  "status": "current",
+  "indivisible": false,
+  "block_price_usd": null,
+  "incentive_included": null,
+  "note": "Updated operations approval for verified response capacity for the assigned guide.",
+  "value_per_outcome_usd": null
+ },
+ "Updated operations approval for worker slots for the assigned tests and review exercise. Availability is local and cannot be transferred.": {
+  "id": "r260",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for worker slots for assigned tests."
+ },
+ "Updated operations approval for workspaces that can connect both assigned test channels. Availability is local and cannot be transferred.": {
+  "id": "r261",
+  "status": "current",
+  "indivisible": false,
+  "note": "Updated operations approval for workspaces connecting test channels."
+ },
+ "Use the silent graphic cut. During the first second, show the gift promise and the Cadbury Secret Santa search line. A live performer opening is outside this booking.": {
+  "id": "r262",
+  "status": "other",
+  "indivisible": false,
+  "note": "Creative and trafficking instruction regarding graphic cut and live performer."
+ }
+}

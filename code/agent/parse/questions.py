@@ -25,7 +25,7 @@ from llm.client import LLMError, generate_json, get_api_key  # noqa: E402
 
 OUT = Path(__file__).with_name("question_constraints.json")
 BATCH = 5
-PROMPT_VERSION = "v2"
+PROMPT_VERSION = "v3"
 
 TYPES = {
     "min_confirmed_outcomes": "an option needs at least N confirmed outcomes before it can be funded",
@@ -46,6 +46,11 @@ TYPES = {
     "evidence_requirement": "which evidence/source/report to use or ignore (signed, settled, audit, dashboard, completed test, cutoff)",
     "creative_requirement": "what the creative must show, keep, or avoid (approval, clearance, required elements)",
     "test_design_requirement": "requirements on a proposed or completed A/B test (what to vary, hold fixed, number of tests)",
+    "booking_options": "fixed bookings, blocks or reservations at signed/quoted amounts; give count = how many may be booked; detail says whether partial booking is allowed",
+    "fill_available_room": "use the available room / book up to the cap in each approved market where results support it",
+    "conditional_test_recommendation": "recommend or run a test only if a stated condition holds (e.g. a settled count of zero)",
+    "test_min_media_per_arm": "minimum media spend required per test arm (amount_usd per arm)",
+    "audited_secondary_definition": "the secondary rate comes from an audit/review with a stated numerator and denominator",
     "objective_statement": "what to optimize or rank by, including filters such as 'among ads that pass X'",
     "deliverable": "something the answer must state, compute, cite or explain (not a funding condition)",
     "context": "framing or background that imposes no condition (who asks, why, the situation)",
@@ -64,6 +69,9 @@ INSTRUCTIONS = """For each request, return an object with:
   "percent", "date", "days", "operator", "applies_to" (the ad, market, arm or product it is
   for, in the question's words), "detail" (a short paraphrase of the condition, including any
   qualifier such as "already net of returns" or "published and effective on <date>").
+  Write numbers as digits in numeric fields even when the question spells them ("one" -> 1).
+  Prefer the most specific type: blocks, reservations and fixed booking options are
+  booking_options (not spend_limit); a per-arm media minimum is test_min_media_per_arm.
   Fill numeric, ID and date fields ONLY with values written in the question itself; never
   copy them from the structured columns. Leave a field null when the question does not state it.
   A sentence may give several conditions: make one entry for each. If a sentence gives values
@@ -227,8 +235,14 @@ def _covered(sent: str, quotes: list[str]) -> bool:
     return False
 
 
+_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
+_WORDS.update({"single": 1, "once": 1, "both": 2, "twice": 2, "first": 1})
+
+
 def _numbers(q: str) -> set[float]:
-    return {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q)}
+    nums = {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q)}
+    nums |= {float(v) for w, v in _WORDS.items() if re.search(rf"\b{w}\b", q, re.I)}
+    return nums
 
 
 def check(req: dict, parsed: dict) -> dict:

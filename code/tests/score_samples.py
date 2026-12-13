@@ -91,9 +91,10 @@ def main() -> None:
     else:
         from agent.evidence.data import load, read_requests
         from agent.evidence.definitions import load_labels
-        from main import plan
-        data, labels = load(), load_labels()
-        got = {r["case_id"]: plan(data, r, labels)
+        from main import load_conditions, plan
+        from agent.evidence.limit_labels import load_limit_labels
+        data, labels, ll, conds = load(), load_labels(), load_limit_labels(), load_conditions()
+        got = {r["case_id"]: plan(data, r, labels, ll, conds)
                for r in read_requests(DATA / "sample_marketing_requests.csv")}
 
     per = {cid: score_case(got[cid], exp[cid]) for cid in exp if cid in got}

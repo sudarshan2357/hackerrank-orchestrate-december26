@@ -1,26 +1,64 @@
-"""Baseline allocation: deterministic, generic, no LLM.
+"""Allocation: deterministic, generic, no LLM calls (labels and parsed conditions are inputs).
 
-Rules (from the case_01 trace, CLAUDE.md data rule 5):
+Base rules (case_01 trace, CLAUDE.md data rule 5):
   - Only eligible client scopes of the case are fundable.
-  - A candidate (ad, scope) needs a confirmed primary result and a confirmed
-    secondary result that meets the limit. Pending or failing is not funded.
-  - Candidates are ranked by the objective; budget goes greedily to the best,
-    capped by the scope's max_spend_usd (shared by all ads in that scope), any
-    visible ad_limits.max_spend_usd for that ad and scope, and the budget left.
-  - Amounts are whole dollars (ASSUMPTION A6); leftover stays unallocated.
+  - A candidate (ad, scope) needs a confirmed primary result and a confirmed secondary
+    result that meets the limit. Pending or failing is not funded.
+  - Candidates are ranked by the objective; budget goes greedily to the best, capped by
+    the scope's max_spend_usd (shared by all ads in the scope), the governing ad limit
+    and the budget left. Whole dollars (A6); leftover stays unallocated.
+
+Rules added for conditions the samples do not cover (each tested in tests/test_planner_rules.py):
+  R1 limits   Ad limits are chosen like reports: visible = effective_on and reported_on <= as_of;
+              status future / not_approved are ignored; the latest "current" row governs, a
+              "provisional" row only when no current row is visible; "exclusion" means cap 0;
+              rows with status "other" still cap (conservative, as before).
+  R2 blocks   A governing row marked indivisible is a block: fund exactly its price or nothing.
+              If the question limits how many blocks/options may be booked (single_option /
+              block_booking count), book at most that many. Blocks are ranked on projected
+              outcomes = floor(price / historical spend x historical outcomes).
+  R3 minimum  "Require at least N confirmed outcomes": a candidate needs >= N confirmed outcomes.
+  R4 values   Value per outcome: the CSV column wins; otherwise a current value_terms limit row
+              for that ad and scope; otherwise a per-ad value stated in the question whose
+              effective date is <= as_of. Disagreements with the column are flagged, not applied.
+              The column incentive is subtracted unless the governing terms say it is included.
+  R5 shared   A text spend limit naming two or more ads is a cap shared by those ads; its amount
+              is the latest dated spend-limit amount in the question effective by as_of (amounts
+              dated after as_of are ignored). There is no CSV column for it, so the text applies.
 """
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass
+import re
+from dataclasses import dataclass, field
 
 from agent.evidence.data import Data
-from agent.evidence.metrics import AdScope, primary_value, secondary_value
+from agent.evidence.metrics import AdScope, secondary_value
 
 
-def _num(x: str) -> float | None:
-    x = (x or "").strip()
+def _num(x) -> float | None:
+    if x is None:
+        return None
+    x = str(x).strip()
     return float(x) if x else None
+
+
+@dataclass
+class Context:
+    limit_labels: dict = field(default_factory=dict)   # reason text -> label dict
+    conditions: dict | None = None                     # parsed question constraints
+    flags: list = field(default_factory=list)
+    rules: set = field(default_factory=set)   # which rules changed something, for traces
+
+
+@dataclass
+class Governing:
+    cap: float | None = None
+    block_price: float | None = None
+    value_per_outcome: float | None = None
+    incentive_included: bool | None = None
+    used: list = field(default_factory=list)
+    ignored: list = field(default_factory=list)
 
 
 @dataclass
@@ -31,64 +69,239 @@ class Candidate:
     secondary: float | None
     s_status: str
     meets: bool | None
+    gov: Governing = field(default_factory=Governing)
+    value_per_outcome: float | None = None
+    projected: int | None = None
+    excluded_by: str | None = None
 
 
-def visible_limits(data: Data, scope_id: str, ad_id: str, as_of: str) -> list[dict]:
-    """ASSUMPTION A3: a limit applies once both effective_on and reported_on are <= as_of."""
-    return [r for r in data.limits_by_scope_ad.get((scope_id, ad_id), [])
-            if r["effective_on"] <= as_of and r["reported_on"] <= as_of]
+# ---------- R1 limits ----------
+
+def governing_limits(data: Data, scope_id: str, ad_id: str, as_of: str, labels: dict) -> Governing:
+    g = Governing()
+    rows = sorted(data.limits_by_scope_ad.get((scope_id, ad_id), []),
+                  key=lambda r: (r["reported_on"], r["effective_on"], r["limit_id"]))
+    pools = {"current": [], "provisional": [], "other": []}
+    for r in rows:
+        if r["effective_on"] > as_of or r["reported_on"] > as_of:
+            g.ignored.append((r["limit_id"], "not visible or not effective at as_of"))
+            continue
+        lab = labels.get(r["reason"], {"status": "other"})
+        st = lab.get("status", "other")
+        if st in ("future", "not_approved"):
+            g.ignored.append((r["limit_id"], f"status {st}"))
+            continue
+        if st == "exclusion":
+            g.cap = 0.0
+            g.used.append(r["limit_id"])
+            return g
+        pools.setdefault(st, []).append((r, lab))
+    chosen = pools["current"][-1:] or pools["provisional"][-1:]
+    for r, lab in pools["current"] + pools["provisional"]:
+        if chosen and r is not chosen[0][0]:
+            g.ignored.append((r["limit_id"], f"superseded by {chosen[0][0]['limit_id']}"))
+    caps = []
+    for r, lab in chosen + pools["other"]:
+        g.used.append(r["limit_id"])
+        if r["max_spend_usd"] is not None:
+            caps.append(r["max_spend_usd"])
+    if chosen:
+        r, lab = chosen[0]
+        if lab.get("indivisible"):
+            g.block_price = _num(lab.get("block_price_usd")) or r["max_spend_usd"]
+        g.value_per_outcome = _num(lab.get("value_per_outcome_usd"))
+        g.incentive_included = lab.get("incentive_included")
+    g.cap = min(caps) if caps else None
+    g.naive_cap = min([r["max_spend_usd"] for r in rows if r["effective_on"] <= as_of and r["reported_on"] <= as_of
+                       and r["max_spend_usd"] is not None], default=None)
+    return g
 
 
-def evaluate(data: Data, req: dict, metrics: list[AdScope]) -> list[Candidate]:
-    vpo = _num(req.get("outcome_value_usd", ""))
-    inc = _num(req.get("incentive_cost_usd", ""))
+# ---------- conditions from the question ----------
+
+def _cons(ctx: Context, *types: str) -> list[dict]:
+    if not ctx.conditions:
+        return []
+    return [c for c in ctx.conditions.get("constraints", []) if c.get("type") in types]
+
+
+def min_confirmed(ctx: Context) -> int | None:
+    vals = [int(c["count"]) for c in _cons(ctx, "min_confirmed_outcomes") if c.get("count")]
+    return max(vals) if vals else None
+
+
+def max_bookings(ctx: Context) -> int | None:
+    vals = [int(c["count"]) for c in _cons(ctx, "single_option", "block_booking") if c.get("count")]
+    return min(vals) if vals else None
+
+
+def shared_caps(ctx: Context, as_of: str) -> list[tuple[set, float]]:
+    """R5: [(ads, amount)] for shared caps stated in the question."""
+    lims = _cons(ctx, "spend_limit")
+    groups = [set(re.findall(r"\bad_\d+\b", c.get("quote", ""))) for c in lims]
+    groups = [g for g in groups if len(g) >= 2]
+    dated = [(c["date"], float(c["amount_usd"])) for c in lims
+             if c.get("amount_usd") is not None and c.get("date")
+             and re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["date"])]
+    for d, a in dated:
+        if d > as_of:
+            ctx.flags.append(f"shared cap ${a} effective {d} after as_of: not used")
+    vis = sorted((d, a) for d, a in dated if d <= as_of)
+    if not groups or not vis:
+        return []
+    ctx.rules.add("R5")
+    return [(g, vis[-1][1]) for g in groups]
+
+
+def text_values(ctx: Context, as_of: str) -> dict[str, float]:
+    """Per-ad value per outcome stated in the question, effective by as_of (R4)."""
+    out = {}
+    for c in _cons(ctx, "outcome_value"):
+        amt = _num(c.get("amount_usd"))
+        if amt is None:
+            continue
+        ad = c.get("ad_id") or (re.findall(r"\bad_\d+\b", c.get("quote", "")) or [None])[0]
+        if not ad:
+            continue
+        d = c.get("date")
+        if d and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d) and d > as_of:
+            ctx.flags.append(f"text value {amt} for {ad} effective {d} after as_of {as_of}: not used")
+            continue
+        out[ad] = amt
+    return out
+
+
+# ---------- evaluation ----------
+
+def evaluate(data: Data, req: dict, metrics: list[AdScope], ctx: Context | None = None) -> list[Candidate]:
+    ctx = ctx or Context()
+    col_v = _num(req.get("outcome_value_usd"))
+    inc = _num(req.get("incentive_cost_usd")) or 0.0
     limit = float(req["secondary_limit_pct"])
+    tv = text_values(ctx, req["as_of"]) if req["objective"] == "net_value" else {}
     out = []
     for m in metrics:
-        p, ps = primary_value(m, req["objective"], vpo, inc)
+        gov = governing_limits(data, m.scope_id, m.ad_id, req["as_of"], ctx.limit_labels)
+        if getattr(gov, "naive_cap", None) != gov.cap:
+            ctx.rules.add("R1")
+        if gov.block_price is not None:
+            ctx.rules.add("R2")
+        vpo, inc_here = col_v, inc
+        if req["objective"] == "net_value":
+            other = gov.value_per_outcome if gov.value_per_outcome is not None else tv.get(m.ad_id)
+            if col_v is not None:
+                if other is not None and abs(other - col_v) > 1e-9:
+                    ctx.flags.append(f"{m.ad_id}@{m.scope_id}: value {other} disagrees with column "
+                                     f"{col_v}; column used")
+            else:
+                vpo = other
+                if other is not None:
+                    ctx.rules.add("R4")
+            if gov.value_per_outcome is not None and gov.incentive_included:
+                inc_here = 0.0
+        p, ps = _primary(m, req["objective"], vpo, inc_here)
         s, ss, ok = secondary_value(m, req["secondary_operator"], limit)
-        out.append(Candidate(m, p, ps, s, ss, ok))
+        c = Candidate(m, p, ps, s, ss, ok, gov, vpo)
+        if gov.block_price is not None and m.outcomes is not None and m.spend_usd:
+            c.projected = math.floor(gov.block_price / m.spend_usd * m.outcomes + 1e-9)
+        out.append(c)
     return out
+
+
+def _primary(m: AdScope, objective: str, vpo: float | None, inc: float) -> tuple[float | None, str]:
+    from agent.evidence.metrics import primary_value
+    return primary_value(m, objective, vpo, inc)
 
 
 def _rank_key(c: Candidate, objective: str):
     m = c.m
+    if c.gov.block_price is not None and c.projected is not None:
+        price = c.gov.block_price
+        if objective == "max_confirmed_outcomes":
+            return (-c.projected,)
+        if objective == "net_value":
+            return (-(c.projected * ((c.value_per_outcome or 0.0)) - price),)
+        return ((price / c.projected) if c.projected else math.inf,)
     if objective == "cost_per_outcome":
         return (c.primary,)
     if objective == "max_confirmed_outcomes":
         return (-(m.outcomes / m.spend_usd) if m.spend_usd else 0.0,)
-    # net_value: value returned per dollar of spend
     return (-(c.primary / m.spend_usd) if m.spend_usd else -c.primary,)
 
 
-def allocate(data: Data, req: dict, cands: list[Candidate]) -> tuple[list[dict], float]:
-    budget = float(req["budget_usd"])
-    as_of = req["as_of"]
-    scopes = data.scopes
-    fundable = [c for c in cands
-                if scopes[c.m.scope_id]["eligible"] == 1
-                and c.p_status == "confirmed" and c.primary is not None
-                and c.s_status == "confirmed" and c.meets is True]
-    if req["objective"] == "net_value":
-        fundable = [c for c in fundable if c.primary > 0]
-    fundable.sort(key=lambda c: (_rank_key(c, req["objective"]), c.m.scope_id, c.m.ad_id))
+def _block_net(c: Candidate, inc: float) -> float:
+    v = c.value_per_outcome or 0.0
+    inc_here = 0.0 if c.gov.incentive_included else inc
+    return c.projected * (v - inc_here) - c.gov.block_price
 
-    scope_left = {}
+
+def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None = None) -> tuple[list[dict], float]:
+    ctx = ctx or Context()
+    budget = float(req["budget_usd"])
+    scopes = data.scopes
+    inc = _num(req.get("incentive_cost_usd")) or 0.0
+    n_min = min_confirmed(ctx)
+    n_book = max_bookings(ctx)
+    fundable = []
+    for c in cands:
+        if scopes[c.m.scope_id]["eligible"] != 1:
+            continue
+        if not (c.p_status == "confirmed" and c.primary is not None
+                and c.s_status == "confirmed" and c.meets is True):
+            continue
+        if n_min is not None and (c.m.outcomes or 0) < n_min:
+            c.excluded_by = f"fewer than {n_min} confirmed outcomes"
+            ctx.rules.add("R3")
+            continue
+        if c.gov.block_price is not None:
+            if c.projected is None:
+                continue
+            if req["objective"] == "net_value":
+                c.value_per_outcome = c.value_per_outcome
+                if c.value_per_outcome is None or _block_net(c, inc) <= 0:
+                    c.excluded_by = "block has no positive projected net value"
+                    continue
+        elif req["objective"] == "net_value" and c.primary <= 0:
+            continue
+        fundable.append(c)
+    if req["objective"] == "net_value":
+        # rank blocks on projected net value after the incentive
+        key = lambda c: ((-_block_net(c, inc),) if c.gov.block_price is not None and c.projected is not None  # noqa: E731
+                         else _rank_key(c, req["objective"]), c.m.scope_id, c.m.ad_id)
+    else:
+        key = lambda c: (_rank_key(c, req["objective"]), c.m.scope_id, c.m.ad_id)  # noqa: E731
+    fundable.sort(key=key)
+
+    shared = [[g, a] for g, a in shared_caps(ctx, req["as_of"])]
+    scope_left: dict[str, float] = {}
     left = budget
     allocs = []
+    blocks_booked = 0
     for c in fundable:
         sid = c.m.scope_id
-        cap = scopes[sid]["max_spend_usd"]
         if sid not in scope_left:
+            cap = scopes[sid]["max_spend_usd"]
             scope_left[sid] = math.inf if cap is None else cap
-        ad_caps = [r["max_spend_usd"] for r in visible_limits(data, sid, c.m.ad_id, as_of)
-                   if r["max_spend_usd"] is not None]
-        amt = min([left, scope_left[sid], *ad_caps])
-        amt = math.floor(amt + 1e-9)
+        if c.gov.block_price is not None:
+            if n_book is not None and blocks_booked >= n_book:
+                continue
+            price = c.gov.block_price
+            if price > left + 1e-9 or price > scope_left[sid] + 1e-9:
+                continue
+            amt = price
+            blocks_booked += 1
+        else:
+            caps = [left, scope_left[sid]] + ([c.gov.cap] if c.gov.cap is not None else [])
+            caps += [sh[1] for sh in shared if c.m.ad_id in sh[0]]
+            amt = math.floor(min(caps) + 1e-9)
         if amt <= 0:
             continue
-        allocs.append({"ad_variant_id": c.m.ad_id, "scope": {"scope_id": sid}, "allocation_usd": amt})
+        allocs.append({"ad_variant_id": c.m.ad_id, "scope": {"scope_id": sid},
+                       "allocation_usd": int(amt) if float(amt).is_integer() else amt})
         scope_left[sid] -= amt
         left -= amt
+        for sh in shared:
+            if c.m.ad_id in sh[0]:
+                sh[1] -= amt
     total = sum(a["allocation_usd"] for a in allocs)
     return allocs, round(budget - total, 2)
