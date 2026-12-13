@@ -107,6 +107,23 @@ def evidence(req: dict, cands, allocs, comps) -> list[dict]:
     return refs
 
 
+def data_eligible(c) -> bool:
+    return getattr(c, "eligible", True)
+
+
+def why_not(c, req) -> str:
+    """Code-computed reason an option is not funded (shared by template and LLM facts)."""
+    if c.excluded_by:
+        return c.excluded_by
+    if c.p_status != "confirmed":
+        return f"primary result {c.p_status}"
+    if c.s_status != "confirmed":
+        return f"secondary result {c.s_status}"
+    if c.meets is False:
+        return f"misses the {req['secondary_operator']} {req['secondary_limit_pct']}% limit"
+    return "ranked lower than the funded options for the objective, or no budget or cap room left"
+
+
 def rationale(req: dict, cands, allocs, unalloc, ctx) -> str:
     by = {(c.m.ad_id, c.m.scope_id): c for c in cands}
     parts = []
@@ -122,16 +139,7 @@ def rationale(req: dict, cands, allocs, unalloc, ctx) -> str:
     held = [c for c in cands if (c.m.ad_id, c.m.scope_id) not in {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in allocs}]
     reasons = []
     for c in held[:4]:
-        if c.excluded_by:
-            why = c.excluded_by
-        elif c.p_status != "confirmed":
-            why = f"primary result {c.p_status}"
-        elif c.s_status != "confirmed":
-            why = f"secondary result {c.s_status}"
-        elif c.meets is False:
-            why = f"misses the {req['secondary_operator']} {req['secondary_limit_pct']}% limit"
-        else:
-            why = "ranked lower or capped"
+        why = why_not(c, req) if data_eligible(c) else "scope not eligible for this case"
         reasons.append(f"{c.m.ad_id} in {c.m.scope_id}: {why}")
     if reasons:
         parts.append("Not funded: " + "; ".join(reasons) + ".")

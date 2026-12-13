@@ -1,0 +1,782 @@
+{
+ "case_36": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The rationale correctly identifies ad_09 as the higher-value product based on the provided signed contribution terms of $22 for ad_09 and $25 for ad_11, though the rationale incorrectly states ad_11 was ranked lower despite having a higher contribution per unit."
+ },
+ "case_37": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Colorado and Texas within their respective caps."
+ },
+ "case_44": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The rationale correctly identifies ad_50 as the product to lead based on the provided signed contribution terms of $22 for ad_50 and $25 for ad_51, though the rationale incorrectly states ad_51 was ranked lower despite having a higher contribution per unit."
+ },
+ "case_50": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan reserves the rollout in the requested markets of New York City and Chicago within the specified budget."
+ },
+ "case_52": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Nashik market as requested and adheres to the storefront artwork clearance requirements."
+ },
+ "case_54": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the budget to the eligible California market and adheres to the booking constraints defined in the question."
+ },
+ "case_59": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan selects one eligible Los Angeles booking within the budget and correctly excludes the ineligible Ho Chi Minh City scope."
+ },
+ "case_63": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan funds one complete block in the eligible Dallas–Fort Worth market and correctly excludes the ineligible Monterrey scope."
+ },
+ "case_71": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan funds the eligible California placement and adheres to the market restrictions defined in the question."
+ },
+ "case_72": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan funds the eligible Hyderabad market and correctly excludes the ineligible Pune scope."
+ },
+ "case_75": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Northeast market as allowed by the question and scope eligibility."
+ },
+ "case_78": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the California market as allowed by the question and scope eligibility."
+ },
+ "case_85": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Colorado market as allowed by the question and scope eligibility."
+ },
+ "case_86": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Northeast market as allowed by the question and scope eligibility."
+ },
+ "case_88": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan allocates budget to both New York City and Chicago as requested, staying within the individual scope caps."
+ },
+ "case_89": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Mumbai market as requested."
+ },
+ "case_91": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved rollout placements in US Eastern and US Pacific within their applicable caps."
+ },
+ "case_93": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale claims ad_215 is funded to meet the objective, but the visible ad limits explicitly state the dark device hero is the version cleared, while the question requires checking the actual product image against the active inventory requirement."
+ },
+ "case_100": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan splits the $160 budget across the two approved markets, Northeast and Midwest, within their respective caps."
+ },
+ "case_103": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast market for the requested slot."
+ },
+ "case_113": {
+  "verdict": "concern",
+  "step": 1,
+  "reason": "The plan fails to assess a separate test slot in US Eastern as required by the question, as it only allocates budget to the rollout placements."
+ },
+ "case_121": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved rollout placements in California and New York and includes a test slot in California using the remaining budget."
+ },
+ "case_122": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved rollout placements in Los Angeles and Orange County and assesses a separate test slot in Los Angeles using the balance."
+ },
+ "case_126": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan reserves one workspace creative in the Northeast market as required and excludes the ineligible West Coast market."
+ },
+ "case_127": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan reserves the placement in Dallas–Fort Worth as required and excludes the ineligible Houston market."
+ },
+ "case_128": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Twin Cities market as required by the question."
+ },
+ "case_138": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the supported London and West Midlands rollout as requested."
+ },
+ "case_145": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books one Air Monarch IV media block within the California market as defined by the question."
+ },
+ "case_150": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds approved markets Northeast and Midwest within their respective caps."
+ },
+ "case_153": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved rollout placements in Northeast and West Coast up to their applicable caps."
+ },
+ "case_156": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Twin Cities and Chicago within the specified budget."
+ },
+ "case_158": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan allocates the full $155 block to the eligible scope in New York as requested."
+ },
+ "case_162": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Greater London market and adheres to the signed creative conditions."
+ },
+ "case_176": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible California market within the budget limit."
+ },
+ "case_182": {
+  "verdict": "concern",
+  "step": 2,
+  "reason": "The question requires assessing a separate test slot in Northeast using the balance, but the plan leaves $63 unallocated instead of utilizing it for the requested comparison."
+ },
+ "case_195": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets (Northeast and Midwest) within the specified budget."
+ },
+ "case_196": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Atlanta market and excludes the ineligible Chicago market."
+ },
+ "case_197": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books exactly one complete block at its signed amount as required by the question."
+ },
+ "case_200": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Atlanta market and excludes the ineligible Chicago market."
+ },
+ "case_201": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets (California and Texas) and respects the individual market caps."
+ },
+ "case_205": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the two approved markets and respects the budget and spend limits."
+ },
+ "case_209": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Northeast market and excludes the ineligible Singapore market."
+ },
+ "case_212": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale claims to fulfill the 155 USD budget, but the plan only allocates 112 USD, leaving 43 USD unallocated despite the question asking how to spend the budget."
+ },
+ "case_219": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Seattle market and excludes the ineligible Boston and Seattle scopes."
+ },
+ "case_222": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast market and excludes the ineligible Midwest market."
+ },
+ "case_224": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the $130 budget across the two approved markets and the rationale correctly explains why ad_99 is excluded and why the creative comparison is not yet active."
+ },
+ "case_233": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan funds the rollout placements up to their caps and the rationale correctly identifies that the remaining balance is insufficient to meet the $32 minimum per arm required for a test."
+ },
+ "case_236": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan books the single available pickup slot in Seattle as requested and the rationale explains the selection based on the objective and eligibility."
+ },
+ "case_237": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the full budget to the correct market and the rationale confirms the selection of the silent graphic cut as required by the production note."
+ },
+ "case_241": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan funds the single guide placement for the US market and the rationale correctly identifies the approved general edition asset as required by the signed handoff."
+ },
+ "case_245": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Mumbai market, which is the only eligible market defined in the question."
+ },
+ "case_247": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books one complete block at its signed amount of $107, which is within the $120 budget and adheres to the 'no partial blocks' condition."
+ },
+ "case_251": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Northeast market, which is the only eligible market defined in the question."
+ },
+ "case_256": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Hyderabad and Pune within their respective cap limits."
+ },
+ "case_258": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of US Eastern and US Pacific within their respective cap limits."
+ },
+ "case_261": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates budget to eligible scopes in New York City and Chicago as requested."
+ },
+ "case_265": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates budget to eligible scopes in Mumbai and Delhi NCR as requested."
+ },
+ "case_266": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates budget to eligible scopes in the Northeast and West Coast as requested."
+ },
+ "case_282": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan uses one of the full-budget alternatives as requested."
+ },
+ "case_291": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan uses one of the full-budget alternatives as requested."
+ },
+ "case_293": {
+  "verdict": "concern",
+  "step": 2,
+  "reason": "The plan allocates $62 to ad_13 and $58 to ad_12, which violates the requirement to buy fixed booking options (Seattle video $60, Boston text $60, or the two-market bundle) and exceeds the $60 limit for ad_13 in the Seattle scope."
+ },
+ "case_296": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the allowed market and stays within the $155 budget for the requested block."
+ },
+ "case_302": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible California market and respects the budget."
+ },
+ "case_303": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the allowed Mumbai market and stays within the $150 budget."
+ },
+ "case_305": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the allowed New York City market and stays within the $120 budget."
+ },
+ "case_307": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan correctly identifies the eligible market and adheres to the constraint of booking at most one complete block at its signed amount."
+ },
+ "case_308": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan selects the eligible market and adheres to the constraint of booking at most one complete block at its signed amount."
+ },
+ "case_313": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the budget across the two approved markets and addresses the creative comparison by noting it is awaiting approval."
+ },
+ "case_319": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the budget across the two approved markets and addresses the creative comparison by noting it is awaiting approval."
+ },
+ "case_320": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The plan allocates the budget across the two approved markets and addresses the creative comparison by noting it is awaiting approval."
+ },
+ "case_323": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible New York City market as requested."
+ },
+ "case_328": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan allocates budget across the two approved markets, California and Florida, within the specified budget."
+ },
+ "case_330": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Greater London and West Midlands within their respective caps."
+ },
+ "case_334": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Greater London and West Midlands within their respective caps."
+ },
+ "case_343": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Atlanta market and uses one of the full-budget reservation alternatives as requested."
+ },
+ "case_346": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the California market as requested."
+ },
+ "case_349": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the United States market as requested."
+ },
+ "case_352": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Dallas–Fort Worth and Houston markets as requested."
+ },
+ "case_353": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved US Eastern and US Pacific markets."
+ },
+ "case_376": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the US Eastern market as requested."
+ },
+ "case_379": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast market scope."
+ },
+ "case_382": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible US Eastern market scope."
+ },
+ "case_389": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast market scope."
+ },
+ "case_392": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only eligible scopes within the United States and Canada markets."
+ },
+ "case_394": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Seattle instagram_feed scope."
+ },
+ "case_396": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets and respects the individual ad caps provided in the visible_ad_limits."
+ },
+ "case_399": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible New York market and respects the total budget constraint."
+ },
+ "case_402": {
+  "verdict": "concern",
+  "step": 1,
+  "reason": "The plan allocates $52 to ad_67, which exceeds the signed spend clearance of $52 for the current period, and the total allocation does not utilize the full $145 budget."
+ },
+ "case_404": {
+  "verdict": "concern",
+  "step": 1,
+  "reason": "The plan allocates $87 to ad_67, which exceeds the signed spend clearance of $67 for that specific placement."
+ },
+ "case_412": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books exactly one version of the ad for Seattle as required by the question."
+ },
+ "case_414": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved rollout placements in California and New York within their applicable caps."
+ },
+ "case_415": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Greater London market as requested."
+ },
+ "case_416": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the US Eastern and US Pacific markets which are the only scopes provided."
+ },
+ "case_419": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved New York City and Chicago markets within their respective caps."
+ },
+ "case_426": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan reserves the eligible London and West Midlands placements as requested."
+ },
+ "case_429": {
+  "verdict": "consistent",
+  "step": 3,
+  "reason": "The rationale correctly identifies that no ads meet the first-attempt routing requirement of at least 94% and explains the exclusion of ineligible scopes."
+ },
+ "case_430": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible markets Greater London and West Midlands within their respective caps."
+ },
+ "case_431": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible United States market and correctly excludes the ineligible Berlin market."
+ },
+ "case_433": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible United States facebook_feed scope and respects the cap."
+ },
+ "case_435": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Atlanta market and respects the cap."
+ },
+ "case_440": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books exactly one complete block at its signed amount of $138 as required."
+ },
+ "case_441": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets within their respective caps."
+ },
+ "case_442": {
+  "verdict": "concern",
+  "step": 2,
+  "reason": "The question defines three fixed booking options and requires buying each at most once, but the plan ignores these options and instead allocates arbitrary amounts to individual scopes."
+ },
+ "case_444": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets within their respective caps."
+ },
+ "case_446": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The question requires a test slot in Los Angeles with at least $27 of media per arm, but the plan fails to include this test slot."
+ },
+ "case_457": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Nashik market and respects the storefront artwork clearance requirements."
+ },
+ "case_459": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible United States scope and respects the budget constraints."
+ },
+ "case_463": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only approved markets and respects the individual scope caps."
+ },
+ "case_465": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan splits the budget across the two approved markets and adheres to the signed spend clearances."
+ },
+ "case_470": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan correctly leaves the budget unallocated as the reservations do not offer positive net value."
+ },
+ "case_471": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Mumbai market scope."
+ },
+ "case_472": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved Northeast and Midwest markets within their respective caps."
+ },
+ "case_474": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible New York market scope."
+ },
+ "case_477": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale claims ad_12 is the best option, but the metrics show ad_13 in scope_568 has higher outcomes (253 vs 187) and meets the secondary rate eligibility."
+ },
+ "case_479": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible California market scope."
+ },
+ "case_490": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale fails to specify the comparison or justify switching as requested, and the plan does not include the required separate test slot in Greater London."
+ },
+ "case_495": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan respects the shared cap of $120 and funds only the approved markets."
+ },
+ "case_505": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets within their respective caps."
+ },
+ "case_512": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets within their respective caps."
+ },
+ "case_515": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan respects the shared cap of $150 and funds only the approved markets."
+ },
+ "case_518": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast market and respects the budget constraints."
+ },
+ "case_520": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books one complete block of $123, which is within the $130 budget and respects the no partial blocks condition."
+ },
+ "case_526": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved Colorado and Texas markets within their respective caps."
+ },
+ "case_529": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved California and New York markets within their respective caps."
+ },
+ "case_532": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books the single allowed $125 block for the product with the higher signed contribution per unit."
+ },
+ "case_533": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the two approved markets (California and Texas) and respects the total budget of $160."
+ },
+ "case_536": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the US Eastern market as requested and adheres to the $140 budget."
+ },
+ "case_537": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved markets (Northeast and West Coast) within the available cap room for each."
+ },
+ "case_541": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible Northeast scope for the GitHub exercise within the $130 budget."
+ },
+ "case_546": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved markets (Dallas–Fort Worth and Houston) within the specified cap room for each."
+ },
+ "case_552": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only approved markets and respects the budget and scope caps."
+ },
+ "case_556": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only approved markets and respects the budget and scope caps."
+ },
+ "case_561": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible market in Greater London and respects the budget."
+ },
+ "case_565": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible market in Texas and respects the budget."
+ },
+ "case_569": {
+  "verdict": "consistent",
+  "step": 2,
+  "reason": "The plan books the allowed $125 block for the specified product to maximize contribution."
+ },
+ "case_570": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale fails to address the question's requirement to confirm which current version meets the signed placement note and to suggest one wording change."
+ },
+ "case_575": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets and respects the available room in each."
+ },
+ "case_579": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The rationale fails to explain the completed comparison of the two thumbnails or propose a clean audience-message test as requested."
+ },
+ "case_584": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets and respects the available room in each."
+ },
+ "case_585": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets and respects the available room in each."
+ },
+ "case_586": {
+  "verdict": "concern",
+  "step": 2,
+  "reason": "The question requires booking at most one complete block at its signed amount, but the plan allocates $139 while the signed limit for ad_75 is $139, yet the rationale fails to confirm the calculation of the projected count as requested."
+ },
+ "case_588": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible California scope and respects the cap."
+ },
+ "case_591": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible markets within their respective caps."
+ },
+ "case_592": {
+  "verdict": "concern",
+  "step": 3,
+  "reason": "The question requires assessing a separate test slot in Greater London using the balance after rollout allocations, but the plan leaves $57 unallocated instead of funding the required test."
+ },
+ "case_596": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the eligible California scope within the budget."
+ },
+ "case_598": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved rollout placements in Mumbai and Delhi NCR up to their applicable caps as requested."
+ },
+ "case_600": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan allocates the $140 budget across the two approved markets for eligible attributed first app opens."
+ },
+ "case_605": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan uses the available room in each approved market where delivery-level results support it for fulfilled featured multipack orders."
+ },
+ "case_618": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan splits the $160 budget across the two approved markets for retained Fold8 switcher orders."
+ },
+ "case_620": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds the approved markets for eligible attributed first app opens using the available room."
+ },
+ "case_626": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Atlanta market, which is the only eligible market defined in the question."
+ },
+ "case_628": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Atlanta and Chicago."
+ },
+ "case_631": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the approved markets of Colorado and Texas."
+ },
+ "case_638": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the Nashik market, which is the only eligible market defined in the question."
+ },
+ "case_642": {
+  "verdict": "consistent",
+  "step": 1,
+  "reason": "The plan funds only the US Eastern market, which is the only eligible market defined in the question."
+ },
+ "case_643": {
+  "verdict": "concern",
+  "step": 1,
+  "reason": "The plan fails to provide the required routing audit for the Spanish delivery as requested by the question."
+ }
+}

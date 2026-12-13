@@ -24,6 +24,7 @@ from agent.writer import template as T  # noqa: E402
 from agent.writer.facts import completed_comparisons  # noqa: E402
 
 PARSED = CODE / "agent" / "parse" / "question_constraints.json"
+TRACES = CODE / "traces"
 
 
 def load_conditions() -> dict:
@@ -75,6 +76,7 @@ def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
         "evidence_refs_json": _j(T.evidence(req, cands, allocs, comps)),
         "_rules": sorted(ctx.rules),
         "rationale": T.rationale(req, cands, allocs, unalloc, ctx),
+        "_work": (cands, allocs, unalloc, comps, ctx),
     }
 
 
@@ -82,17 +84,58 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--requests", default=str(REPO / "dataset" / "marketing_requests.csv"))
     ap.add_argument("--out", default=str(REPO / "output.csv"))
+    ap.add_argument("--writer", choices=["template", "llm"], default="template")
+    ap.add_argument("--limit", type=int, default=0, help="LLM-write only the first N cases (trial)")
     args = ap.parse_args()
     data = load()
     labels, ll, conds = load_labels(), load_limit_labels(), load_conditions()
-    rows = [plan(data, r, labels, ll, conds) for r in read_requests(Path(args.requests))]
+    reqs = read_requests(Path(args.requests))
+    rows = [plan(data, r, labels, ll, conds) for r in reqs]
+    writer_trace = {}
+    if args.writer == "llm":
+        writer_trace = llm_write(data, reqs, rows, args.limit)
     with open(args.out, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=HEADER, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(rows)
-    trace = Path(args.out).with_suffix(".rules.json")
-    trace.write_text(json.dumps({r["case_id"]: r["_rules"] for r in rows}), encoding="utf-8", newline="\n")
+    TRACES.mkdir(parents=True, exist_ok=True)
+    (TRACES / f"{Path(args.out).stem}.rules.json").write_text(
+        json.dumps({r["case_id"]: r["_rules"] for r in rows}), encoding="utf-8", newline="\n")
+    if writer_trace:
+        (TRACES / f"{Path(args.out).stem}.writer.json").write_text(
+            json.dumps(writer_trace, ensure_ascii=False, indent=1), encoding="utf-8", newline="\n")
     print(f"wrote {len(rows)} rows to {args.out}")
+
+
+def llm_write(data, reqs, rows, limit: int = 0) -> dict:
+    """Replace templated text with validated LLM text, 5 cases per call. Allocations untouched."""
+    from agent.planner.test_cost import test_feasibility
+    from agent.writer import llm_writer as W
+    from agent.writer.media import load_descriptions
+    from llm.client import get_api_key
+    key = get_api_key()
+    media = load_descriptions()
+    todo = []
+    for req, row in zip(reqs, rows):
+        cands, allocs, unalloc, comps, ctx = row["_work"]
+        feas = test_feasibility(ctx.conditions, unalloc)
+        todo.append((req, row, W.build_facts(data, req, cands, allocs, unalloc, comps, feas, media), feas))
+    if limit:
+        todo = todo[:limit]
+    trace = {}
+    for i in range(0, len(todo), W.BATCH):
+        chunk = todo[i:i + W.BATCH]
+        res = W.write_batch([f for _, _, f, _ in chunk], key)
+        for req, row, facts, feas in chunk:
+            out = res[req["case_id"]]
+            before = row["allocations_json"], row["unallocated_budget_usd"]
+            row.update(W.merge(req, facts, out, row, feas))
+            assert (row["allocations_json"], row["unallocated_budget_usd"]) == before, "writer changed allocations"
+            trace[req["case_id"]] = {"accepted": "writer_fallback" not in out,
+                                     **({k: out[k] for k in ("writer_fallback", "first_errors") if k in out})}
+        print(f"writer batch {i // W.BATCH + 1}/{(len(todo) + W.BATCH - 1) // W.BATCH}: "
+              f"{sum(v['accepted'] for v in trace.values())}/{len(trace)} accepted", flush=True)
+    return trace
 
 
 if __name__ == "__main__":

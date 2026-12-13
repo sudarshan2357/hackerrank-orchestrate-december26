@@ -8,7 +8,9 @@ Sections:
   B. Precomputed artifacts the run reads (definition labels, question constraints,
      ad-limit labels). Their calls predate run IDs, so they are counted as an UPPER
      BOUND: every logged call for those purposes, including superseded versions.
-  C. Other development calls (probes, trials, failures, retries): reported, not attributed.
+  C. Other development calls (probes, trials, other runs): reported, not attributed. Live
+     calls made while building media descriptions appear here; their reuse in the final run is
+     counted in A through cache hits with original tokens.
 Cost: the free tier bills $0. A list-price estimate is printed only if PRICES is filled
 with verified per-million-token prices.
 """
@@ -57,9 +59,12 @@ def main() -> None:
     ap.add_argument("--requests", type=int, default=500)
     a = ap.parse_args()
     E = [json.loads(l) for l in LOG.read_text(encoding="utf-8").splitlines() if l.strip()]
+    blocked = [e for e in E if str(e.get("status", "")).endswith("_blocked")]
+    E = [e for e in E if not str(e.get("status", "")).endswith("_blocked")]   # never reached the API
     run = [e for e in E if e.get("run_id") == a.run_id]
     art = [e for e in E if e.get("purpose") in ARTIFACT_PURPOSES and not e.get("cached") and not e.get("run_id")]
-    other = [e for e in E if e.get("purpose") not in ARTIFACT_PURPOSES and not e.get("cached") and not e.get("run_id")]
+    other = [e for e in E if not e.get("cached") and e.get("run_id") != a.run_id
+             and not (e.get("purpose") in ARTIFACT_PURPOSES and not e.get("run_id"))]
     n = a.requests
     L = ["# Token usage and cost", "",
          f"Final run: `{a.run_id}`, {n} scored requests. Provider: Google Gemini API (free tier). "
@@ -113,6 +118,7 @@ def main() -> None:
               "- List-price estimate: " + ("; ".join(f"{m}: ${_cost(m, tot_in, tot_out):.4f}" for m in PRICES)
                                            if PRICES else "not given, because no verified list price for the "
                                            "model was available when this report was built."),
+              f"- Requests refused locally by the daily-call guard or cache-only mode (never sent): {len(blocked)}.",
               f"- Development calls outside the submission (section C): {TC['calls']} attempts, "
               f"{TC['in']:,} input and {TC['out']:,} output tokens.", ""])
     (HERE / "usage_report.md").write_text("\n".join(L), encoding="utf-8", newline="\n")

@@ -65,6 +65,25 @@ def _log_usage(entry: dict) -> None:
         f.write(json.dumps(entry, ensure_ascii=False) + "\n")
 
 
+def _live_calls_today(model: str) -> int:
+    """Live attempts logged today (IST) for this model, from the usage log."""
+    import datetime as _dt
+    ist = _dt.timezone(_dt.timedelta(hours=5, minutes=30))
+    today = _dt.datetime.now(ist).date()
+    n = 0
+    if USAGE_LOG.exists():
+        for line in USAGE_LOG.read_text(encoding="utf-8").splitlines():
+            try:
+                e = json.loads(line)
+            except json.JSONDecodeError:
+                continue
+            if (e.get("model") == model and not e.get("cached") and isinstance(e.get("ts"), (int, float))
+                    and not str(e.get("status", "")).endswith("_blocked")
+                    and _dt.datetime.fromtimestamp(e["ts"], ist).date() == today):
+                n += 1
+    return n
+
+
 def list_models(*, api_key: str, purpose: str = "list_models") -> list[str]:
     """List available model names. Logged like any other model API call (no tokens)."""
     req = urllib.request.Request(
@@ -120,6 +139,11 @@ def generate_json(
                     + orig.get("thoughtsTokenCount", 0)})
         return cached["parsed"]
 
+    limit = int(os.environ.get("LLM_DAILY_LIMIT", "0") or 0)
+    if limit and _live_calls_today(model) >= limit:
+        _log_usage({"ts": time.time(), "model": model, "purpose": purpose, "cached": False,
+                    "status": "daily_limit_blocked", "input_tokens": 0, "output_tokens": 0})
+        raise LLMError(f"daily call guard reached for {model} ({limit})")
     if os.environ.get("LLM_CACHE_ONLY") == "1":
         _log_usage({"ts": time.time(), "model": model, "purpose": purpose, "cached": False,
                     "status": "cache_miss_blocked", "input_tokens": 0, "output_tokens": 0})
