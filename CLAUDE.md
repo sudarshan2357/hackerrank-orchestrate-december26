@@ -2,6 +2,38 @@
 
 # Project guide: "Are the Campaigns Working?"
 
+## Current state (2026-12-13, 15:00 IST; last commit 7848c96)
+- **Final run:** `final-20261213b`. It produced root `output.csv` (git-ignored; copy in
+  `submission-stage/output_final.csv`). Templated fallback: `submission-stage/output_fallback.csv`
+  from run `fallback-20261213T0852`. Allocations are identical in both.
+- **Results:** contract validator 0 problems; evaluator 344 PASS / 156 REVIEW (flagged) / 0 FAIL;
+  judge 140 consistent / 16 concern (advisory: case_402 and case_404 checked by hand, judge wrong);
+  samples 37/37; rule tests 10/10; isolation check OK; writer accepted 499/500 (case_195 templated).
+- **Reproduce:** `LLM_RUN_ID=<new id> WRITER_CACHE_ONLY=1 bash code/run_final.sh`. It uses cached
+  responses only for labels, media and writer, and live calls only for judge cache misses. The
+  guard `LLM_DAILY_LIMIT` defaults to 480 per model per IST day. Then
+  `python code/evaluation/usage_report.py --run-id <id>`. Fallback without LLM:
+  `python code/main.py` (template writer).
+- **Pipeline:** `agent/parse` (question constraints v2 + v3 reparse) → `agent/evidence`
+  (report rule, LLM labels for definitions and ad-limit reasons) → `agent/planner/allocate.py`
+  (base rule + R1 limit selection, R2 blocks/single option, R3 minimum outcomes, R4 value per outcome,
+  R5 shared caps; `test_cost.py`) → `agent/writer` (facts, template, validated LLM writer, media) →
+  `evaluation` (deterministic E1-E8 independent of the agent, LLM judge on flagged cases, usage
+  report). The planner is frozen.
+- **Quota:** `gemini-3.5-flash-lite` reached the 480 guard on 2026-12-13, so make no more calls
+  with it today. The judge fell back to `gemini-3.1-flash-lite`.
+- **Known limitations:** scope restrictions from question text not applied (column eligibility
+  only); booking options defined in question text (case_293, case_442) unsupported; audited
+  secondary denominator adjustment unverified; result deadlines / `fits_deadline` not computed;
+  conditional test recommendation ("only if settled count is zero") not enforced; projections only for
+  blocks; proposed-test costs only when per-arm prices were parsed (test slots asked in case_113,
+  182, 446, 490, 592 may be missing); case_36/case_44 rationales do not explain ranking on projected
+  contribution. The usage report counts artifact calls as an upper bound, because they were made
+  before run IDs existed.
+- **Left:** package `code.zip` (code/, evaluation.md, usage_report.md, scored traces from
+  `code/traces/`); export agent traces per `agent_trace_instructions.md`; final log.txt check;
+  submission per `SUBMISSION.md`.
+
 ## Goal
 For each of the 500 requests in `dataset/marketing_requests.csv`, produce one campaign plan
 (which ads to fund, in which scope, for how many USD) that optimizes the client's primary
