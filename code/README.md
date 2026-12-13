@@ -160,12 +160,14 @@ It stops if a traced allocation differs from the row in `output.csv`. Each trace
 - `ad_scopes`: one entry per (ad, scope) candidate:
   - `records_used`: the report IDs that count.
   - `records_rejected`: each report the selector dropped, with its reason and kind
-    (`after_cutoff`, `non_authoritative` for planning definitions, `superseded`).
+    (`after_cutoff`; `non_authoritative` for planning definitions and for provisional reports
+    set aside while an authoritative one is visible; `superseded` for an older report of the
+    same kind).
   - `pending_settles_on`: when pending results settle.
   - `metrics`: spend, outcomes, the secondary numerator and denominator, the primary value,
     the secondary rate, each with its status, and the limit check.
-  - `ad_limits`: the limits used, the limits rejected (reason, kind) and the resulting cap or
-    block price.
+  - `ad_limits`: the limits used, the limits rejected (reason and kind; a provisional limit set
+    aside for a current one is `non_authoritative`) and the resulting cap or block price.
 - `allocation_decisions`: what `allocate()` did with each candidate. A skipped candidate has
   its reason: ineligible scope, primary or secondary pending or failing the limit, a
   question rule, or nothing left under the caps. A funded candidate has its rank, its amount
