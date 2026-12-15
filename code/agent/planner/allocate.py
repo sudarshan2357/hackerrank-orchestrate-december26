@@ -28,6 +28,10 @@ Rules added for conditions the samples do not cover (each tested in tests/test_p
   R5 shared   A text spend limit naming two or more ads is a cap shared by those ads; its amount
               is the latest dated spend-limit amount in the question effective by as_of (amounts
               dated after as_of are ignored). There is no CSV column for it, so the text applies.
+  R6 capacity A governing limit row's remaining_capacity is a cap in outcome units (v2c): spend
+              may not exceed capacity x historical cost per outcome (spend / confirmed outcomes)
+              for that ad and scope. It joins the other caps; a block priced above it is not booked.
+              With no confirmed outcomes the cost per outcome is unknown and no capacity cap is set.
 """
 from __future__ import annotations
 
@@ -69,6 +73,7 @@ class Governing:
     block_price: float | None = None
     value_per_outcome: float | None = None
     incentive_included: bool | None = None
+    capacity: float | None = None        # R6: remaining_capacity of the governing rows, outcome units
     used: list = field(default_factory=list)
     ignored: list = field(default_factory=list)
 
@@ -85,6 +90,7 @@ class Candidate:
     value_per_outcome: float | None = None
     projected: int | None = None
     excluded_by: str | None = None
+    capacity_cap: float | None = None   # R6: capacity x cost per outcome, USD
 
 
 # ---------- R1 limits ----------
@@ -116,11 +122,14 @@ def governing_limits(data: Data, scope_id: str, ad_id: str, as_of: str, labels: 
                 g.ignored.append((r["limit_id"],
                                   f"superseded by later {pool} {chosen[0][0]['limit_id']}" if pool == chosen_pool
                                   else f"provisional; current {chosen[0][0]['limit_id']} visible"))
-    caps = []
+    caps, capacities = [], []
     for r, lab in chosen + pools["other"]:
         g.used.append(r["limit_id"])
         if r["max_spend_usd"] is not None:
             caps.append(r["max_spend_usd"])
+        if r.get("remaining_capacity") is not None:
+            capacities.append(float(r["remaining_capacity"]))
+    g.capacity = min(capacities) if capacities else None
     if chosen:
         r, lab = chosen[0]
         if lab.get("indivisible"):
@@ -240,8 +249,20 @@ def evaluate(data: Data, req: dict, metrics: list[AdScope], ctx: Context | None 
         c = Candidate(m, p, ps, s, ss, ok, gov, vpo)
         if gov.block_price is not None and m.outcomes is not None and m.spend_usd:
             c.projected = math.floor(gov.block_price / m.spend_usd * m.outcomes + 1e-9)
+        c.capacity_cap = capacity_cap(gov.capacity, m)
         out.append(c)
     return out
+
+
+def capacity_cap(capacity: float | None, m: AdScope) -> float | None:
+    """R6: capacity (outcome units) x historical cost per outcome; None when either is unknown."""
+    if capacity is None:
+        return None
+    if capacity <= 0:
+        return 0.0
+    if not m.outcomes or m.spend_usd is None:
+        return None
+    return capacity * m.spend_usd / m.outcomes
 
 
 def _primary(m: AdScope, objective: str, vpo: float | None, inc: float) -> tuple[float | None, str]:
@@ -333,6 +354,10 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
                 skip(c, f"rank {rank}: booking limit of {n_book} reached")
                 continue
             price = c.gov.block_price
+            if c.capacity_cap is not None and price > c.capacity_cap + 1e-9:
+                ctx.rules.add("R6")
+                skip(c, f"rank {rank}: block price {price} exceeds remaining capacity cap {round(c.capacity_cap, 2)}")
+                continue
             if price > left + 1e-9 or price > scope_left[sid] + 1e-9:
                 skip(c, f"rank {rank}: block price {price} exceeds budget left {left} or scope cap left {scope_left[sid]}")
                 continue
@@ -342,9 +367,14 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
         else:
             caps = [left, scope_left[sid]] + ([c.gov.cap] if c.gov.cap is not None else [])
             caps += [sh[1] for sh in shared if c.m.ad_id in sh[0]]
+            if c.capacity_cap is not None:
+                if c.capacity_cap < min(caps) - 1e-9:
+                    ctx.rules.add("R6")
+                caps.append(c.capacity_cap)
             amt = math.floor(min(caps) + 1e-9)
             cap_trace = {"budget_left": left, "scope_cap_left": scope_left[sid], "ad_limit": c.gov.cap,
-                         "shared_caps_left": [sh[1] for sh in shared if c.m.ad_id in sh[0]]}
+                         "shared_caps_left": [sh[1] for sh in shared if c.m.ad_id in sh[0]],
+                         "capacity_cap": None if c.capacity_cap is None else round(c.capacity_cap, 2)}
         cap_trace = {k: (None if v == math.inf else v) for k, v in cap_trace.items()}
         if amt <= 0:
             skip(c, f"rank {rank}: nothing left under caps {cap_trace}")

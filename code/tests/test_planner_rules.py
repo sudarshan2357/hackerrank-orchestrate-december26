@@ -33,9 +33,10 @@ def make(scopes, delivs, limits=()):
         d.secondary_by_delivery[did].append({"report_id": f"s_{did}", "delivery_id": did, "metric": "sec",
                                              "numerator": num, "denominator": den, "window_days": 7,
                                              "reported_on": "2026-05-05", "settles_on": None})
-    for i, (sid, ad, cap, eff, rep, reason) in enumerate(limits):
+    for i, (sid, ad, cap, eff, rep, reason, *capacity) in enumerate(limits):
         d.limits_by_scope_ad[(sid, ad)].append({"limit_id": f"l{i}", "scope_id": sid, "ad_id": ad,
-                                                "max_spend_usd": cap, "remaining_capacity": None,
+                                                "max_spend_usd": cap,
+                                                "remaining_capacity": capacity[0] if capacity else None,
                                                 "effective_on": eff, "reported_on": rep, "reason": reason})
     return d
 
@@ -149,6 +150,41 @@ def test_v2b_evaluator_marks_needs_review():
     spec.loader.exec_module(em)
     assert em.needs_review({"values_not_in_own_quote": [[3, "outcome_value: amount_usd 42.0 not in its own quote"]]})
     assert em.needs_review({"uncovered_sentences": ["x"], "values_not_in_own_quote": []}) == []
+
+
+def test_v2c_remaining_capacity_caps_spend_at_capacity_times_cpo():
+    # a1: $50 bought 10 outcomes (CPO $5). Capacity 4 outcomes -> at most $20, below the $90 ad limit
+    d = make([("s1", 1, 100)], [("d1", "s1", "a1", 50, 10, 0, 10)],
+             [("s1", "a1", 90, "2026-05-01", "2026-05-01", "cur", 4)])
+    ctx = Context(LL, None)
+    allocs, un = run(d, req(budget=100), ctx)
+    assert allocs == [{"ad_variant_id": "a1", "scope": {"scope_id": "s1"}, "allocation_usd": 20}] and un == 80, allocs
+    assert "R6" in ctx.rules
+
+
+def test_v2c_capacity_that_does_not_bind_changes_nothing():
+    d = make([("s1", 1, 100)], [("d1", "s1", "a1", 50, 10, 0, 10)],
+             [("s1", "a1", 90, "2026-05-01", "2026-05-01", "cur", 40)])   # 40 x $5 = $200 > $90
+    ctx = Context(LL, None)
+    allocs, un = run(d, req(budget=100), ctx)
+    assert allocs[0]["allocation_usd"] == 90 and un == 10 and "R6" not in ctx.rules, allocs
+
+
+def test_v2c_block_above_capacity_cap_not_booked():
+    # block $50; CPO $5 and capacity 4 -> $20 cap: the block cannot be bought in part, so it is skipped
+    d = make([("s1", 1, 100)], [("d1", "s1", "a1", 100, 20, 0, 10)],
+             [("s1", "a1", 50, "2026-05-01", "2026-05-01", "block50", 4)])
+    ctx = Context(LL, None)
+    allocs, un = run(d, req("max_confirmed_outcomes", 100), ctx)
+    assert allocs == [] and un == 100, allocs
+    assert any("remaining capacity" in x.get("reason", "") for x in ctx.decisions), ctx.decisions
+
+
+def test_v2c_zero_capacity_funds_nothing():
+    d = make([("s1", 1, 100)], [("d1", "s1", "a1", 50, 10, 0, 10)],
+             [("s1", "a1", 90, "2026-05-01", "2026-05-01", "cur", 0)])
+    allocs, un = run(d, req(budget=100), Context(LL, None))
+    assert allocs == [] and un == 100, allocs
 
 
 def test_r2_block_larger_than_budget_not_prorated():

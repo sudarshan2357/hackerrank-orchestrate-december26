@@ -14,6 +14,7 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 | v1 (tag `v1.0`) | – | 37/37 | 10/10 | 0 | 344 / 156 / 0 |
 | a) booking limit from `booking_options` | 0 | 37/37 | 12/12 | 0 | 344 / 156 / 0 |
 | b) parser check against each condition's own quote | 0 | 37/37 | 15/15 | 0 | 341 / 159 / 0 |
+| c) remaining capacity as a cap in outcome units | 0 | 37/37 | 19/19 | 0 | 341 / 159 / 0 |
 
 ## a) Booking limit read from `booking_options`
 
@@ -80,3 +81,24 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
   REVIEW (case_61, case_358, case_466); the other 6 were already REVIEW.
 - **Tests.** `test_v2b_number_checked_against_its_own_quote`,
   `test_v2b_planner_skips_a_marked_condition`, `test_v2b_evaluator_marks_needs_review`.
+
+## c) Remaining capacity
+
+- **Old behaviour.** `ad_limits.remaining_capacity` was read but never used (assumption A2).
+- **New behaviour (rule R6).** For the governing limit rows of an ad and scope (chosen as in
+  R1), the smallest `remaining_capacity` is a cap in outcome units. It becomes a spend cap of
+  capacity × historical cost per outcome (spend ÷ confirmed outcomes for that ad and scope),
+  next to the budget left, the scope cap, the ad limit and any shared cap. A block priced
+  above that cap is not booked, because a block cannot be bought in part. Capacity 0 means a
+  cap of $0. With no confirmed outcomes the cost per outcome is unknown, so no capacity cap
+  is set. The trace shows `capacity_cap` with the other caps.
+- **Rule in plain words.** Do not buy more outcomes than the client says it can still
+  fulfil. If it can fulfil 4 more orders and an order has cost $5, spend at most $20.
+- **Plans moved: 0 of 500**, which confirms the expectation. 18 limit rows carry a capacity.
+  In the 17 scored cases with one (case_62, 148, 191, 290, 335, 367, 370, 385, 423, 436, 462,
+  473, 492, 514, 557, 576, 629), the capacity is 0 on a row whose `max_spend_usd` is already
+  $0, so nothing new binds. In the sample case_01 the capacity of 12 orders × $9 per order is
+  $108, above the $55 ad limit, so it does not bind there either and the sample still matches.
+- **Tests (made-up data).** `test_v2c_remaining_capacity_caps_spend_at_capacity_times_cpo`
+  ($50 for 10 outcomes, capacity 4 → $20 funded), `test_v2c_capacity_that_does_not_bind_changes_nothing`,
+  `test_v2c_block_above_capacity_cap_not_booked`, `test_v2c_zero_capacity_funds_nothing`.
