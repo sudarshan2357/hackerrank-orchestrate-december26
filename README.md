@@ -1,5 +1,7 @@
 # HackerRank Orchestrate - December 2026
 
+> **My submission (Sudarshan Singh):** a Python planner that decides every dollar, with a model used only to read free text, label records and write explanations. Final rank #1,933 of 4,448, score 57.8/100. See [`code/README.md`](./code/README.md) for the design, how to reproduce the run and the known limitations. The rest of this file is the original HackerRank starter text.
+
 ## Are the Campaigns Working?
 
 Build an agent that tells a marketing agency where to spend its clients’ remaining campaign budgets.
@@ -40,6 +42,8 @@ The blank template at [`dataset/output.csv`](./dataset/output.csv) shows the req
 ---
 
 ## Dataset
+
+> **Not included in this repository.** The dataset belongs to HackerRank and is synthetic. To run the code, copy the `dataset/` folder from the official starter repository (`interviewstreet/hackerrank-orchestrate-december26`) into the repo root, next to `code/`.
 
 The supplied performance figures are synthetic. Each request is a separate client decision from the campaign archive. Use `case_id` to find the evidence for that request and `campaign_id` to find the shared brief.
 

@@ -33,3 +33,6 @@ code/tests/last_sample_score.json
 
 # run traces (shipped in code.zip, not in git)
 code/traces/
+
+# HackerRank challenge data: copy from the official starter repo, do not commit
+dataset/
