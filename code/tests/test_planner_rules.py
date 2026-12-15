@@ -93,6 +93,31 @@ def test_r2_single_block_best_projection_exact_price():
     assert un == 20
 
 
+def test_v2a_booking_options_limit_read_from_its_own_quote():
+    # two blocks that both fit the budget; only booking_options states the limit
+    d = make([("s1", 1, 100), ("s2", 1, 100)],
+             [("d1", "s1", "a1", 100, 20, 0, 10), ("d2", "s2", "a2", 100, 15, 0, 10)],
+             [("s1", "a1", 50, "2026-05-01", "2026-05-01", "block50"),
+              ("s2", "a2", 80, "2026-05-01", "2026-05-01", "block80")])
+    ctx = Context(LL, {"constraints": [{"type": "booking_options", "count": 1,
+                                        "quote": "Book at most one complete block at its signed amount."}]})
+    allocs, un = run(d, req("max_confirmed_outcomes", 200), ctx)
+    assert [a["ad_variant_id"] for a in allocs] == ["a2"] and un == 120, allocs
+    assert any("booking limit of 1 reached" in x.get("reason", "") for x in ctx.decisions), ctx.decisions
+
+
+def test_v2a_option_description_count_is_not_a_limit():
+    # "3" counts uninstalls inside an option description, not bookings: both blocks are booked
+    d = make([("s1", 1, 100), ("s2", 1, 100)],
+             [("d1", "s1", "a1", 100, 20, 0, 10), ("d2", "s2", "a2", 100, 15, 0, 10)],
+             [("s1", "a1", 50, "2026-05-01", "2026-05-01", "block50"),
+              ("s2", "a2", 80, "2026-05-01", "2026-05-01", "block80")])
+    ctx = Context(LL, {"constraints": [{"type": "booking_options", "count": 3,
+                                        "quote": "Seattle: spend $60 for 12 orders with 3 expected uninstalls."}]})
+    allocs, un = run(d, req("max_confirmed_outcomes", 200), ctx)
+    assert sorted(a["ad_variant_id"] for a in allocs) == ["a1", "a2"] and un == 70, allocs
+
+
 def test_r2_block_larger_than_budget_not_prorated():
     d = make([("s1", 1, 100)], [("d1", "s1", "a1", 100, 20, 0, 10)],
              [("s1", "a1", 80, "2026-05-01", "2026-05-01", "block80")])

@@ -17,6 +17,7 @@ agent-trace*/
 # Submission archives and generated output
 *.zip
 /output.csv
+/output_v2.csv
 submission-stage/
 submission-artifacts/
 

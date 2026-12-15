@@ -1,6 +1,6 @@
 # Evaluation
 
-Run: `output.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first.
+Run: `output_v2.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first.
 
 Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 

@@ -15,7 +15,8 @@ Rules added for conditions the samples do not cover (each tested in tests/test_p
               rows with status "other" still cap (conservative, as before).
   R2 blocks   A governing row marked indivisible is a block: fund exactly its price or nothing.
               If the question limits how many blocks/options may be booked (single_option /
-              block_booking count), book at most that many. Blocks are ranked on projected
+              block_booking count, or a booking_options count whose own quote states the
+              limit, e.g. "at most one" - v2a), book at most that many. Blocks are ranked on projected
               outcomes = floor(price / historical spend x historical outcomes).
   R3 minimum  "Require at least N confirmed outcomes": a candidate needs >= N confirmed outcomes.
   R4 values   Value per outcome: the CSV column wins; otherwise a current value_terms limit row
@@ -135,8 +136,26 @@ def min_confirmed(ctx: Context) -> int | None:
     return max(vals) if vals else None
 
 
+_NUM_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
+_LIMIT_RE = re.compile(r"\b(?:at most|only|no more than|up to)\s+(\d+|one|two|three|four|five|six)\b", re.I)
+
+
+def _stated_limit(c: dict) -> int | None:
+    """V2a: a booking_options count is a booking limit only when its own quote states the limit
+    ("at most one", "only two", ...) with that same number. Option descriptions such as
+    "... for 12 orders with 3 expected uninstalls" carry counts that are not limits."""
+    if not c.get("count"):
+        return None
+    for m in _LIMIT_RE.finditer(c.get("quote") or ""):
+        n = m.group(1).lower()
+        if (int(n) if n.isdigit() else _NUM_WORDS[n]) == int(c["count"]):
+            return int(c["count"])
+    return None
+
+
 def max_bookings(ctx: Context) -> int | None:
     vals = [int(c["count"]) for c in _cons(ctx, "single_option", "block_booking") if c.get("count")]
+    vals += [n for n in map(_stated_limit, _cons(ctx, "booking_options")) if n is not None]
     return min(vals) if vals else None
 
 
