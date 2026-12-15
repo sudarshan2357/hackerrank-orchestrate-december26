@@ -16,6 +16,7 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 | b) parser check against each condition's own quote | 0 | 37/37 | 15/15 | 0 | 341 / 159 / 0 |
 | c) remaining capacity as a cap in outcome units | 0 | 37/37 | 19/19 | 0 | 341 / 159 / 0 |
 | d) market restrictions from the question text | 0 | 37/37 | 22/22 | 0 | 341 / 159 / 0 |
+| e) low-evidence flag (no allocation change) | 0 | 37/37 | 23/23 | 0 | 341 / 159 / 0 |
 
 ## a) Booking limit read from `booking_options`
 
@@ -139,3 +140,24 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 - **Tests (made-up data).** `test_v2d_named_market_narrows_funding`,
   `test_v2d_unmapped_partial_or_exclusion_flags_and_does_not_filter` (no scope named, partial
   name, "closed", "run out"), `test_v2d_union_of_named_markets_keeps_both`.
+
+## e) Low-evidence flag, not a block
+
+- **Old behaviour.** A funded pair with very few confirmed outcomes looked the same as one
+  with many.
+- **New behaviour.** For each funded (ad, scope) with fewer than 10 confirmed outcomes,
+  `decision_metrics_json` gets `"low_evidence": {"confirmed_outcomes": N, "threshold": 10}`
+  (the contract allows extra keys; v1 already adds `spend_usd` and `qualifying_outcomes`).
+  Code, not the model, appends one fixed sentence to the rationale: "Low evidence (flag only,
+  allocation unchanged): ad_X in scope_Y has N confirmed outcomes, fewer than 10." It is
+  appended after the writer runs, so writer cache keys do not change. Allocations are
+  computed before the flag and never read it.
+- **Rule in plain words.** If a funded ad rests on fewer than 10 confirmed results, say so
+  next to the numbers and in the explanation, but still fund it as the rules decide.
+- **Plans moved: 0 of 500**, by design. No scored funded pair is below 10: the lowest is
+  exactly 10 (case_118, case_225, case_311, case_522), so no scored row gets the flag and
+  `output_v2.csv` stays byte-identical to v1. In the worked samples the flag appears on
+  case_01 (ad_12 in scope_110, 8 confirmed orders) and case_26 (ad_117 in scope_70, 9).
+  Both still match their expected allocations.
+- **Test.** `test_v2e_low_evidence_flagged_not_blocked` (made-up data: a pair with 4 outcomes
+  is funded and flagged, and allocations equal the unflagged run).

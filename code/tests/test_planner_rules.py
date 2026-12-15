@@ -223,6 +223,23 @@ def test_v2d_union_of_named_markets_keeps_both():
     assert sorted(a["scope"]["scope_id"] for a in allocs) == ["s1", "s2"] and "R7" not in ctx.rules, allocs
 
 
+def test_v2e_low_evidence_flagged_not_blocked():
+    from main import low_evidence, low_evidence_note
+    # a1 has 4 confirmed outcomes (cheapest), a2 has 12: both funded, only a1 flagged
+    d = make([("s1", 1, 40), ("s2", 1, 60)],
+             [("d1", "s1", "a1", 20, 4, 0, 10), ("d2", "s2", "a2", 60, 12, 0, 10)])
+    r = req(budget=100)
+    ctx = Context(LL, None)
+    cands = evaluate(d, r, ad_scope_metrics(d, r, {}), ctx)
+    allocs, un = allocate(d, r, cands, ctx)
+    assert [a["allocation_usd"] for a in allocs] == [40, 60] and un == 0, allocs   # unchanged by the flag
+    low = low_evidence(cands, allocs)
+    assert low == [("a1", "s1", 4)], low
+    note = low_evidence_note(low)
+    assert "a1 in s1 has 4 confirmed outcomes" in note and "allocation unchanged" in note, note
+    assert low_evidence_note([]) == ""
+
+
 def test_r2_block_larger_than_budget_not_prorated():
     d = make([("s1", 1, 100)], [("d1", "s1", "a1", 100, 20, 0, 10)],
              [("s1", "a1", 80, "2026-05-01", "2026-05-01", "block80")])
