@@ -18,8 +18,9 @@ AS_OF = "2026-05-10"
 def make(scopes, delivs, limits=()):
     """scopes: (sid, eligible, cap). delivs: (did, sid, ad, spend, outcomes, sec_num, sec_den)."""
     d = Data()
-    for sid, el, cap in scopes:
-        s = {"scope_id": sid, "case_id": "case_x", "eligible": el, "max_spend_usd": cap}
+    for sid, el, cap, *region in scopes:
+        s = {"scope_id": sid, "case_id": "case_x", "eligible": el, "max_spend_usd": cap,
+             "region": region[0] if region else None}
         d.scopes[sid] = s
         d.scopes_by_case["case_x"].append(s)
     for did, sid, ad, spend, oc, num, den in delivs:
@@ -185,6 +186,41 @@ def test_v2c_zero_capacity_funds_nothing():
              [("s1", "a1", 90, "2026-05-01", "2026-05-01", "cur", 0)])
     allocs, un = run(d, req(budget=100), Context(LL, None))
     assert allocs == [] and un == 100, allocs
+
+
+def _two_markets():
+    return make([("s1", 1, 50, "Greater London"), ("s2", 1, 50, "West Midlands")],
+                [("d1", "s1", "a1", 20, 10, 0, 10), ("d2", "s2", "a2", 20, 10, 0, 10)])
+
+
+def _restrict(quote, applies_to=None):
+    return Context(LL, {"constraints": [{"type": "scope_restriction", "quote": quote, "applies_to": applies_to}]})
+
+
+def test_v2d_named_market_narrows_funding():
+    ctx = _restrict("Fund the rollout in Greater London only.", "Greater London")
+    allocs, un = run(_two_markets(), req(budget=100), ctx)
+    assert [a["scope"]["scope_id"] for a in allocs] == ["s1"] and un == 50 and "R7" in ctx.rules, allocs
+
+
+def test_v2d_unmapped_partial_or_exclusion_flags_and_does_not_filter():
+    for quote in ("Split the budget across the two approved markets.",   # names no scope
+                  "Fund the London rollout first.",                      # "London" is only part of "Greater London"
+                  "West Midlands is closed for this flight.",            # exclusion: not guessed
+                  "We have run out of West Midlands pickup slots."):     # supply used up = exclusion
+        ctx = _restrict(quote)
+        allocs, un = run(_two_markets(), req(budget=100), ctx)
+        assert sorted(a["scope"]["scope_id"] for a in allocs) == ["s1", "s2"] and un == 0, (quote, allocs)
+        assert "R7" not in ctx.rules and any("scope restriction not mapped" in f for f in ctx.flags), (quote, ctx.flags)
+
+
+def test_v2d_union_of_named_markets_keeps_both():
+    # rollout names both markets; a separate test-slot sentence names one: both stay fundable
+    ctx = Context(LL, {"constraints": [
+        {"type": "scope_restriction", "quote": "Fund the rollout in Greater London and West Midlands."},
+        {"type": "scope_restriction", "quote": "Assess a test slot in Greater London."}]})
+    allocs, un = run(_two_markets(), req(budget=100), ctx)
+    assert sorted(a["scope"]["scope_id"] for a in allocs) == ["s1", "s2"] and "R7" not in ctx.rules, allocs
 
 
 def test_r2_block_larger_than_budget_not_prorated():

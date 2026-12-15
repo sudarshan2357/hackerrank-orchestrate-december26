@@ -15,6 +15,7 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 | a) booking limit from `booking_options` | 0 | 37/37 | 12/12 | 0 | 344 / 156 / 0 |
 | b) parser check against each condition's own quote | 0 | 37/37 | 15/15 | 0 | 341 / 159 / 0 |
 | c) remaining capacity as a cap in outcome units | 0 | 37/37 | 19/19 | 0 | 341 / 159 / 0 |
+| d) market restrictions from the question text | 0 | 37/37 | 22/22 | 0 | 341 / 159 / 0 |
 
 ## a) Booking limit read from `booking_options`
 
@@ -102,3 +103,39 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 - **Tests (made-up data).** `test_v2c_remaining_capacity_caps_spend_at_capacity_times_cpo`
   ($50 for 10 outcomes, capacity 4 → $20 funded), `test_v2c_capacity_that_does_not_bind_changes_nothing`,
   `test_v2c_block_above_capacity_cap_not_booked`, `test_v2c_zero_capacity_funds_nothing`.
+
+## d) Market restrictions written in the question text
+
+- **Old behaviour.** Funding followed `case_scopes.eligible` only. Parsed `scope_restriction`
+  conditions were not used by the planner. The evaluator flagged these cases for the judge.
+- **New behaviour (rule R7).** Each parsed `scope_restriction` (its quote plus `applies_to`)
+  is matched to the case's own scopes on `region`, `country`, `platform` or `channel`, as a
+  whole phrase (case and dashes ignored). Fundable scopes are the eligible scopes named by at
+  least one mapped restriction. A restriction is **not mapped** when it names none of the
+  case's scopes, names one only in part ("London" when the scope is "Greater London"), or is
+  phrased as an exclusion ("closed", "except", "cannot", "has run out of", "sold out",
+  "no ... left" and similar). An unmapped restriction is not used. The planner records
+  "needs review: scope restriction not mapped (...)" and does not guess.
+- **Rule in plain words.** A market restriction in the question can only narrow funding,
+  never widen it. Fund a market only if a restriction we can read names it. If we cannot tell
+  which market a restriction means, or whether it includes or excludes that market, leave
+  the plan as the data allows and mark the case for a person to check.
+- **Sample mismatch found and the general rule changed.** The first version read sample
+  case_23, "CHAGEE has run out of Los Angeles pickup slots", as "fund Los Angeles only", which
+  dropped Orange County (samples 36/37). The rule changed was the exclusion test: a statement
+  that a market's supply is used up is an exclusion, not a restriction to that market. Such
+  sentences are now unmapped and flagged, and the samples are back to 37/37. In sample case_08
+  ("Mumbai has one Stack Leatherette buy left"), R7 removes the eligible Delhi NCR scope, as
+  the worked answer does.
+- **Scored set.** 90 scored cases have a `scope_restriction`: 69 restrictions map and 33 do
+  not (30 name no scope of the case, for example "the two approved markets", "that slot" or
+  "US" for "United States"; 3 name a scope only in part). 32 cases are flagged: case_72, 75,
+  100, 103, 138, 176, 205, 224, 237, 241, 293, 313, 319, 320, 349, 392, 402, 404, 416, 426,
+  442, 459, 465, 495, 515, 533, 579, 600, 618, 631, 642, 643. All 32 were already REVIEW in the
+  evaluator ("question restricts markets"), so its counts do not change.
+- **Plans moved: 0 of 500.** In every scored case, the mapped restrictions name all the
+  eligible scopes that had fundable candidates (for example, rollout in "US Eastern and US
+  Pacific" plus a test slot in "US Eastern"). R7 never removes a market in the scored set.
+- **Tests (made-up data).** `test_v2d_named_market_narrows_funding`,
+  `test_v2d_unmapped_partial_or_exclusion_flags_and_does_not_filter` (no scope named, partial
+  name, "closed", "run out"), `test_v2d_union_of_named_markets_keeps_both`.

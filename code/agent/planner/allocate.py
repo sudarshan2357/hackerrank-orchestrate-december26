@@ -32,6 +32,13 @@ Rules added for conditions the samples do not cover (each tested in tests/test_p
               may not exceed capacity x historical cost per outcome (spend / confirmed outcomes)
               for that ad and scope. It joins the other caps; a block priced above it is not booked.
               With no confirmed outcomes the cost per outcome is unknown and no capacity cap is set.
+  R7 markets  Market restrictions in the question text only narrow funding (v2d). Each parsed
+              scope_restriction (its quote and applies_to text) is matched to the case's scopes on
+              region, country, platform or channel, as a whole phrase. Fundable = eligible scopes named by at least one mapped
+              restriction. A restriction that names none of the case's scopes, names one only in
+              part ("London" for "Greater London") or is phrased as an exclusion (including
+              "has run out of", "sold out", "no ... left") is not mapped: it
+              is not used and the case is flagged for review (no guessing).
 """
 from __future__ import annotations
 
@@ -216,6 +223,55 @@ def text_values(ctx: Context, as_of: str) -> dict[str, float]:
     return out
 
 
+_SCOPE_FIELDS = ("region", "country", "platform", "channel")
+# exclusions, including "supply used up" phrasing (sample case_23: "has run out of Los Angeles pickup slots")
+_NEGATIVE = re.compile(r"\b(closed|exclude[sd]?|excluding|not eligible|cannot|can't|no longer|paused|except|"
+                       r"outside|not (?:run|book|fund|approved)|run out|ran out|sold out|fully booked|"
+                       r"unavailable|no \w+(?: \w+)? (?:left|available|remaining))\b", re.I)
+
+
+def _norm_text(s) -> str:
+    return re.sub(r"\s+", " ", re.sub(r"[–—-]", " ", str(s or ""))).strip().lower()
+
+
+def _phrase_in(phrase: str, text: str) -> bool:
+    return bool(phrase) and re.search(rf"(?<![a-z0-9]){re.escape(phrase)}(?![a-z0-9])", text) is not None
+
+
+def map_restriction(c: dict, scopes: list[dict]) -> tuple[set | None, str | None]:
+    """R7: (scope ids the restriction names, None) or (None, reason it cannot be mapped)."""
+    text = _norm_text(f"{c.get('quote') or ''} {c.get('applies_to') or ''}")
+    if _NEGATIVE.search(c.get("quote") or ""):
+        return None, "phrased as an exclusion"
+    named, partial = set(), set()
+    for s in scopes:
+        for f in _SCOPE_FIELDS:
+            v = _norm_text(s.get(f))
+            if len(v) < 3:
+                continue
+            if _phrase_in(v, text):
+                named.add(s["scope_id"])
+            elif any(len(w) >= 4 and _phrase_in(w, text) for w in v.split()):
+                partial.add(s["scope_id"])
+    if partial - named:
+        return None, f"names {', '.join(sorted(partial - named))} only in part"
+    if not named:
+        return None, "names none of the case's scopes"
+    return named, None
+
+
+def market_filter(ctx: Context, scopes: list[dict]) -> set | None:
+    """R7: allowed scope ids from mapped restrictions, or None when no restriction maps."""
+    allowed = None
+    for i, c in enumerate(_cons(ctx, "scope_restriction")):
+        named, why = map_restriction(c, scopes)
+        if named is None:
+            ctx.flags.append(f"needs review: scope restriction not mapped ({why}): {c.get('quote', '')[:120]}")
+            continue
+        allowed = (allowed or set()) | named
+    return allowed
+
+
 # ---------- evaluation ----------
 
 def evaluate(data: Data, req: dict, metrics: list[AdScope], ctx: Context | None = None) -> list[Candidate]:
@@ -299,6 +355,7 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
     inc = _num(req.get("incentive_cost_usd")) or 0.0
     n_min = min_confirmed(ctx)
     n_book = max_bookings(ctx)
+    allowed = market_filter(ctx, data.scopes_by_case.get(req["case_id"], []))
     fundable = []
     def skip(c, reason):  # trace only
         ctx.decisions.append({"ad_id": c.m.ad_id, "scope_id": c.m.scope_id, "funded": False, "reason": reason})
@@ -306,6 +363,10 @@ def allocate(data: Data, req: dict, cands: list[Candidate], ctx: Context | None 
     for c in cands:
         if scopes[c.m.scope_id]["eligible"] != 1:
             skip(c, "ineligible scope (case_scopes.eligible != 1)")
+            continue
+        if allowed is not None and c.m.scope_id not in allowed:
+            ctx.rules.add("R7")
+            skip(c, "market not named by the question's scope restriction")
             continue
         if not (c.p_status == "confirmed" and c.primary is not None
                 and c.s_status == "confirmed" and c.meets is True):
