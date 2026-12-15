@@ -1,5 +1,7 @@
 # HackerRank Orchestrate - December 2026
 
+> **Live demo:** [https://campaigns-results-viewer.vercel.app](https://campaigns-results-viewer.vercel.app): a static results viewer for the 500 cases (synthetic data, not a live agent).
+>
 > **My submission (Sudarshan Singh):** a Python planner that decides every dollar, with a model used only to read free text, label records and write explanations. Final rank #1,933 of 4,448, score 57.8/100. See [`code/README.md`](./code/README.md) for the design, how to reproduce the run and the known limitations. The rest of this file is the original HackerRank starter text.
 
 ## Are the Campaigns Working?

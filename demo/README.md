@@ -1,5 +1,7 @@
 # Results viewer (static demo)
 
+**Live:** [https://campaigns-results-viewer.vercel.app](https://campaigns-results-viewer.vercel.app)
+
 A static page (plain HTML, CSS and JS) for browsing the planner's saved results: pick one of
 the 500 cases, see what was funded and why the other options were not, and see which
 evidence was rejected (after the cutoff, superseded, provisional or planning). The worked
