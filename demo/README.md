@@ -25,8 +25,8 @@ python demo/build_data.py
 
 It reads `code/traces/cases/`, `code/traces/samples/case_01.json`, `output.csv` (v1),
 `output_v2.csv` (v2), `code/evaluation/evaluation.md` and `V2_CHANGES.md`. It keeps only the
-first 200 characters of each question. Parsed quotes, full questions, dataset files and
-media are left out.
+first 200 characters of each question. Parsed quotes, full questions, the rationale column
+(it can repeat phrases from later in a question), dataset files and media are left out.
 
 ## Preview locally
 
