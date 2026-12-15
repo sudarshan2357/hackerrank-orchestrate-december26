@@ -23,6 +23,12 @@ with the planner is visible rather than shared:
   CHECK           (v2b) a parsed condition has a number that is not in its own quote
                   (agent/parse/question_constraints_check.json, read as data). The planner
                   skipped that condition, so the case needs human review. Not sent to the judge.
+  E9 coverage     (v2f) every question sentence that carries a constraint signal (a digit, $ or
+                  %, a number word, a limit word such as "at least", "only", "cap", "no partial",
+                  "closed", or one of the case's own region/country names from case_scopes) must
+                  contain, or be contained in, the quote of some parsed condition. Otherwise a
+                  text-only condition may be missing from the parse: needs review. Computed here
+                  from the raw question, independent of the parser's own coverage check.
 
 Verdict: FAIL if any E-check fails; REVIEW if flagged, warned or CHECK; else PASS.
 Usage: python code/evaluation/main.py [output.csv]   -> code/evaluation/evaluation.md
@@ -80,6 +86,9 @@ def load():
         for r in rows(db, t):
             D["reported"][r[k]] = max(D["reported"].get(r[k], ""), r["reported_on"])
     D["other_ids"] = {r["ad_id"] for r in rows("ads.sqlite", "ads")} | set(D["scopes"]) | {d["delivery_id"] for d in D["deliv"]}
+    D["markets"] = defaultdict(set)   # E9: the case's own region/country names
+    for s in D["scopes"].values():
+        D["markets"][s["case_id"]] |= {_norm(str(s[f])) for f in ("region", "country") if s[f] and len(str(s[f])) >= 3}
     return D
 
 
@@ -98,6 +107,30 @@ def flags_for(req, parsed):
 def needs_review(check: dict) -> list[str]:
     """CHECK: parsed conditions the planner skipped because a number is not in their own quote."""
     return [f"needs review: parsed condition {i} skipped ({why})" for i, why in check.get("values_not_in_own_quote", [])]
+
+
+_SIGNAL = re.compile(r"\d|\$|%|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|once|twice|both|"
+                     r"single|at least|at most|only|no more than|up to|cap|caps|capped|limit|ceiling|floor|partial|"
+                     r"prorat\w*|closed|exclude\w*|except|run out|sold out|reserve\w*|block|blocks|bundle)\b", re.I)
+
+
+def _norm(s: str) -> str:
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", " ", s).strip().lower().rstrip(".?!")
+
+
+def uncovered_signal_sentences(question: str, parsed: dict, markets: set) -> list[str]:
+    """E9: sentences with a constraint signal that no parsed condition's quote covers."""
+    quotes = [q for q in (_norm(c.get("quote") or "") for c in parsed.get("constraints", [])) if len(q) >= 8]
+    out = []
+    for sent in re.split(r"(?<=[.?!])\s+(?=[A-Z‘“'\"(])", question.strip()):
+        n = _norm(sent)
+        if not n:
+            continue
+        signal = _SIGNAL.search(sent) or any(re.search(rf"(?<![a-z]){re.escape(m)}(?![a-z])", n) for m in markets)
+        if signal and not any(q in n or n in q for q in quotes):
+            out.append(sent)
+    return out
 
 
 def evaluate_case(D, req, row, parsed, check=None):
@@ -169,6 +202,8 @@ def evaluate_case(D, req, row, parsed, check=None):
             fails.append(f"E8 {m.get('ad_variant_id')}: pending secondary has value {s.get('value')}")
     fl = flags_for(req, parsed)
     nr = needs_review(check or {})
+    nr += [f"needs review: E9 no parsed condition quotes \"{x[:100]}\""
+           for x in uncovered_signal_sentences(req["question"], parsed, D["markets"].get(req["case_id"], set()))]
     verdict = "FAIL" if fails else ("REVIEW" if fl or warns or nr else "PASS")
     return verdict, fails, warns + nr, fl
 
@@ -194,7 +229,8 @@ def main() -> None:
          f"primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). "
          f"FLAG marks questions that restrict markets or define their own booking options; the LLM judge "
          f"reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed "
-         f"condition whose number is not in its own quote.", "",
+         f"condition whose number is not in its own quote, or (E9) where a question sentence with a "
+         f"constraint signal is quoted by no parsed condition.", "",
          f"Summary: PASS {cnt['PASS']}, REVIEW {cnt['REVIEW']}, FAIL {cnt['FAIL']}. "
          f"Flagged: {sum(1 for r in res.values() if r[3])}. "
          f"Needs review (CHECK): {sum(1 for r in res.values() if any(x.startswith('needs review') for x in r[2]))}. "

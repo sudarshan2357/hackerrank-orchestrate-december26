@@ -17,6 +17,7 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 | c) remaining capacity as a cap in outcome units | 0 | 37/37 | 19/19 | 0 | 341 / 159 / 0 |
 | d) market restrictions from the question text | 0 | 37/37 | 22/22 | 0 | 341 / 159 / 0 |
 | e) low-evidence flag (no allocation change) | 0 | 37/37 | 23/23 | 0 | 341 / 159 / 0 |
+| f) evaluator E9 coverage + missing-condition test | 0 | 37/37 | 23/23 + sweep (70/70) | 0 | 340 / 160 / 0 |
 
 ## a) Booking limit read from `booking_options`
 
@@ -161,3 +162,37 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
   Both still match their expected allocations.
 - **Test.** `test_v2e_low_evidence_flagged_not_blocked` (made-up data: a pair with 4 outcomes
   is funded and flagged, and allocations equal the unflagged run).
+
+## f) A deleted text-only condition must not still PASS
+
+- **Old behaviour.** The evaluator's checks E1–E8 use CSV columns and raw data. Its FLAG uses
+  text patterns for markets and bookings only. A text-only condition lost from the parse,
+  for example "Require at least 9 confirmed outcomes before funding an unproven option." in
+  case_43, went unnoticed: the v1 evaluator returns PASS for case_43 with or without that
+  condition.
+- **New behaviour (check E9).** The evaluator splits the raw question into sentences. Every
+  sentence that carries a constraint signal (a digit, `$` or `%`, a number word, a limit word
+  such as "at least", "only", "cap", "no partial", "closed", "reserve", or one of the case's own
+  region or country names from `case_scopes`) must contain, or be contained in, the quote of
+  some parsed condition. Otherwise the case is "needs review: E9 no parsed condition quotes
+  ...". E9 is computed in `code/evaluation/main.py` from the raw question and imports nothing
+  from the agent. Matching is strict substring, not the parser's 70% word overlap.
+- **Rule in plain words.** If a sentence in the question states a number, a limit or a market,
+  some parsed condition must quote it. If none does, the plan may have missed a condition,
+  so a person should check it.
+- **Plans moved: 0 of 500** (the evaluator does not change plans). Evaluator: case_371 moves
+  from PASS to REVIEW ("Suggest one idea from the peer creative ...": "one" is a signal, so this
+  is a harmless extra review). 16 cases now carry a needs-review note (the 9 from b plus
+  case_63, 153, 371, 382, 429, 430, 586); all except case_371 were already REVIEW.
+- **Test.** `code/tests/test_evaluator_missing_condition.py` (real data, no model calls):
+  1. Example: case_43, the first PASS case with a `min_confirmed_outcomes` condition. It is
+     PASS with the full parse and REVIEW once that condition is deleted.
+  2. Sweep: in all 340 PASS cases, each planner-read condition that carries a number and has
+     a unique quote is deleted one at a time: 70 deletions, 0 still PASS.
+- **Known gap.** Conditions with no number are not in the sweep. Two such `spend_limit`
+  conditions (case_398, case_400) quote a plain question sentence ("Which additional spend
+  can we actually use ...") with no signal, so deleting them still PASSes. They carry no
+  amount, so the plan does not depend on them. When two conditions of different types quote
+  the same sentence, deleting one is not detected either, because the sentence stays quoted.
+  Of all 184 unique deletions of any text-only type, 26 are of that kind (mostly
+  `creative_requirement` sentences also quoted as a deliverable).

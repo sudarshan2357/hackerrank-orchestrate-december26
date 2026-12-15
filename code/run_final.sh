@@ -20,4 +20,6 @@ python code/evaluation/main.py "$OUT"                         # merge judge verd
 python code/tracing/case_traces.py "$OUT"                     # per-case traces (no model calls)
 python code/tests/score_samples.py | sed -n 2,3p
 python code/tests/check_agent_isolation.py
+python code/tests/test_planner_rules.py | tail -1
+python code/tests/test_evaluator_missing_condition.py | tail -2   # v2f
 python code/evaluation/usage_report.py --run-id "$LLM_RUN_ID"

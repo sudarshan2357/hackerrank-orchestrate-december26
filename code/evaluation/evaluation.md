@@ -1,8 +1,8 @@
 # Evaluation
 
-Run: `output_v2.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed condition whose number is not in its own quote.
+Run: `output_v2.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed condition whose number is not in its own quote, or (E9) where a question sentence with a constraint signal is quoted by no parsed condition.
 
-Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LLM judge verdicts: 156.
+Summary: PASS 340, REVIEW 160, FAIL 0. Flagged: 156. Needs review (CHECK): 16. LLM judge verdicts: 156.
 
 | case_id | verdict | deterministic checks | flags | judge |
 |---|---|---|---|---|
@@ -26,7 +26,7 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_60 | PASS | E1-E8 pass |  |  |
 | case_61 | REVIEW | needs review: parsed condition 0 skipped (secondary_limit: percent 5.0 not in its own quote) |  |  |
 | case_62 | PASS | E1-E8 pass |  |  |
-| case_63 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan funds one complete block in the eligible Dallas–Fort Worth market and correctly excludes the ineligible Monterrey scope. |
+| case_63 | REVIEW | needs review: E9 no parsed condition quotes "Use the signed block quotes and keep the household transfer-failure ceiling." | question defines booking options | consistent: The plan funds one complete block in the eligible Dallas–Fort Worth market and correctly excludes the ineligible Monterrey scope. |
 | case_64 | PASS | E1-E8 pass |  |  |
 | case_65 | PASS | E1-E8 pass |  |  |
 | case_67 | PASS | E1-E8 pass |  |  |
@@ -96,7 +96,7 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_150 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds approved markets Northeast and Midwest within their respective caps. |
 | case_151 | PASS | E1-E8 pass |  |  |
 | case_152 | PASS | E1-E8 pass |  |  |
-| case_153 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds the approved rollout placements in Northeast and West Coast up to their applicable caps. |
+| case_153 | REVIEW | needs review: E9 no parsed condition quotes "Assess a separate test slot in Northeast using the balance after those rollout allocations." | question restricts markets | consistent: The plan funds the approved rollout placements in Northeast and West Coast up to their applicable caps. |
 | case_155 | PASS | E1-E8 pass |  |  |
 | case_156 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets of Twin Cities and Chicago within the specified budget. |
 | case_157 | PASS | E1-E8 pass |  |  |
@@ -272,7 +272,7 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_366 | PASS | E1-E8 pass |  |  |
 | case_367 | PASS | E1-E8 pass |  |  |
 | case_370 | PASS | E1-E8 pass |  |  |
-| case_371 | PASS | E1-E8 pass |  |  |
+| case_371 | REVIEW | needs review: E9 no parsed condition quotes "Suggest one idea from the peer creative and cite the detail that inspired it." |  |  |
 | case_372 | PASS | E1-E8 pass |  |  |
 | case_374 | PASS | E1-E8 pass |  |  |
 | case_375 | PASS | E1-E8 pass |  |  |
@@ -281,7 +281,7 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_378 | PASS | E1-E8 pass |  |  |
 | case_379 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the eligible Northeast market scope. |
 | case_380 | PASS | E1-E8 pass |  |  |
-| case_382 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the eligible US Eastern market scope. |
+| case_382 | REVIEW | needs review: E9 no parsed condition quotes "The first-attempt floor and the zero-misroute requirement apply separately." | question restricts markets | consistent: The plan funds only the eligible US Eastern market scope. |
 | case_383 | PASS | E1-E8 pass |  |  |
 | case_384 | PASS | E1-E8 pass |  |  |
 | case_385 | PASS | E1-E8 pass |  |  |
@@ -323,8 +323,8 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_425 | PASS | E1-E8 pass |  |  |
 | case_426 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan reserves the eligible London and West Midlands placements as requested. |
 | case_427 | PASS | E1-E8 pass |  |  |
-| case_429 | REVIEW | E1-E8 pass | question restricts markets | consistent: The rationale correctly identifies that no ads meet the first-attempt routing requirement of at least 94% and explains the exclusion of ineligible scopes. |
-| case_430 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the eligible markets Greater London and West Midlands within their respective caps. |
+| case_429 | REVIEW | needs review: E9 no parsed condition quotes "Spend only if both safety checks pass."; needs review: E9 no parsed condition quotes "The first-attempt floor and the zero-misroute requirement apply separately." | question restricts markets | consistent: The rationale correctly identifies that no ads meet the first-attempt routing requirement of at least 94% and explains the exclusion of ineligible scopes. |
+| case_430 | REVIEW | needs review: E9 no parsed condition quotes "The latest performance deck credits one creative for fulfilled featured multipack orders." | question restricts markets | consistent: The plan funds only the eligible markets Greater London and West Midlands within their respective caps. |
 | case_431 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the eligible United States market and correctly excludes the ineligible Berlin market. |
 | case_432 | PASS | E1-E8 pass |  |  |
 | case_433 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan funds only the eligible United States facebook_feed scope and respects the cap. |
@@ -333,9 +333,9 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_436 | PASS | E1-E8 pass |  |  |
 | case_437 | PASS | E1-E8 pass |  |  |
 | case_438 | PASS | E1-E8 pass |  |  |
-| case_440 | REVIEW | needs review: parsed condition 7 skipped (secondary_limit: percent 10 not in its own quote) | question defines booking options | consistent: The plan books exactly one complete block at its signed amount of $138 as required. |
+| case_440 | REVIEW | needs review: parsed condition 7 skipped (secondary_limit: percent 10 not in its own quote); needs review: E9 no parsed condition quotes "The Dallas–Fort Worth AT&T team has competing activation windows and wants the higher completed-hous" | question defines booking options | consistent: The plan books exactly one complete block at its signed amount of $138 as required. |
 | case_441 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets within their respective caps. |
-| case_442 | REVIEW | needs review: parsed condition 2 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 4 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 5 skipped (booking_options: count 1 not in its own quote) | question restricts markets, question defines booking options | concern: The question defines three fixed booking options and requires buying each at most once, but the plan ignores these options and instead allocates arbitrary amounts to individual scopes. |
+| case_442 | REVIEW | needs review: parsed condition 2 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 4 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 5 skipped (booking_options: count 1 not in its own quote); needs review: E9 no parsed condition quotes "The signed media plan offers three fixed booking options."; needs review: E9 no parsed condition quotes "The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs."; needs review: E9 no parsed condition quotes "The bundle overlaps both standalone buys." | question restricts markets, question defines booking options | concern: The question defines three fixed booking options and requires buying each at most once, but the plan ignores these options and instead allocates arbitrary amounts to individual scopes. |
 | case_443 | PASS | E1-E8 pass |  |  |
 | case_444 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets within their respective caps. |
 | case_446 | REVIEW | E1-E8 pass | question restricts markets | concern: The question requires a test slot in Los Angeles with at least $27 of media per arm, but the plan fails to include this test slot. |
@@ -456,7 +456,7 @@ Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LL
 | case_582 | PASS | E1-E8 pass |  |  |
 | case_584 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets and respects the available room in each. |
 | case_585 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets and respects the available room in each. |
-| case_586 | REVIEW | E1-E8 pass | question defines booking options | concern: The question requires booking at most one complete block at its signed amount, but the plan allocates $139 while the signed limit for ad_75 is $139, yet the rationale fails to confirm the calculation of the projected count as requested. |
+| case_586 | REVIEW | needs review: E9 no parsed condition quotes "No partial blocks." | question defines booking options | concern: The question requires booking at most one complete block at its signed amount, but the plan allocates $139 while the signed limit for ad_75 is $139, yet the rationale fails to confirm the calculation of the projected count as requested. |
 | case_587 | PASS | E1-E8 pass |  |  |
 | case_588 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan funds only the eligible California scope and respects the cap. |
 | case_589 | PASS | E1-E8 pass |  |  |
