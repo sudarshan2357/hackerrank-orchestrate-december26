@@ -6,6 +6,32 @@ metrics, creative recommendations, comparisons, evidence references and a ration
 the 8 columns of `output.csv`. It uses only evidence reported on or before the request's
 `as_of`.
 
+## v2 (branch `v2`)
+
+The submitted state is tag `v1.0`. Branch `v2` adds six changes, each with tests. Every
+change is described in [`V2_CHANGES.md`](../V2_CHANGES.md): the old behaviour, the new
+behaviour, the rule in plain words, and how many of the 500 plans moved.
+
+- a) Booking limits stated under `booking_options` ("at most one complete block") are read.
+- b) Each extracted number must appear in its own quote. A failing condition is skipped by
+  the planner and listed as needs-review by the evaluator.
+- c) `ad_limits.remaining_capacity` caps spend at capacity × cost per outcome (rule R6).
+- d) Market restrictions in the question text narrow funding when they map to scope fields,
+  and are flagged for review when they do not (rule R7).
+- e) Funded pairs with fewer than 10 confirmed outcomes are flagged in `decision_metrics_json`
+  and the rationale. Allocations do not change.
+- f) Evaluator check E9 notices a text-only condition missing from the parse. Covered by
+  `tests/test_evaluator_missing_condition.py`.
+
+Result: 0 of 500 plans move. Samples 37/37, evaluator PASS 340 / REVIEW 160 / FAIL 0
+(v1: 344 / 156 / 0). A v2 run writes `output_v2.csv`, which is git-ignored, and leaves the v1
+`output.csv` in place:
+`OUT=output_v2.csv ORCHESTRATE_GEMINI_KEY=unused-cache-only LLM_CACHE_ONLY=1 WRITER_CACHE_ONLY=1 LLM_RUN_ID=v2 bash code/run_final.sh`.
+
+A static results viewer for the 500 cases is in [`demo/`](../demo/README.md) (no backend, no
+keys, no model calls). It covers funded ads, why other options were not funded, rejected
+evidence, a guided walk-through of case_01, and v1 against v2.
+
 ## Layout
 
 The contents of `code.zip` belong in a folder named `code/` at the root of the challenge
@@ -216,9 +242,12 @@ summaries: the rules that fired and whether the writer's text was accepted.
 
 ## Known limitations
 
-- Scope restrictions stated only in the question text are not applied. Funding follows
-  `case_scopes.eligible`. The evaluator flags these cases for the judge.
+- Scope restrictions stated only in the question text are applied only when they map to a
+  scope's region, country, platform or channel (v2 rule R7). Otherwise funding follows
+  `case_scopes.eligible` and the case is flagged for review (32 scored cases).
 - Booking options defined only in the question text (case_293, case_442) are not supported.
+  The v1 and v2 plans for both ($62 + $58) match none of the question's fixed options. By
+  hand, case_442 should book the bundle ($42 + $58, $20 left).
 - The audited secondary-denominator adjustment is not verified.
 - Result deadlines (`fits_deadline`) are not computed for proposed tests.
 - A conditional test recommendation (for example "only if the settled count is zero") is not

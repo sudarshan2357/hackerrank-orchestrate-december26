@@ -4,56 +4,92 @@
   "quotes_not_verbatim": [
    "cost_per_outcome"
   ],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  },
  "case_61": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [
    "install_eligibility_rejection_rate"
   ],
-  "values_not_in_question": [
+  "values_not_in_own_quote": [
    [
-    "secondary_limit",
-    "percent",
-    5.0
+    0,
+    "secondary_limit: percent 5.0 not in its own quote"
    ]
-  ]
+  ],
+  "ids_not_in_question": []
  },
  "case_63": {
   "uncovered_sentences": [
    "Use the signed block quotes and keep the household transfer-failure ceiling."
   ],
   "quotes_not_verbatim": [],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
+ },
+ "case_209": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_own_quote": [
+   [
+    1,
+    "booking_options: count 1 not in its own quote"
+   ]
+  ],
+  "ids_not_in_question": []
+ },
+ "case_237": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_own_quote": [
+   [
+    3,
+    "outcome_definition: count 1.0 not in its own quote"
+   ]
+  ],
+  "ids_not_in_question": []
  },
  "case_343": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [],
-  "values_not_in_question": [
+  "values_not_in_own_quote": [
    [
-    "secondary_limit",
-    "percent",
-    10
+    7,
+    "secondary_limit: percent 10 not in its own quote"
    ]
-  ]
+  ],
+  "ids_not_in_question": []
+ },
+ "case_358": {
+  "uncovered_sentences": [],
+  "quotes_not_verbatim": [],
+  "values_not_in_own_quote": [
+   [
+    1,
+    "secondary_limit: percent 82 not in its own quote"
+   ]
+  ],
+  "ids_not_in_question": []
  },
  "case_398": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [
    "Which additional spend can us actually use for first submitted reviews of passing agent changes before the next operating cutoff?"
   ],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  },
  "case_399": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [],
-  "values_not_in_question": [
+  "values_not_in_own_quote": [
    [
-    "outcome_value",
-    "amount_usd",
-    42.0
+    3,
+    "outcome_value: amount_usd 42.0 not in its own quote"
    ]
-  ]
+  ],
+  "ids_not_in_question": []
  },
  "case_429": {
   "uncovered_sentences": [
@@ -61,20 +97,21 @@
    "The first-attempt floor and the zero-misroute requirement apply separately."
   ],
   "quotes_not_verbatim": [],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  },
  "case_440": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [
    "want the higher completed-household count for this booking"
   ],
-  "values_not_in_question": [
+  "values_not_in_own_quote": [
    [
-    "secondary_limit",
-    "percent",
-    10
+    7,
+    "secondary_limit: percent 10 not in its own quote"
    ]
-  ]
+  ],
+  "ids_not_in_question": []
  },
  "case_442": {
   "uncovered_sentences": [
@@ -82,71 +119,55 @@
    "The bundle projects 1 uninstall from 12 Seattle installs and 1 from 18 Boston installs."
   ],
   "quotes_not_verbatim": [],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [
+   [
+    2,
+    "booking_options: count 1 not in its own quote"
+   ],
+   [
+    4,
+    "booking_options: count 1 not in its own quote"
+   ],
+   [
+    5,
+    "booking_options: count 1 not in its own quote"
+   ]
+  ],
+  "ids_not_in_question": []
  },
  "case_446": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [
    "funded rollout placements in Los Angeles and Orange County"
   ],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  },
  "case_466": {
   "uncovered_sentences": [],
   "quotes_not_verbatim": [],
-  "values_not_in_question": [
+  "values_not_in_own_quote": [
    [
-    "secondary_limit",
-    "percent",
-    0.06000000000000001
+    2,
+    "secondary_limit: percent 0.06000000000000001 not in its own quote"
    ]
-  ]
- },
- "case_481": {
-  "uncovered_sentences": [],
-  "quotes_not_verbatim": [],
-  "values_not_in_question": [
-   [
-    "secondary_limit",
-    "percent",
-    2.0000000000000004
-   ]
-  ]
- },
- "case_551": {
-  "uncovered_sentences": [],
-  "quotes_not_verbatim": [],
-  "values_not_in_question": [
-   [
-    "secondary_limit",
-    "percent",
-    12.000000000000002
-   ]
-  ]
- },
- "case_553": {
-  "uncovered_sentences": [],
-  "quotes_not_verbatim": [],
-  "values_not_in_question": [
-   [
-    "secondary_limit",
-    "percent",
-    12.000000000000002
-   ]
-  ]
+  ],
+  "ids_not_in_question": []
  },
  "case_586": {
   "uncovered_sentences": [
    "No partial blocks."
   ],
   "quotes_not_verbatim": [],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  },
  "case_03": {
   "uncovered_sentences": [
    "The Chicago creative with the most eligible fulfilled units also logged late orders."
   ],
   "quotes_not_verbatim": [],
-  "values_not_in_question": []
+  "values_not_in_own_quote": [],
+  "ids_not_in_question": []
  }
 }

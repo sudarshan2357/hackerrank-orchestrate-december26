@@ -20,8 +20,17 @@ with the planner is visible rather than shared:
   FLAG            the question restricts markets or defines its own booking options
                   (text patterns, plus the parsed scope_restriction / booking_options types):
                   the LLM judge reviews these first against the question text.
+  CHECK           (v2b) a parsed condition has a number that is not in its own quote
+                  (agent/parse/question_constraints_check.json, read as data). The planner
+                  skipped that condition, so the case needs human review. Not sent to the judge.
+  E9 coverage     (v2f) every question sentence that carries a constraint signal (a digit, $ or
+                  %, a number word, a limit word such as "at least", "only", "cap", "no partial",
+                  "closed", or one of the case's own region/country names from case_scopes) must
+                  contain, or be contained in, the quote of some parsed condition. Otherwise a
+                  text-only condition may be missing from the parse: needs review. Computed here
+                  from the raw question, independent of the parser's own coverage check.
 
-Verdict: FAIL if any E-check fails; REVIEW if flagged or warned; else PASS.
+Verdict: FAIL if any E-check fails; REVIEW if flagged, warned or CHECK; else PASS.
 Usage: python code/evaluation/main.py [output.csv]   -> code/evaluation/evaluation.md
 """
 from __future__ import annotations
@@ -38,6 +47,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 DATA = REPO / "dataset"
 PARSED = HERE.parent / "agent" / "parse" / "question_constraints.json"   # data, not planner logic
+CHECKS = PARSED.with_name("question_constraints_check.json")               # data, written by own_quote.py
 
 MARKET_PATTERNS = [r"\bis closed\b", r"\bclosed for\b", r"\bexclude", r"\bonly (in|the|for)\b", r"\bnot eligible\b",
                    r"\bother market", r"\bapproved markets?\b", r"\bcannot (run|book)\b", r"\bout of scope\b",
@@ -76,6 +86,9 @@ def load():
         for r in rows(db, t):
             D["reported"][r[k]] = max(D["reported"].get(r[k], ""), r["reported_on"])
     D["other_ids"] = {r["ad_id"] for r in rows("ads.sqlite", "ads")} | set(D["scopes"]) | {d["delivery_id"] for d in D["deliv"]}
+    D["markets"] = defaultdict(set)   # E9: the case's own region/country names
+    for s in D["scopes"].values():
+        D["markets"][s["case_id"]] |= {_norm(str(s[f])) for f in ("region", "country") if s[f] and len(str(s[f])) >= 3}
     return D
 
 
@@ -91,7 +104,36 @@ def flags_for(req, parsed):
     return f
 
 
-def evaluate_case(D, req, row, parsed):
+def needs_review(check: dict) -> list[str]:
+    """CHECK: parsed conditions the planner skipped because a number is not in their own quote."""
+    return [f"needs review: parsed condition {i} skipped ({why})" for i, why in check.get("values_not_in_own_quote", [])]
+
+
+_SIGNAL = re.compile(r"\d|\$|%|\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|once|twice|both|"
+                     r"single|at least|at most|only|no more than|up to|cap|caps|capped|limit|ceiling|floor|partial|"
+                     r"prorat\w*|closed|exclude\w*|except|run out|sold out|reserve\w*|block|blocks|bundle)\b", re.I)
+
+
+def _norm(s: str) -> str:
+    s = s.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", " ", s).strip().lower().rstrip(".?!")
+
+
+def uncovered_signal_sentences(question: str, parsed: dict, markets: set) -> list[str]:
+    """E9: sentences with a constraint signal that no parsed condition's quote covers."""
+    quotes = [q for q in (_norm(c.get("quote") or "") for c in parsed.get("constraints", [])) if len(q) >= 8]
+    out = []
+    for sent in re.split(r"(?<=[.?!])\s+(?=[A-Z‘“'\"(])", question.strip()):
+        n = _norm(sent)
+        if not n:
+            continue
+        signal = _SIGNAL.search(sent) or any(re.search(rf"(?<![a-z]){re.escape(m)}(?![a-z])", n) for m in markets)
+        if signal and not any(q in n or n in q for q in quotes):
+            out.append(sent)
+    return out
+
+
+def evaluate_case(D, req, row, parsed, check=None):
     fails, warns = [], []
     as_of = req["as_of"]
     al = json.loads(row["allocations_json"])
@@ -159,8 +201,11 @@ def evaluate_case(D, req, row, parsed):
         if s.get("status") == "pending" and s.get("value") is not None:
             fails.append(f"E8 {m.get('ad_variant_id')}: pending secondary has value {s.get('value')}")
     fl = flags_for(req, parsed)
-    verdict = "FAIL" if fails else ("REVIEW" if fl or warns else "PASS")
-    return verdict, fails, warns, fl
+    nr = needs_review(check or {})
+    nr += [f"needs review: E9 no parsed condition quotes \"{x[:100]}\""
+           for x in uncovered_signal_sentences(req["question"], parsed, D["markets"].get(req["case_id"], set()))]
+    verdict = "FAIL" if fails else ("REVIEW" if fl or warns or nr else "PASS")
+    return verdict, fails, warns + nr, fl
 
 
 def main() -> None:
@@ -172,8 +217,9 @@ def main() -> None:
     jf = HERE / "judge_verdicts.json"
     if jf.exists():
         judge = json.loads(jf.read_text(encoding="utf-8"))
+    checks = json.loads(CHECKS.read_text(encoding="utf-8")) if CHECKS.exists() else {}
     D = load()
-    res = {c: evaluate_case(D, reqs[c], got[c], parsed.get(c, {})) for c in reqs if c in got}
+    res = {c: evaluate_case(D, reqs[c], got[c], parsed.get(c, {}), checks.get(c)) for c in reqs if c in got}
     cnt = defaultdict(int)
     for v, *_ in res.values():
         cnt[v] += 1
@@ -182,20 +228,26 @@ def main() -> None:
          f"Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, "
          f"primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). "
          f"FLAG marks questions that restrict markets or define their own booking options; the LLM judge "
-         f"reviews those first.", "",
+         f"reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed "
+         f"condition whose number is not in its own quote, or (E9) where a question sentence with a "
+         f"constraint signal is quoted by no parsed condition.", "",
          f"Summary: PASS {cnt['PASS']}, REVIEW {cnt['REVIEW']}, FAIL {cnt['FAIL']}. "
-         f"Flagged: {sum(1 for r in res.values() if r[3])}. LLM judge verdicts: {len(judge)}.", "",
+         f"Flagged: {sum(1 for r in res.values() if r[3])}. "
+         f"Needs review (CHECK): {sum(1 for r in res.values() if any(x.startswith('needs review') for x in r[2]))}. "
+         f"LLM judge verdicts: {len(judge)}.", "",
          "| case_id | verdict | deterministic checks | flags | judge |", "|---|---|---|---|---|"]
     for c in sorted(res, key=lambda x: int(x.split("_")[1])):
         v, f, w, fl = res[c]
-        detail = "; ".join(f + [f"WARN {x}" for x in w]) or "E1-E8 pass"
+        detail = "; ".join(f + [x if x.startswith("needs review") else f"WARN {x}" for x in w]) or "E1-E8 pass"
         j = judge.get(c, {})
         jt = f"{j.get('verdict', '')}: {j.get('reason', '')}" if j else ""
         L.append(f"| {c} | {v} | {detail.replace('|', '/')} | {', '.join(fl)} | {jt.replace('|', '/')} |")
     (HERE / "evaluation.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     (HERE / "flagged_cases.json").write_text(json.dumps({c: r[3] for c, r in res.items() if r[3]}, indent=1),
                                              encoding="utf-8", newline="\n")
-    print(f"PASS {cnt['PASS']}  REVIEW {cnt['REVIEW']}  FAIL {cnt['FAIL']}  flagged {sum(1 for r in res.values() if r[3])}")
+    nrc = [c for c, r in res.items() if any(x.startswith("needs review") for x in r[2])]
+    print(f"PASS {cnt['PASS']}  REVIEW {cnt['REVIEW']}  FAIL {cnt['FAIL']}  flagged {sum(1 for r in res.values() if r[3])}"
+          f"  needs-review {len(nrc)}: {' '.join(sorted(nrc, key=lambda x: int(x.split('_')[1])))}")
     for c, (v, f, w, fl) in res.items():
         if f:
             print(" ", c, f[:3])

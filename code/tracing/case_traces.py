@@ -10,9 +10,12 @@ The evaluator verdict is read from code/evaluation/evaluation.md, and writer
 acceptance from code/traces/output.writer.json.
 
 Usage: python code/tracing/case_traces.py [output.csv]
+       python code/tracing/case_traces.py <plan.csv> --requests dataset/sample_marketing_requests.csv \
+           --out-dir code/traces/samples        # worked samples, e.g. for the demo's case_01
 """
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import sys
@@ -25,9 +28,9 @@ from agent.evidence.data import REPO, load, read_requests  # noqa: E402
 from agent.evidence.definitions import load_labels  # noqa: E402
 from agent.evidence.limit_labels import load_limit_labels  # noqa: E402
 from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
-from agent.planner.allocate import Context, allocate, evaluate  # noqa: E402
+from agent.planner.allocate import allocate, evaluate  # noqa: E402
 from agent.writer.facts import completed_comparisons  # noqa: E402
-from main import load_conditions  # noqa: E402
+from main import load_conditions, make_context  # noqa: E402
 
 OUT = CODE / "traces" / "cases"
 REQ_KEYS = ["case_id", "campaign_id", "as_of", "objective", "success_event", "secondary_metric",
@@ -56,18 +59,23 @@ def _reason_kind(reason: str) -> str:
 
 
 def main() -> None:
-    out_csv = Path(sys.argv[1]) if len(sys.argv) > 1 else REPO / "output.csv"
+    ap = argparse.ArgumentParser()
+    ap.add_argument("out_csv", nargs="?", default=str(REPO / "output.csv"))
+    ap.add_argument("--requests", default=str(REPO / "dataset" / "marketing_requests.csv"))
+    ap.add_argument("--out-dir", default=str(OUT))
+    args = ap.parse_args()
+    out_csv, out_dir = Path(args.out_csv), Path(args.out_dir)
     got = {r["case_id"]: r for r in csv.DictReader(open(out_csv, encoding="utf-8"))}
     data = load()
     labels, ll, conds = load_labels(), load_limit_labels(), load_conditions()
     evals = _eval_rows()
-    wfile = CODE / "traces" / "output.writer.json"
+    wfile = CODE / "traces" / f"{out_csv.stem}.writer.json"
     writer = json.loads(wfile.read_text(encoding="utf-8")) if wfile.exists() else {}
-    OUT.mkdir(parents=True, exist_ok=True)
-    reqs = read_requests(REPO / "dataset" / "marketing_requests.csv")
+    out_dir.mkdir(parents=True, exist_ok=True)
+    reqs = read_requests(Path(args.requests))
     for req in reqs:
         cid = req["case_id"]
-        ctx = Context(limit_labels=ll, conditions=conds.get(cid))
+        ctx = make_context(req, ll, conds)
         skipped: list = []
         metrics = ad_scope_metrics(data, req, labels, skipped=skipped)
         cands = evaluate(data, req, metrics, ctx)
@@ -84,7 +92,9 @@ def main() -> None:
             "scopes": [dict(s) for s in scopes],
             "deliveries_left_out": [{"delivery_id": d, "reason": r} for d, r in skipped],
             "ad_scopes": [],
-            "question_constraints_used": ctx.conditions,
+            "question_constraints_used": ctx.usable_conditions(),
+            "question_constraints_skipped": [{"index": i, "reason": why, "condition": ctx.conditions["constraints"][i]}
+                                             for i, why in sorted(ctx.skipped_conditions.items())],
             "planner_rules_fired": sorted(ctx.rules),
             "planner_flags": ctx.flags,
             "allocation_decisions": ctx.decisions,
@@ -118,9 +128,9 @@ def main() -> None:
                               "cap_usd": g.cap, "block_price_usd": g.block_price},
                 "excluded_by": c.excluded_by,
             })
-        (OUT / f"{cid}.json").write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"), default=str),
+        (out_dir / f"{cid}.json").write_text(json.dumps(t, ensure_ascii=False, separators=(",", ":"), default=str),
                                          encoding="utf-8", newline="\n")
-    print(f"wrote {len(reqs)} case traces to {OUT}")
+    print(f"wrote {len(reqs)} case traces to {out_dir}")
 
 
 if __name__ == "__main__":

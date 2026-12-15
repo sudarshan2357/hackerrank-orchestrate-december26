@@ -21,6 +21,7 @@ from pathlib import Path
 CODE = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(CODE))
 from agent.evidence.data import DATASET, read_requests  # noqa: E402
+from agent.parse.own_quote import failing_values  # noqa: E402
 from llm.client import LLMError, generate_json, get_api_key  # noqa: E402
 
 OUT = Path(__file__).with_name("question_constraints.json")
@@ -235,35 +236,22 @@ def _covered(sent: str, quotes: list[str]) -> bool:
     return False
 
 
-_WORDS = {w: i for i, w in enumerate("zero one two three four five six seven eight nine ten eleven twelve".split())}
-_WORDS.update({"single": 1, "once": 1, "both": 2, "twice": 2, "first": 1})
-
-
-def _numbers(q: str) -> set[float]:
-    nums = {float(x.replace(",", "")) for x in re.findall(r"\d[\d,]*(?:\.\d+)?", q)}
-    nums |= {float(v) for w, v in _WORDS.items() if re.search(rf"\b{w}\b", q, re.I)}
-    return nums
-
-
 def check(req: dict, parsed: dict) -> dict:
     q = req["question"]
     quotes = [c["quote"] for c in parsed["constraints"]] + list(parsed["other_constraints"])
     uncovered = [s for s in sentences(q) if not _covered(s, quotes)]
     nq = _norm(q)
     not_verbatim = [c["quote"] for c in parsed["constraints"] if _norm(c["quote"]).rstrip(".") not in nq]
-    nums = _numbers(q)
-    invented = []
+    # v2b: numbers are compared with the condition's own quote, not with the whole question
+    own = [[i, why] for i, why in sorted(failing_values(parsed).items())]
+    ids = []
     for c in parsed["constraints"]:
-        for f in ("count", "amount_usd", "percent", "days"):
-            v = c.get(f)
-            if v is not None and float(v) not in nums:
-                invented.append((c["type"], f, v))
         if c.get("ad_id") and c["ad_id"] not in q:
-            invented.append((c["type"], "ad_id", c["ad_id"]))
+            ids.append((c["type"], "ad_id", c["ad_id"]))
         if c.get("date") and re.fullmatch(r"\d{4}-\d{2}-\d{2}", c["date"]) and c["date"] not in q:
-            invented.append((c["type"], "date", c["date"]))
+            ids.append((c["type"], "date", c["date"]))
     return {"uncovered_sentences": uncovered, "quotes_not_verbatim": not_verbatim,
-            "values_not_in_question": invented}
+            "values_not_in_own_quote": own, "ids_not_in_question": ids}
 
 
 def main() -> None:

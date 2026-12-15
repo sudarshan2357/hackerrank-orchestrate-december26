@@ -19,6 +19,7 @@ from agent.evidence.data import REPO, load, read_requests  # noqa: E402
 from agent.evidence.definitions import load_labels  # noqa: E402
 from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
 from agent.evidence.limit_labels import load_limit_labels  # noqa: E402
+from agent.parse.own_quote import failing_values  # noqa: E402
 from agent.planner.allocate import Context, allocate, evaluate  # noqa: E402
 from agent.writer import template as T  # noqa: E402
 from agent.writer.facts import completed_comparisons  # noqa: E402
@@ -43,10 +44,36 @@ def _num_out(x: float):
     return int(x) if float(x).is_integer() else x
 
 
+LOW_EVIDENCE = 10   # v2e: a funded pair with fewer confirmed outcomes is flagged, never blocked
+
+
+def low_evidence(cands, allocs) -> list[tuple[str, str, int]]:
+    """v2e: (ad, scope, confirmed outcomes) for funded pairs with fewer than LOW_EVIDENCE outcomes."""
+    funded = {(a["ad_variant_id"], a["scope"]["scope_id"]) for a in allocs}
+    return [(c.m.ad_id, c.m.scope_id, int(c.m.outcomes or 0)) for c in cands
+            if (c.m.ad_id, c.m.scope_id) in funded and (c.m.outcomes or 0) < LOW_EVIDENCE]
+
+
+def low_evidence_note(pairs) -> str:
+    """Fixed sentence appended to the rationale by code (not by the model)."""
+    if not pairs:
+        return ""
+    items = "; ".join(f"{ad} in {sid} has {n} confirmed outcome{'s' if n != 1 else ''}" for ad, sid, n in pairs)
+    return (f" Low evidence (flag only, allocation unchanged): {items}, fewer than {LOW_EVIDENCE}.")
+
+
+def make_context(req: dict, limit_labels: dict, conditions: dict | None) -> Context:
+    """Planner context for one case. Parsed conditions failing the own-quote check are marked (v2b)."""
+    ctx = Context(limit_labels=limit_labels, conditions=(conditions or {}).get(req["case_id"]))
+    ctx.skipped_conditions = failing_values(ctx.conditions)
+    for i, why in sorted(ctx.skipped_conditions.items()):
+        ctx.flags.append(f"parsed condition {i} skipped: {why}")
+    return ctx
+
+
 def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
          conditions: dict | None = None) -> dict:
-    ctx = Context(limit_labels=limit_labels if limit_labels is not None else load_limit_labels(),
-                  conditions=(conditions or {}).get(req["case_id"]))
+    ctx = make_context(req, limit_labels if limit_labels is not None else load_limit_labels(), conditions)
     metrics = ad_scope_metrics(data, req, labels)
     cands = evaluate(data, req, metrics, ctx)
     allocs, unalloc = allocate(data, req, cands, ctx)
@@ -65,6 +92,11 @@ def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
                           "status": c.s_status, "operator": req["secondary_operator"],
                           "limit": _num_out(limit), "meets_limit": c.meets},
         })
+    low = low_evidence(cands, allocs)
+    for m in dm:
+        for ad, sid, n in low:
+            if m["ad_variant_id"] == ad and m["scope"]["scope_id"] == sid:
+                m["low_evidence"] = {"confirmed_outcomes": n, "threshold": LOW_EVIDENCE}
     comps = completed_comparisons(data, req, labels)
     return {
         "case_id": req["case_id"],
@@ -72,10 +104,10 @@ def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
         "unallocated_budget_usd": _num_out(unalloc),
         "decision_metrics_json": _j(dm),
         "creative_recommendations_json": _j(T.creative(allocs)),
-        "comparisons_json": _j(T.comparisons(req, comps, unalloc, ctx.conditions)),
+        "comparisons_json": _j(T.comparisons(req, comps, unalloc, ctx.usable_conditions())),
         "evidence_refs_json": _j(T.evidence(req, cands, allocs, comps)),
         "_rules": sorted(ctx.rules),
-        "rationale": T.rationale(req, cands, allocs, unalloc, ctx),
+        "rationale": T.rationale(req, cands, allocs, unalloc, ctx) + low_evidence_note(low),
         "_work": (cands, allocs, unalloc, comps, ctx),
     }
 
@@ -118,7 +150,7 @@ def llm_write(data, reqs, rows, limit: int = 0) -> dict:
     todo = []
     for req, row in zip(reqs, rows):
         cands, allocs, unalloc, comps, ctx = row["_work"]
-        feas = test_feasibility(ctx.conditions, unalloc)
+        feas = test_feasibility(ctx.usable_conditions(), unalloc)
         todo.append((req, row, W.build_facts(data, req, cands, allocs, unalloc, comps, feas, media), feas))
     if limit:
         todo = todo[:limit]
@@ -130,6 +162,9 @@ def llm_write(data, reqs, rows, limit: int = 0) -> dict:
             out = res[req["case_id"]]
             before = row["allocations_json"], row["unallocated_budget_usd"]
             row.update(W.merge(req, facts, out, row, feas))
+            note = low_evidence_note(low_evidence(row["_work"][0], row["_work"][1]))
+            if note and note.strip() not in row["rationale"]:
+                row["rationale"] = row["rationale"].rstrip() + note
             assert (row["allocations_json"], row["unallocated_budget_usd"]) == before, "writer changed allocations"
             trace[req["case_id"]] = {"accepted": "writer_fallback" not in out,
                                      **({k: out[k] for k in ("writer_fallback", "first_errors") if k in out})}
