@@ -1,8 +1,8 @@
 # Evaluation
 
-Run: `output_v2.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first.
+Run: `output_v2.csv`, 500 of 500 scored cases. Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). FLAG marks questions that restrict markets or define their own booking options; the LLM judge reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed condition whose number is not in its own quote.
 
-Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
+Summary: PASS 341, REVIEW 159, FAIL 0. Flagged: 156. Needs review (CHECK): 9. LLM judge verdicts: 156.
 
 | case_id | verdict | deterministic checks | flags | judge |
 |---|---|---|---|---|
@@ -24,7 +24,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_58 | PASS | E1-E8 pass |  |  |
 | case_59 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan selects one eligible Los Angeles booking within the budget and correctly excludes the ineligible Ho Chi Minh City scope. |
 | case_60 | PASS | E1-E8 pass |  |  |
-| case_61 | PASS | E1-E8 pass |  |  |
+| case_61 | REVIEW | needs review: parsed condition 0 skipped (secondary_limit: percent 5.0 not in its own quote) |  |  |
 | case_62 | PASS | E1-E8 pass |  |  |
 | case_63 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan funds one complete block in the eligible Dallas–Fort Worth market and correctly excludes the ineligible Monterrey scope. |
 | case_64 | PASS | E1-E8 pass |  |  |
@@ -139,7 +139,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_205 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the two approved markets and respects the budget and spend limits. |
 | case_207 | PASS | E1-E8 pass |  |  |
 | case_208 | PASS | E1-E8 pass |  |  |
-| case_209 | REVIEW | E1-E8 pass | question restricts markets, question defines booking options | consistent: The plan funds only the Northeast market and excludes the ineligible Singapore market. |
+| case_209 | REVIEW | needs review: parsed condition 1 skipped (booking_options: count 1 not in its own quote) | question restricts markets, question defines booking options | consistent: The plan funds only the Northeast market and excludes the ineligible Singapore market. |
 | case_210 | PASS | E1-E8 pass |  |  |
 | case_211 | PASS | E1-E8 pass |  |  |
 | case_212 | REVIEW | E1-E8 pass | question restricts markets | concern: The rationale claims to fulfill the 155 USD budget, but the plan only allocates 112 USD, leaving 43 USD unallocated despite the question asking how to spend the budget. |
@@ -164,7 +164,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_234 | PASS | E1-E8 pass |  |  |
 | case_235 | PASS | E1-E8 pass |  |  |
 | case_236 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan books the single available pickup slot in Seattle as requested and the rationale explains the selection based on the objective and eligibility. |
-| case_237 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan allocates the full budget to the correct market and the rationale confirms the selection of the silent graphic cut as required by the production note. |
+| case_237 | REVIEW | needs review: parsed condition 3 skipped (outcome_definition: count 1.0 not in its own quote) | question restricts markets | consistent: The plan allocates the full budget to the correct market and the rationale confirms the selection of the silent graphic cut as required by the production note. |
 | case_238 | PASS | E1-E8 pass |  |  |
 | case_240 | PASS | E1-E8 pass |  |  |
 | case_241 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds the single guide placement for the US market and the rationale correctly identifies the approved general edition asset as required by the signed handoff. |
@@ -251,7 +251,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_339 | PASS | E1-E8 pass |  |  |
 | case_340 | PASS | E1-E8 pass |  |  |
 | case_342 | PASS | E1-E8 pass |  |  |
-| case_343 | REVIEW | E1-E8 pass | question restricts markets, question defines booking options | consistent: The plan funds only the Atlanta market and uses one of the full-budget reservation alternatives as requested. |
+| case_343 | REVIEW | needs review: parsed condition 7 skipped (secondary_limit: percent 10 not in its own quote) | question restricts markets, question defines booking options | consistent: The plan funds only the Atlanta market and uses one of the full-budget reservation alternatives as requested. |
 | case_346 | REVIEW | E1-E8 pass | question restricts markets, question defines booking options | consistent: The plan funds only the California market as requested. |
 | case_347 | PASS | E1-E8 pass |  |  |
 | case_348 | PASS | E1-E8 pass |  |  |
@@ -262,7 +262,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_353 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved US Eastern and US Pacific markets. |
 | case_354 | PASS | E1-E8 pass |  |  |
 | case_355 | PASS | E1-E8 pass |  |  |
-| case_358 | PASS | E1-E8 pass |  |  |
+| case_358 | REVIEW | needs review: parsed condition 1 skipped (secondary_limit: percent 82 not in its own quote) |  |  |
 | case_359 | PASS | E1-E8 pass |  |  |
 | case_360 | PASS | E1-E8 pass |  |  |
 | case_361 | PASS | E1-E8 pass |  |  |
@@ -298,7 +298,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_396 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets and respects the individual ad caps provided in the visible_ad_limits. |
 | case_397 | PASS | E1-E8 pass |  |  |
 | case_398 | PASS | E1-E8 pass |  |  |
-| case_399 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the eligible New York market and respects the total budget constraint. |
+| case_399 | REVIEW | needs review: parsed condition 3 skipped (outcome_value: amount_usd 42.0 not in its own quote) | question restricts markets | consistent: The plan funds only the eligible New York market and respects the total budget constraint. |
 | case_400 | PASS | E1-E8 pass |  |  |
 | case_401 | PASS | E1-E8 pass |  |  |
 | case_402 | REVIEW | E1-E8 pass | question restricts markets | concern: The plan allocates $52 to ad_67, which exceeds the signed spend clearance of $52 for the current period, and the total allocation does not utilize the full $145 budget. |
@@ -333,9 +333,9 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_436 | PASS | E1-E8 pass |  |  |
 | case_437 | PASS | E1-E8 pass |  |  |
 | case_438 | PASS | E1-E8 pass |  |  |
-| case_440 | REVIEW | E1-E8 pass | question defines booking options | consistent: The plan books exactly one complete block at its signed amount of $138 as required. |
+| case_440 | REVIEW | needs review: parsed condition 7 skipped (secondary_limit: percent 10 not in its own quote) | question defines booking options | consistent: The plan books exactly one complete block at its signed amount of $138 as required. |
 | case_441 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets within their respective caps. |
-| case_442 | REVIEW | E1-E8 pass | question restricts markets, question defines booking options | concern: The question defines three fixed booking options and requires buying each at most once, but the plan ignores these options and instead allocates arbitrary amounts to individual scopes. |
+| case_442 | REVIEW | needs review: parsed condition 2 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 4 skipped (booking_options: count 1 not in its own quote); needs review: parsed condition 5 skipped (booking_options: count 1 not in its own quote) | question restricts markets, question defines booking options | concern: The question defines three fixed booking options and requires buying each at most once, but the plan ignores these options and instead allocates arbitrary amounts to individual scopes. |
 | case_443 | PASS | E1-E8 pass |  |  |
 | case_444 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only the approved markets within their respective caps. |
 | case_446 | REVIEW | E1-E8 pass | question restricts markets | concern: The question requires a test slot in Los Angeles with at least $27 of media per arm, but the plan fails to include this test slot. |
@@ -358,7 +358,7 @@ Summary: PASS 344, REVIEW 156, FAIL 0. Flagged: 156. LLM judge verdicts: 156.
 | case_463 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan funds only approved markets and respects the individual scope caps. |
 | case_464 | PASS | E1-E8 pass |  |  |
 | case_465 | REVIEW | E1-E8 pass | question restricts markets | consistent: The plan splits the budget across the two approved markets and adheres to the signed spend clearances. |
-| case_466 | PASS | E1-E8 pass |  |  |
+| case_466 | REVIEW | needs review: parsed condition 2 skipped (secondary_limit: percent 0.06000000000000001 not in its own quote) |  |  |
 | case_467 | PASS | E1-E8 pass |  |  |
 | case_468 | PASS | E1-E8 pass |  |  |
 | case_469 | PASS | E1-E8 pass |  |  |

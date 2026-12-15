@@ -20,8 +20,11 @@ with the planner is visible rather than shared:
   FLAG            the question restricts markets or defines its own booking options
                   (text patterns, plus the parsed scope_restriction / booking_options types):
                   the LLM judge reviews these first against the question text.
+  CHECK           (v2b) a parsed condition has a number that is not in its own quote
+                  (agent/parse/question_constraints_check.json, read as data). The planner
+                  skipped that condition, so the case needs human review. Not sent to the judge.
 
-Verdict: FAIL if any E-check fails; REVIEW if flagged or warned; else PASS.
+Verdict: FAIL if any E-check fails; REVIEW if flagged, warned or CHECK; else PASS.
 Usage: python code/evaluation/main.py [output.csv]   -> code/evaluation/evaluation.md
 """
 from __future__ import annotations
@@ -38,6 +41,7 @@ HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[1]
 DATA = REPO / "dataset"
 PARSED = HERE.parent / "agent" / "parse" / "question_constraints.json"   # data, not planner logic
+CHECKS = PARSED.with_name("question_constraints_check.json")               # data, written by own_quote.py
 
 MARKET_PATTERNS = [r"\bis closed\b", r"\bclosed for\b", r"\bexclude", r"\bonly (in|the|for)\b", r"\bnot eligible\b",
                    r"\bother market", r"\bapproved markets?\b", r"\bcannot (run|book)\b", r"\bout of scope\b",
@@ -91,7 +95,12 @@ def flags_for(req, parsed):
     return f
 
 
-def evaluate_case(D, req, row, parsed):
+def needs_review(check: dict) -> list[str]:
+    """CHECK: parsed conditions the planner skipped because a number is not in their own quote."""
+    return [f"needs review: parsed condition {i} skipped ({why})" for i, why in check.get("values_not_in_own_quote", [])]
+
+
+def evaluate_case(D, req, row, parsed, check=None):
     fails, warns = [], []
     as_of = req["as_of"]
     al = json.loads(row["allocations_json"])
@@ -159,8 +168,9 @@ def evaluate_case(D, req, row, parsed):
         if s.get("status") == "pending" and s.get("value") is not None:
             fails.append(f"E8 {m.get('ad_variant_id')}: pending secondary has value {s.get('value')}")
     fl = flags_for(req, parsed)
-    verdict = "FAIL" if fails else ("REVIEW" if fl or warns else "PASS")
-    return verdict, fails, warns, fl
+    nr = needs_review(check or {})
+    verdict = "FAIL" if fails else ("REVIEW" if fl or warns or nr else "PASS")
+    return verdict, fails, warns + nr, fl
 
 
 def main() -> None:
@@ -172,8 +182,9 @@ def main() -> None:
     jf = HERE / "judge_verdicts.json"
     if jf.exists():
         judge = json.loads(jf.read_text(encoding="utf-8"))
+    checks = json.loads(CHECKS.read_text(encoding="utf-8")) if CHECKS.exists() else {}
     D = load()
-    res = {c: evaluate_case(D, reqs[c], got[c], parsed.get(c, {})) for c in reqs if c in got}
+    res = {c: evaluate_case(D, reqs[c], got[c], parsed.get(c, {}), checks.get(c)) for c in reqs if c in got}
     cnt = defaultdict(int)
     for v, *_ in res.values():
         cnt[v] += 1
@@ -182,20 +193,25 @@ def main() -> None:
          f"Deterministic checks E1-E8 recompute budget, eligibility, scope caps, ad limits, secondary limit, "
          f"primary evidence and the date cutoff from the raw dataset (see code/evaluation/main.py). "
          f"FLAG marks questions that restrict markets or define their own booking options; the LLM judge "
-         f"reviews those first.", "",
+         f"reviews those first. CHECK (needs review) marks cases where the planner skipped a parsed "
+         f"condition whose number is not in its own quote.", "",
          f"Summary: PASS {cnt['PASS']}, REVIEW {cnt['REVIEW']}, FAIL {cnt['FAIL']}. "
-         f"Flagged: {sum(1 for r in res.values() if r[3])}. LLM judge verdicts: {len(judge)}.", "",
+         f"Flagged: {sum(1 for r in res.values() if r[3])}. "
+         f"Needs review (CHECK): {sum(1 for r in res.values() if any(x.startswith('needs review') for x in r[2]))}. "
+         f"LLM judge verdicts: {len(judge)}.", "",
          "| case_id | verdict | deterministic checks | flags | judge |", "|---|---|---|---|---|"]
     for c in sorted(res, key=lambda x: int(x.split("_")[1])):
         v, f, w, fl = res[c]
-        detail = "; ".join(f + [f"WARN {x}" for x in w]) or "E1-E8 pass"
+        detail = "; ".join(f + [x if x.startswith("needs review") else f"WARN {x}" for x in w]) or "E1-E8 pass"
         j = judge.get(c, {})
         jt = f"{j.get('verdict', '')}: {j.get('reason', '')}" if j else ""
         L.append(f"| {c} | {v} | {detail.replace('|', '/')} | {', '.join(fl)} | {jt.replace('|', '/')} |")
     (HERE / "evaluation.md").write_text("\n".join(L) + "\n", encoding="utf-8", newline="\n")
     (HERE / "flagged_cases.json").write_text(json.dumps({c: r[3] for c, r in res.items() if r[3]}, indent=1),
                                              encoding="utf-8", newline="\n")
-    print(f"PASS {cnt['PASS']}  REVIEW {cnt['REVIEW']}  FAIL {cnt['FAIL']}  flagged {sum(1 for r in res.values() if r[3])}")
+    nrc = [c for c, r in res.items() if any(x.startswith("needs review") for x in r[2])]
+    print(f"PASS {cnt['PASS']}  REVIEW {cnt['REVIEW']}  FAIL {cnt['FAIL']}  flagged {sum(1 for r in res.values() if r[3])}"
+          f"  needs-review {len(nrc)}: {' '.join(sorted(nrc, key=lambda x: int(x.split('_')[1])))}")
     for c, (v, f, w, fl) in res.items():
         if f:
             print(" ", c, f[:3])

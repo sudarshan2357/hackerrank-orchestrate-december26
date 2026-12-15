@@ -118,6 +118,39 @@ def test_v2a_option_description_count_is_not_a_limit():
     assert sorted(a["ad_variant_id"] for a in allocs) == ["a1", "a2"] and un == 70, allocs
 
 
+def test_v2b_number_checked_against_its_own_quote():
+    from agent.parse.own_quote import failing_values
+    case = {"constraints": [
+        {"type": "min_confirmed_outcomes", "count": 8, "quote": "Require at least 8 confirmed outcomes."},
+        {"type": "spend_limit", "amount_usd": 40, "quote": "Keep a1 and a2 together under the shared cap."},
+        {"type": "single_option", "count": 1, "quote": "Book only one option."},
+        {"type": "secondary_limit", "percent": 12.000000000000002, "quote": "Stay at or below 12%."}]}
+    # $40 appears elsewhere in the question but not in the spend_limit's own quote -> marked
+    assert list(failing_values(case)) == [1], failing_values(case)
+
+
+def test_v2b_planner_skips_a_marked_condition():
+    # the min-outcomes condition says 8 but its quote has no 8: skipped, so cheaper a1 (4 outcomes) is funded
+    d = make([("s1", 1, 40), ("s2", 1, 40)],
+             [("d1", "s1", "a1", 20, 4, 0, 10), ("d2", "s2", "a2", 60, 9, 0, 10)])
+    from agent.parse.own_quote import failing_values
+    cons = {"constraints": [{"type": "min_confirmed_outcomes", "count": 8,
+                             "quote": "Require enough confirmed outcomes."}]}
+    ctx = Context(LL, cons)
+    ctx.skipped_conditions = failing_values(cons)
+    allocs, un = run(d, req(budget=100), ctx)
+    assert [a["ad_variant_id"] for a in allocs] == ["a1", "a2"] and "R3" not in ctx.rules, allocs
+
+
+def test_v2b_evaluator_marks_needs_review():
+    import importlib.util   # load by path: code/main.py and code/evaluation/main.py share a module name
+    spec = importlib.util.spec_from_file_location("evaluator_main", Path(__file__).resolve().parents[1] / "evaluation" / "main.py")
+    em = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(em)
+    assert em.needs_review({"values_not_in_own_quote": [[3, "outcome_value: amount_usd 42.0 not in its own quote"]]})
+    assert em.needs_review({"uncovered_sentences": ["x"], "values_not_in_own_quote": []}) == []
+
+
 def test_r2_block_larger_than_budget_not_prorated():
     d = make([("s1", 1, 100)], [("d1", "s1", "a1", 100, 20, 0, 10)],
              [("s1", "a1", 80, "2026-05-01", "2026-05-01", "block80")])

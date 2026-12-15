@@ -13,6 +13,7 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
 |---|---|---|---|---|---|
 | v1 (tag `v1.0`) | – | 37/37 | 10/10 | 0 | 344 / 156 / 0 |
 | a) booking limit from `booking_options` | 0 | 37/37 | 12/12 | 0 | 344 / 156 / 0 |
+| b) parser check against each condition's own quote | 0 | 37/37 | 15/15 | 0 | 341 / 159 / 0 |
 
 ## a) Booking limit read from `booking_options`
 
@@ -46,3 +47,36 @@ validator (`code/tests/validate_output.py`) and the evaluator (`code/evaluation/
   still a known limitation; both cases stay flagged for review.
 - **Tests.** `test_v2a_booking_options_limit_read_from_its_own_quote` and
   `test_v2a_option_description_count_is_not_a_limit` in `code/tests/test_planner_rules.py`.
+
+## b) Parser warnings now matter
+
+- **Old behaviour.** `question_constraints_check.json` was a report only. Its number check
+  compared each extracted value with every number anywhere in the question, so a value
+  copied from another sentence passed, while float noise such as 12.000000000000002 failed.
+  Nothing read the file.
+- **New behaviour.** `code/agent/parse/own_quote.py` checks each numeric field (`count`,
+  `amount_usd`, `percent`, `days`) against the condition's own `quote`: digits, or a number
+  word, within a 1e-6 relative tolerance. A failing condition is marked when the planner loads
+  the case (`main.make_context`). The planner skips marked conditions for every rule (`_cons`,
+  and the test-cost calculator through `Context.usable_conditions()`). The flag is recorded,
+  and the trace lists the skipped condition under `question_constraints_skipped`. The
+  evaluator reads the check file as data and gives each such case REVIEW, with
+  "needs review: parsed condition N skipped (...)". These cases are not added to
+  `flagged_cases.json`, so the LLM judge is not asked about them and no model call is needed.
+  `run_final.sh` rebuilds the check file before planning (no model calls) and now takes
+  `OUT=` for the output file.
+- **Rule in plain words.** A number pulled from the question is used only if it appears in
+  the sentence it was quoted from. If it does not, the planner ignores that condition and a
+  person should look at the case.
+- **Marked: 9 scored cases.** case_61, case_343, case_358, case_440 and case_466
+  (`secondary_limit` percent, which the planner never reads because the CSV column governs);
+  case_209 (`booking_options` count 1, but its quote "Reserve the ad that ..." has no number) and
+  case_442 (`booking_options` count 1 taken from three option descriptions); case_237
+  (`outcome_definition` count, not read); case_399 (`outcome_value` $42 from a quote about the
+  A/B report; the CSV column is also $42 and wins). No longer marked compared with v1:
+  case_481, case_551 and case_553, whose only issue was float noise.
+- **Plans moved: 0 of 500.** No skipped condition was one the planner relied on for a dollar
+  amount. `output_v2.csv` is byte-identical to v1. Evaluator: 3 cases move from PASS to
+  REVIEW (case_61, case_358, case_466); the other 6 were already REVIEW.
+- **Tests.** `test_v2b_number_checked_against_its_own_quote`,
+  `test_v2b_planner_skips_a_marked_condition`, `test_v2b_evaluator_marks_needs_review`.

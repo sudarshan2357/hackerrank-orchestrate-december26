@@ -8,6 +8,8 @@ Base rules (case_01 trace, CLAUDE.md data rule 5):
     the scope's max_spend_usd (shared by all ads in the scope), the governing ad limit
     and the budget left. Whole dollars (A6); leftover stays unallocated.
 
+Parsed conditions whose numbers are not in their own quote are skipped (v2b, agent/parse/own_quote.py).
+
 Rules added for conditions the samples do not cover (each tested in tests/test_planner_rules.py):
   R1 limits   Ad limits are chosen like reports: visible = effective_on and reported_on <= as_of;
               status future / not_approved are ignored; the latest "current" row governs, a
@@ -51,6 +53,14 @@ class Context:
     flags: list = field(default_factory=list)
     rules: set = field(default_factory=set)   # which rules changed something, for traces
     decisions: list = field(default_factory=list)  # trace only: what allocate() did per candidate
+    skipped_conditions: dict = field(default_factory=dict)  # v2b: condition index -> parser-check reason
+
+    def usable_conditions(self) -> dict | None:
+        """The parsed conditions without those marked by the parser check (v2b)."""
+        if not self.conditions or not self.skipped_conditions:
+            return self.conditions
+        return {**self.conditions, "constraints": [c for i, c in enumerate(self.conditions.get("constraints", []))
+                                                    if i not in self.skipped_conditions]}
 
 
 @dataclass
@@ -126,9 +136,11 @@ def governing_limits(data: Data, scope_id: str, ad_id: str, as_of: str, labels: 
 # ---------- conditions from the question ----------
 
 def _cons(ctx: Context, *types: str) -> list[dict]:
-    if not ctx.conditions:
+    """Parsed conditions of these types; a condition marked by the parser check is skipped (v2b)."""
+    cons = ctx.usable_conditions()
+    if not cons:
         return []
-    return [c for c in ctx.conditions.get("constraints", []) if c.get("type") in types]
+    return [c for c in cons.get("constraints", []) if c.get("type") in types]
 
 
 def min_confirmed(ctx: Context) -> int | None:

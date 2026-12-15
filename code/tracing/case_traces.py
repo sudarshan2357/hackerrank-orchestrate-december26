@@ -25,9 +25,9 @@ from agent.evidence.data import REPO, load, read_requests  # noqa: E402
 from agent.evidence.definitions import load_labels  # noqa: E402
 from agent.evidence.limit_labels import load_limit_labels  # noqa: E402
 from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
-from agent.planner.allocate import Context, allocate, evaluate  # noqa: E402
+from agent.planner.allocate import allocate, evaluate  # noqa: E402
 from agent.writer.facts import completed_comparisons  # noqa: E402
-from main import load_conditions  # noqa: E402
+from main import load_conditions, make_context  # noqa: E402
 
 OUT = CODE / "traces" / "cases"
 REQ_KEYS = ["case_id", "campaign_id", "as_of", "objective", "success_event", "secondary_metric",
@@ -61,13 +61,13 @@ def main() -> None:
     data = load()
     labels, ll, conds = load_labels(), load_limit_labels(), load_conditions()
     evals = _eval_rows()
-    wfile = CODE / "traces" / "output.writer.json"
+    wfile = CODE / "traces" / f"{out_csv.stem}.writer.json"
     writer = json.loads(wfile.read_text(encoding="utf-8")) if wfile.exists() else {}
     OUT.mkdir(parents=True, exist_ok=True)
     reqs = read_requests(REPO / "dataset" / "marketing_requests.csv")
     for req in reqs:
         cid = req["case_id"]
-        ctx = Context(limit_labels=ll, conditions=conds.get(cid))
+        ctx = make_context(req, ll, conds)
         skipped: list = []
         metrics = ad_scope_metrics(data, req, labels, skipped=skipped)
         cands = evaluate(data, req, metrics, ctx)
@@ -84,7 +84,9 @@ def main() -> None:
             "scopes": [dict(s) for s in scopes],
             "deliveries_left_out": [{"delivery_id": d, "reason": r} for d, r in skipped],
             "ad_scopes": [],
-            "question_constraints_used": ctx.conditions,
+            "question_constraints_used": ctx.usable_conditions(),
+            "question_constraints_skipped": [{"index": i, "reason": why, "condition": ctx.conditions["constraints"][i]}
+                                             for i, why in sorted(ctx.skipped_conditions.items())],
             "planner_rules_fired": sorted(ctx.rules),
             "planner_flags": ctx.flags,
             "allocation_decisions": ctx.decisions,

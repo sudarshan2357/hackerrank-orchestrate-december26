@@ -19,6 +19,7 @@ from agent.evidence.data import REPO, load, read_requests  # noqa: E402
 from agent.evidence.definitions import load_labels  # noqa: E402
 from agent.evidence.metrics import ad_scope_metrics  # noqa: E402
 from agent.evidence.limit_labels import load_limit_labels  # noqa: E402
+from agent.parse.own_quote import failing_values  # noqa: E402
 from agent.planner.allocate import Context, allocate, evaluate  # noqa: E402
 from agent.writer import template as T  # noqa: E402
 from agent.writer.facts import completed_comparisons  # noqa: E402
@@ -43,10 +44,18 @@ def _num_out(x: float):
     return int(x) if float(x).is_integer() else x
 
 
+def make_context(req: dict, limit_labels: dict, conditions: dict | None) -> Context:
+    """Planner context for one case. Parsed conditions failing the own-quote check are marked (v2b)."""
+    ctx = Context(limit_labels=limit_labels, conditions=(conditions or {}).get(req["case_id"]))
+    ctx.skipped_conditions = failing_values(ctx.conditions)
+    for i, why in sorted(ctx.skipped_conditions.items()):
+        ctx.flags.append(f"parsed condition {i} skipped: {why}")
+    return ctx
+
+
 def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
          conditions: dict | None = None) -> dict:
-    ctx = Context(limit_labels=limit_labels if limit_labels is not None else load_limit_labels(),
-                  conditions=(conditions or {}).get(req["case_id"]))
+    ctx = make_context(req, limit_labels if limit_labels is not None else load_limit_labels(), conditions)
     metrics = ad_scope_metrics(data, req, labels)
     cands = evaluate(data, req, metrics, ctx)
     allocs, unalloc = allocate(data, req, cands, ctx)
@@ -72,7 +81,7 @@ def plan(data, req: dict, labels: dict, limit_labels: dict | None = None,
         "unallocated_budget_usd": _num_out(unalloc),
         "decision_metrics_json": _j(dm),
         "creative_recommendations_json": _j(T.creative(allocs)),
-        "comparisons_json": _j(T.comparisons(req, comps, unalloc, ctx.conditions)),
+        "comparisons_json": _j(T.comparisons(req, comps, unalloc, ctx.usable_conditions())),
         "evidence_refs_json": _j(T.evidence(req, cands, allocs, comps)),
         "_rules": sorted(ctx.rules),
         "rationale": T.rationale(req, cands, allocs, unalloc, ctx),
@@ -118,7 +127,7 @@ def llm_write(data, reqs, rows, limit: int = 0) -> dict:
     todo = []
     for req, row in zip(reqs, rows):
         cands, allocs, unalloc, comps, ctx = row["_work"]
-        feas = test_feasibility(ctx.conditions, unalloc)
+        feas = test_feasibility(ctx.usable_conditions(), unalloc)
         todo.append((req, row, W.build_facts(data, req, cands, allocs, unalloc, comps, feas, media), feas))
     if limit:
         todo = todo[:limit]
